@@ -151,6 +151,8 @@
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-about-aside { margin:0; }
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-about-aside p { margin:12px 0 0; font-size:.9375rem; line-height:1.6; }
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-contact .m-contact-actions { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:stretch; gap:12px; width:100%; }
+ /* Alegreya Sans capitals run wider than the condensed face they replaced. On phones narrower than 390px the first pill needs the room to stay on one line. */
+ @media (max-width:389px) { .tm-mobile[data-mobile-version][data-preview="v3"] .m-contact .m-contact-actions { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); } }
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-contact .m-contact-actions .m-contact-main { grid-column:1/-1; width:100%; padding:18px 12px; font-family:var(--ff-body); font-size:1.0625rem; letter-spacing:0; text-transform:none; font-weight:700; line-height:1.35; gap:10px; }
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-contact .preview-cta-note { font-size:.8125rem; margin-top:7px; }
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-contact .m-contact-actions .m-contact-mail { width:100%; min-width:0; padding:11px 7px; font-size:.75rem; letter-spacing:.02em; gap:6px; }

@@ -163,10 +163,13 @@ const CSS = `
   --on-dark-3:rgba(244,240,235,.62);
   --rule-dark:rgba(244,240,235,.18);
 
-  --ff-display:'Cormorant Garamond',Georgia,serif;
+  /* Webová typografie od 2026-12-11: Alegreya a Alegreya Sans.
+     Velikosti drží size-adjust v public/fonts/tanmay-fonts.css,
+     proto se žádné font-size ve stylech neměnilo. */
+  --ff-display:'Alegreya',Georgia,serif;
   --ff-logo:'Cormorant Garamond',Georgia,serif;
-  --ff-body:'DM Sans',system-ui,sans-serif;
-  --ff-meta:'Barlow Condensed','DM Sans',system-ui,sans-serif;
+  --ff-body:'Alegreya Sans',system-ui,sans-serif;
+  --ff-meta:'Alegreya Sans Meta',system-ui,sans-serif;
 
   /* Material Landscape · rozšíření webu, ne Brand Canonical.
      Burnt Earth smí nést širokou plochu; Copper zůstává přesný a vzácný. */
@@ -202,8 +205,8 @@ const CSS = `
   --hero-foreground-mask:url("/media/material/hero-sandstone-foreground-mask.png");
 }
 
-/* České vydání: EB Garamond nese diakritiku tiše. Logo zůstává Cormorant. */
-html[lang="cs"]{ --ff-display:'EB Garamond',Georgia,serif; --track:.10em; }
+/* České vydání: širší proklad verzálek. Písmo je v obou vydáních stejné. */
+html[lang="cs"]{ --track:.10em; }
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
@@ -688,7 +691,7 @@ html[data-ap="on"] .ap img{
 .diagram{ display:block; width:min(272px,70vw); margin:clamp(32px,4.6vw,48px) auto 0 }
 .diagram circle.c{ fill:none; stroke:var(--on-dark-3); stroke-width:1 }
 .diagram .b{ fill:var(--copper) }
-.diagram text{ font-family:'Barlow Condensed',sans-serif; font-size:11px; letter-spacing:.10em; fill:var(--on-dark-2) }
+.diagram text{ font-family:var(--ff-meta); font-size:11px; letter-spacing:.10em; fill:var(--on-dark-2) }
 .diagram text.p{ fill:var(--sand); letter-spacing:.16em }
 
 /* ---------- seznam / definice ---------- */

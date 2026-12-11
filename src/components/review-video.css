@@ -32,7 +32,7 @@
 
 .review-video-caption { display: grid; gap: 14px; align-content: center; }
 .review-video-label {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--ff-meta);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
@@ -40,7 +40,7 @@
   text-transform: uppercase;
 }
 .review-video-title {
-  font-family: "EB Garamond", Georgia, serif;
+  font-family: var(--ff-display);
   font-size: clamp(28px, 3.3vw, 38px);
   font-weight: 400;
   line-height: 1.15;

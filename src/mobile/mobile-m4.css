@@ -114,7 +114,7 @@
  .tm-mobile[data-mobile-version] .m-contact .m-eyebrow {text-align:center;margin-bottom:16px}
  .tm-mobile[data-mobile-version] .m-contact .m-lead {font-size:.875rem;line-height:1.7;max-width:34em;margin:18px auto 0}
  .tm-mobile[data-mobile-version] .m-contact .m-contact-actions {display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:10px;margin:22px auto 0}
- .tm-mobile[data-mobile-version] .m-contact .m-contact-actions a {font-family:var(--ff-meta);font-size:.6875rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.1em;gap:8px;justify-content:center;padding:10px 15px;min-height:44px;border:1px solid var(--m-rule);border-radius:999px}
+ .tm-mobile[data-mobile-version] .m-contact .m-contact-actions a {font-family:var(--ff-meta);font-size:.6875rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.1em;gap:8px;justify-content:center;padding:10px 13px;min-height:44px;border:1px solid var(--m-rule);border-radius:999px}
  .tm-mobile[data-mobile-version] .m-contact .m-contact-actions .m-contact-main {flex-direction:row-reverse}
  .tm-mobile[data-mobile-version] .m-contact .m-contact-actions svg {width:16px;height:16px}
  .tm-mobile[data-mobile-version] .m-client-access {border-top:1px solid var(--m-rule);padding-top:26px;margin-top:34px}

@@ -1,0 +1,238 @@
+{
+ "approvedOn": "2026-12-10",
+ "baseline": "bcbf4f3a7c993014e6950f66aae50462b0e36fb8",
+ "scope": "Owner-approved web typography. Alegreya sets headings, Alegreya Sans sets text, labels and navigation. The Brand V2 faces stay in public/fonts unchanged. size-adjust keeps every font size as it was. Two mobile contact rows get the room the wider capitals need.",
+ "files": [
+  {
+   "path": "index.html",
+   "beforeSha256": "3e8518a3350f4c378f331508eb1b7bfb5b3c062dd10360a2660ab141abe59254",
+   "afterSha256": "8e984039d0d790dbfabc3b78d4303431f46235c06269e2e57544363607ee5982",
+   "replacements": [
+    {
+     "offset": 1239,
+     "before": "podle type spec V2, hostovaná z vlastní domény:\n      Cormorant Garamond  · anglický editorial display a wordmark\n      EB Garamond         · český editorial display\n      DM Sans             · text, rozhraní, funkce\n      Barlow Condensed    · metadata a struktura",
+     "after": "webu od 2026-12-11, hostovaná z vlastní domény:\n      Alegreya            · nadpisy a kurzíva, česky i anglicky\n      Alegreya Sans       · text, tlačítka, štítky a navigace\n      Cormorant Garamond  · jen logo\n    Starší písma Brand V2 zůstávají v public/fonts/ beze změny."
+    },
+    {
+     "offset": 1630,
+     "before": "generuje scripts/build-fonts.mjs",
+     "after": "nová písma staví scripts/build-fonts.py"
+    }
+   ]
+  },
+  {
+   "path": "public/aplikace/style.css",
+   "beforeSha256": "f11fb1ecdc8f9f6e4e3c19e56330e93a5ab1cb999735887d8b41d2bf733989f1",
+   "afterSha256": "805b28a449b0c10edf084b09de16c5aaad51bdedfacae424af542c6606be2364",
+   "replacements": [
+    {
+     "offset": 214,
+     "before": "DM Sans',sans-serif}body{margin:0}a{color:var(--accent);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}header,main,footer{width:min(100% - 40px,760px);margin-inline:auto}header{padding:26px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font:32px/1 'Cormorant Garamond',serif;color:var(--ink)}main{padding:52px 0 64px}h1,h2{font-family:'EB Garamond',serif;font-weight:400;line-height:1.15}h1{font-size:clamp(38px,7vw,56px);margin:10px 0 24px}h2{font-size:30px;margin:36px 0 14px}p{margin:0 0 18px}.label{font:14px/1.4 'Barlow Condensed",
+     "after": "Alegreya Sans',sans-serif}body{margin:0}a{color:var(--accent);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}header,main,footer{width:min(100% - 40px,760px);margin-inline:auto}header{padding:26px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font:32px/1 'Cormorant Garamond',serif;color:var(--ink)}main{padding:52px 0 64px}h1,h2{font-family:'Alegreya',serif;font-weight:400;line-height:1.15}h1{font-size:clamp(38px,7vw,56px);margin:10px 0 24px}h2{font-size:30px;margin:36px 0 14px}p{margin:0 0 18px}.label{font:14px/1.4 'Alegreya Sans Meta"
+    }
+   ]
+  },
+  {
+   "path": "public/fonts/OFL.txt",
+   "beforeSha256": "d756865629205fe8d2a188f218e2eb96b5139753770f4deefd8bbc0311601074",
+   "afterSha256": "797544a5b3093de5b1feae21a061499c671ccd52ac555e9c002fe778b0baeeb6",
+   "replacements": [
+    {
+     "offset": 4358,
+     "before": "",
+     "after": "\n\n===== alegreya =====\n\nCopyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n\n===== alegreya-sans =====\n\nCopyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n"
+    }
+   ]
+  },
+  {
+   "path": "public/fonts/README.md",
+   "beforeSha256": "28b5adbe37f11da860ebe5e0910b7aaf52e158763512484cc5f2f0b71eaf9492",
+   "afterSha256": "eea94c790e60b0e1851f98c2247406b4d2ceff6e5ef114cff006bd2af37dca00",
+   "replacements": [
+    {
+     "offset": 17,
+     "before": "he four Brand V2 typefaces, served first party",
+     "after": "ypefaces of the website, served first party. Fourteen files, about\n301 kB on disk"
+    },
+    {
+     "offset": 101,
+     "before": "Generated by `scripts/build-fonts.py` (`npm run fonts`). Do not add or\nedit a file here by hand; the stylesheet next to them is generated from\nthe same list.",
+     "after": "## Web typography since 2026-12-11\n\n| Role | Family name in CSS | Files |\n| --- | --- | --- |\n| Headings and italics, Czech and English | `Alegreya` | `alegreya-400-normal`, `alegreya-400-italic` |\n| Text, buttons, emphasis | `Alegreya Sans` | `alegreya-sans-400-normal`, `-500-`, `-700-` |\n| Capital labels and navigation | `Alegreya Sans Meta` | the same Medium and Bold files |\n\nA page loads three to five of them, 69 to 116 kB.\n\nNo font size in the site changed. `size-adjust` in `tanmay-fonts.css`\nscales each family so that it sits where the earlier face sat: Alegreya\n90%, Alegreya Sans 110%, Alegreya Sans Meta 86%. A browser without\n`size-adjust` (Safari before 17) shows the same faces at 100%. Text is\nthen a little smaller, headings and labels a little larger. A simulated\nrun without `size-adjust` gave no page a horizontal scroll.\n\nThe five files are built by `scripts/build-fonts.py` from the unmodified\nupstream files in `github.com/google/fonts`, folders `ofl/alegreya` and\n`ofl/alegreyasans`, commit `021c06b794de30df58b379887af96d0f2c7ac6a5`\n(Alegreya 2.009, Alegreya Sans 2.004), with fontTools 4.67.0 and brotli\n1.2.1. The same inputs and versions give the same bytes.\n\n| File | Bytes | SHA-256 |\n| --- | --- | --- |\n| `alegreya-400-normal.woff2` | 22392 | `e47ebfc8679f9819e7c791df40fe9a499e7aeb7034d67fba59598bf08fdbf806` |\n| `alegreya-400-italic.woff2` | 22780 | `cea710c6de5cc9b1a025587f9a5ba947a606302c3dfa73e4a4dde662ac8aa0de` |\n| `alegreya-sans-400-normal.woff2` | 23372 | `1cbd4b72a129d1b05ca2141cdbe4d80de3dce63c726cd2db1f2544cc5a102d58` |\n| `alegreya-sans-500-normal.woff2` | 23596 | `542bfa5170c14ca9a27bc8dd995fe52be3240d6b9dc0a1b03439ddb5dd24ac8f` |\n| `alegreya-sans-700-normal.woff2` | 23644 | `1f79387cbe2c1ecb54b31d4f996183262ec34fd790c954bbc44b001e87359c95` |\n\nOne deliberate difference from upstream: the digits 0 to 9 map to the\nlining numerals. Upstream defaults to old-style numerals. The site was\ndrawn with lining numerals, and the CSS `font` shorthand resets\n`font-feature-settings`, so the default lives in the files.\n`font-variant-numeric` still switches to old-style or tabular numerals.\n\n## Brand V2 faces\n\nThe nine earlier files stay here unchanged: Cormorant Garamond, EB\nGaramond, DM Sans and Barlow Condensed. A test guards them byte for\nbyte. No page sets text in them any more. The logo is an image, and\nCormorant Garamond remains the fallback for its text form.\n\n## Common to all"
+    },
+    {
+     "offset": 2610,
+     "before": "Nine faces, about 181 kB on disk. A Czech page loads roughly 138 kB of\nit, an English page slightly less",
+     "after": "The `unicode-range` in `tanmay-fonts.css` states the same coverage"
+    },
+    {
+     "offset": 2679,
+     "before": "All four families are SIL Open Font License 1.1, which permits hosting\nand subsetting. `OFL.txt` carries the licence text",
+     "after": "`tanmay-fonts.css` is kept by hand. `postbuild.mjs` inlines it into\nevery built page, so there is no extra request in production. The\n`<link>` in `index.html` is what `vite dev` uses"
+    },
+    {
+     "offset": 2864,
+     "before": "`postbuild.mjs` inlines `tanmay-fonts.css` into every built page, so\nthere is no extra request in production. The `<link>` in `index.html` is\nwhat `vite dev` uses",
+     "after": "All families are under the SIL Open Font License 1.1, which permits\nhosting, subsetting and modification. Every file carries its copyright\nand licence in its name table. `OFL.txt` holds the full licence text\nfor Alegreya and Alegreya Sans, and the notices that came with the\npackages the four earlier families were taken from"
+    }
+   ]
+  },
+  {
+   "path": "public/fonts/tanmay-fonts.css",
+   "beforeSha256": "03e1812899f6bf3b008bd901b8b43e669e5c7b5205e66db9afc681af030ab4ad",
+   "afterSha256": "5a102f74b483513af4e3f630117d7da252ca29ae814d7a018700ef5202f43e58",
+   "replacements": [
+    {
+     "offset": 3,
+     "before": "Generated by scripts/build-fonts.py. Do not edit by hand.\n   Brand V2 typefaces, served first party, subset to Latin-1 plus\n   Latin Extended-A. SIL OFL 1.1, see OFL.tx",
+     "after": "Typefaces served first party, subset to Latin-1 plus Latin\n   Extended-A. SIL OFL 1.1, see OFL.txt. Brand V2 faces firs"
+    },
+    {
+     "offset": 3360,
+     "before": "",
+     "after": "/* Web typography since 2026-12-11, built by scripts/build-fonts.py.\n   size-adjust keeps every existing font size and line length.\n   Alegreya Sans Meta is the same Medium and Bold, scaled for\n   capital labels and navigation. */\n@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/alegreya-400-normal.woff2) format('woff2');size-adjust:90%;unicode-range:U+0000-00FF,U+0100-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+00A0,U+00B7,U+FEFF,U+FFFD}\n@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/alegreya-400-italic.woff2) format('woff2');size-adjust:90%;unicode-range:U+0000-00FF,U+0100-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+00A0,U+00B7,U+FEFF,U+FFFD}\n@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/alegreya-sans-400-normal.woff2) format('woff2');size-adjust:110%;unicode-range:U+0000-00FF,U+0100-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+00A0,U+00B7,U+FEFF,U+FFFD}\n@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-sans-500-normal.woff2) format('woff2');size-adjust:110%;unicode-range:U+0000-00FF,U+0100-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+00A0,U+00B7,U+FEFF,U+FFFD}\n@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-700-normal.woff2) format('woff2');size-adjust:110%;unicode-range:U+0000-00FF,U+0100-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+00A0,U+00B7,U+FEFF,U+FFFD}\n@font-face{font-family:'Alegreya Sans Meta';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-sans-500-normal.woff2) format('woff2');size-adjust:86%;unicode-range:U+0000-00FF,U+0100-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+00A0,U+00B7,U+FEFF,U+FFFD}\n@font-face{font-family:'Alegreya Sans Meta';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-700-normal.woff2) format('woff2');size-adjust:86%;unicode-range:U+0000-00FF,U+0100-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+00A0,U+00B7,U+FEFF,U+FFFD}\n"
+    }
+   ]
+  },
+  {
+   "path": "scripts/postbuild.mjs",
+   "beforeSha256": "63c13d65c40627a0e5edcbe5ccd9f6fd0bbe846e130d1f34ca919ee313d8a871",
+   "afterSha256": "d7c375827c8276787003e435724683fb5cc25b4ed21eeed18b66a811bc52a23f",
+   "replacements": [
+    {
+     "offset": 1873,
+     "before": " in each edition. */\r\nconst PRELOAD = {\r\n  cs: [\"/fonts/eb-garamond-400-normal.woff2\", \"/fonts/dm-sans-400-normal.woff2\"],\r\n  en: [\"/fonts/cormorant-garamond-400-normal.woff2\", \"/fonts/dm-sans-400-normal.woff2\"],\r\n}",
+     "after": ", the same in both editions. */\r\nconst PRELOAD = [\"/fonts/alegreya-400-normal.woff2\", \"/fonts/alegreya-sans-400-normal.woff2\"]"
+    },
+    {
+     "offset": 4283,
+     "before": "[lang]",
+     "after": ""
+    }
+   ]
+  },
+  {
+   "path": "src/App.tsx",
+   "beforeSha256": "7323732e840fab9d13fdc290e1af30af01f57f3323fe2070d2bcc89bc6af9dcd",
+   "afterSha256": "abb808014a4a5f741f2c708a88a3cbad03627cfbc804d0caa2710a726b1f0ac2",
+   "replacements": [
+    {
+     "offset": 8033,
+     "before": "--ff-display:'Cormorant Garamond",
+     "after": "/* Webová typografie od 2026-12-11: Alegreya a Alegreya Sans.\n     Velikosti drží size-adjust v public/fonts/tanmay-fonts.css,\n     proto se žádné font-size ve stylech neměnilo. */\n  --ff-display:'Alegreya"
+    },
+    {
+     "offset": 8323,
+     "before": "DM Sans',system-ui,sans-serif;\n  --ff-meta:'Barlow Condensed','DM Sans",
+     "after": "Alegreya Sans',system-ui,sans-serif;\n  --ff-meta:'Alegreya Sans Meta"
+    },
+    {
+     "offset": 9727,
+     "before": "EB Garamond nese diakritiku tiše. Logo zůstává Cormorant. */\nhtml[lang=\"cs\"]{ --ff-display:'EB Garamond',Georgia,serif;",
+     "after": "širší proklad verzálek. Písmo je v obou vydáních stejné. */\nhtml[lang=\"cs\"]{"
+    },
+    {
+     "offset": 30823,
+     "before": "'Barlow Condensed',sans-serif",
+     "after": "var(--ff-meta)"
+    }
+   ]
+  },
+  {
+   "path": "src/components/review-video.css",
+   "beforeSha256": "fec24d6f232084b220532905560b4ce2e0496e5af79946f30e124870c85d6d90",
+   "afterSha256": "e0691e0d90e2a50207e810bf452d8335a69d0123a914b3b6edccd2e2ae96d415",
+   "replacements": [
+    {
+     "offset": 1147,
+     "before": "\"Barlow Condensed\", sans-serif",
+     "after": "var(--ff-meta)"
+    },
+    {
+     "offset": 1315,
+     "before": "\"EB Garamond\", Georgia, serif",
+     "after": "var(--ff-display)"
+    }
+   ]
+  },
+  {
+   "path": "src/mobile/mobile-m4.css",
+   "beforeSha256": "d2747031cd49755828cac623b65230cb87fa67d58c4713b12b6a5eaca88603ae",
+   "afterSha256": "ca8271a2dedc968455e8e12bcebfb151d72884f4e0f1de9499a79573a002c378",
+   "replacements": [
+    {
+     "offset": 13619,
+     "before": "5",
+     "after": "3"
+    }
+   ]
+  },
+  {
+   "path": "src/mobile/mobile.css",
+   "beforeSha256": "343110f3118d1a70f005ebbbc1545d40c09efe0eb4b2fb30ff9963ec214dcead",
+   "afterSha256": "6742d683b860b6da3361decd54e8e090ef114dbb4a1c96c2aad88c8dea650af8",
+   "replacements": [
+    {
+     "offset": 18587,
+     "before": " .tm-mobile[lang=cs] {--ff-display:'EB Garamond',Georgia,serif}\r\n .tm-mobile[lang=en] {--ff-display:'Cormorant Garamond',Georgia,serif}\r\n",
+     "after": ""
+    }
+   ]
+  },
+  {
+   "path": "src/preview-v3.css",
+   "beforeSha256": "4e31397b7d86c13e67747053ae06cd2ec93721ecaf08442a55f9e179db3ddea4",
+   "afterSha256": "5330ab57b08b8110a29243d81105761b0c37771311c328b4c4ffa0ba5455c7b0",
+   "replacements": [
+    {
+     "offset": 15599,
+     "before": "",
+     "after": " /* Alegreya Sans capitals run wider than the condensed face they replaced. On phones narrower than 390px the first pill needs the room to stay on one line. */\n @media (max-width:389px) { .tm-mobile[data-mobile-version][data-preview=\"v3\"] .m-contact .m-contact-actions { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); } }\n"
+    }
+   ]
+  },
+  {
+   "path": "src/runtime-navigation.js",
+   "beforeSha256": "f1c8005974308486cc70f5c2395f52396bb1b9012b8b078127c4b63f9bec5750",
+   "afterSha256": "599e5506af773feca81674d1582e2d5a3f52a097fa2ee46bc07b027eb74ce27b",
+   "replacements": [
+    {
+     "offset": 2951,
+     "before": "lang === 'cs' ? ['eb-garamond-400-normal.woff2', 'dm-sans-400-normal.woff2'] : ['cormorant-garamond-400-normal.woff2', 'dm",
+     "after": "['alegreya-400-normal.woff2', 'alegreya"
+    }
+   ]
+  }
+ ],
+ "additions": [
+  {
+   "path": "public/fonts/alegreya-400-italic.woff2",
+   "size": 22780,
+   "sha256": "cea710c6de5cc9b1a025587f9a5ba947a606302c3dfa73e4a4dde662ac8aa0de"
+  },
+  {
+   "path": "public/fonts/alegreya-400-normal.woff2",
+   "size": 22392,
+   "sha256": "e47ebfc8679f9819e7c791df40fe9a499e7aeb7034d67fba59598bf08fdbf806"
+  },
+  {
+   "path": "public/fonts/alegreya-sans-400-normal.woff2",
+   "size": 23372,
+   "sha256": "1cbd4b72a129d1b05ca2141cdbe4d80de3dce63c726cd2db1f2544cc5a102d58"
+  },
+  {
+   "path": "public/fonts/alegreya-sans-500-normal.woff2",
+   "size": 23596,
+   "sha256": "542bfa5170c14ca9a27bc8dd995fe52be3240d6b9dc0a1b03439ddb5dd24ac8f"
+  },
+  {
+   "path": "public/fonts/alegreya-sans-700-normal.woff2",
+   "size": 23644,
+   "sha256": "1f79387cbe2c1ecb54b31d4f996183262ec34fd790c954bbc44b001e87359c95"
+  },
+  {
+   "path": "scripts/build-fonts.py",
+   "size": 4686,
+   "sha256": "579cc47a086d8aa72e797d1f392fc464405ef87828bcf55e58a55607e8257421"
+  }
+ ]
+}

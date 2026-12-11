@@ -195,8 +195,6 @@
 }
 @media (max-width:899px) {
  .tm-mobile {--m-gutter:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--m-rule:rgba(28,28,26,.23);--m-accent:#743627;--m-dock-height:80px;--text:#1C1C1A;--text-2:#39352f;--text-3:#514940;background:#F4F0EB url('/media/home-v9-1/linen-1x.webp') repeat;background-size:768px auto;color:#1C1C1A;font-family:var(--ff-body);font-size:1rem;line-height:1.6;overflow-x:clip;padding-bottom:var(--m-dock-height);isolation:isolate;}
- .tm-mobile[lang=cs] {--ff-display:'EB Garamond',Georgia,serif}
- .tm-mobile[lang=en] {--ff-display:'Cormorant Garamond',Georgia,serif}
  .tm-mobile * {box-sizing:border-box}
  .tm-mobile :is(h1,h2,h3,p,figure) {margin:0}
  .tm-mobile :is(h1,h2,h3) {font-family:var(--ff-display);font-weight:400;color:inherit;letter-spacing:-.015em}

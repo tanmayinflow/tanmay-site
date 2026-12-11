@@ -37,11 +37,8 @@ if (existsSync(fontCssPath)) {
   fontStyle = "<style>" + readFileSync(fontCssPath, "utf8").replace(/\n/g, "") + "</style>";
 }
 
-/* The two faces that carry the first screen in each edition. */
-const PRELOAD = {
-  cs: ["/fonts/eb-garamond-400-normal.woff2", "/fonts/dm-sans-400-normal.woff2"],
-  en: ["/fonts/cormorant-garamond-400-normal.woff2", "/fonts/dm-sans-400-normal.woff2"],
-};
+/* The two faces that carry the first screen, the same in both editions. */
+const PRELOAD = ["/fonts/alegreya-400-normal.woff2", "/fonts/alegreya-sans-400-normal.woff2"];
 
 /* --------------------------------------------------------------- images */
 const ogFor = (slug, lang) => {
@@ -79,7 +76,7 @@ function head(page) {
   out.push(`<meta name="twitter:title" content="${esc(title)}">`);
   out.push(`<meta name="twitter:description" content="${esc(description)}">`);
   out.push(`<meta name="twitter:image" content="${esc(og)}">`);
-  for (const f of PRELOAD[lang]) {
+  for (const f of PRELOAD) {
     out.push(`<link rel="preload" as="font" type="font/woff2" href="${f}" crossorigin>`);
   }
   const ld = jsonLd(page);

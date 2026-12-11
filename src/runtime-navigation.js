@@ -40,7 +40,7 @@ export function syncRouteMetadata(doc, loc, pathname) {
   if (page.preview) meta('name', 'robots', 'noindex, nofollow');
   else if (page.routeId === 'notfound') meta('name', 'robots', 'noindex,follow');
   else doc.head.querySelector('meta[name="robots"]')?.remove();
-  const fonts = lang === 'cs' ? ['eb-garamond-400-normal.woff2', 'dm-sans-400-normal.woff2'] : ['cormorant-garamond-400-normal.woff2', 'dm-sans-400-normal.woff2'];
+  const fonts = ['alegreya-400-normal.woff2', 'alegreya-sans-400-normal.woff2'];
   const preloads = [...doc.head.querySelectorAll('link[rel="preload"][as="font"]')];
   fonts.forEach((font, index) => {
     const link = preloads[index] || doc.createElement('link');
