@@ -1,3 +1,4 @@
+import {restoreOwnerCopyIfCurrent} from './owner-copy-2026-12-11.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -23,6 +24,7 @@ export function withoutTypography(path, bytes) {
 
 /** Earlier guards call this first, so each still sees the bytes it recorded. */
 export function restoreTypographyIfCurrent(path, bytes) {
+  bytes = restoreOwnerCopyIfCurrent(path, bytes);
   const file = typographyDelta.files.find(item => item.path === path);
   return file && sha(bytes) === file.afterSha256 ? withoutTypography(path, bytes) : bytes;
 }

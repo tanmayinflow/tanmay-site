@@ -82,7 +82,7 @@ export const previewCopy = {
         "Training you have to force yourself into"
       ],
       [
-        "Systém, co tě i přes těžký týden podrží a dodá energii",
+        "Systém, co tě i přes těžký týden ponese a dodá energii",
         "A system that carries you through a hard week and gives you energy"
       ]
     ]

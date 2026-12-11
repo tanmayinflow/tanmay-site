@@ -1,0 +1,19 @@
+{
+ "approvedOn": "2026-12-11",
+ "baseline": "61dfd3615790571c66439a0a0acc5137bc33aa9c",
+ "scope": "Owner-requested wording: in the Czech benefit line the system now \"ponese\" instead of \"podrží\". English unchanged.",
+ "files": [
+  {
+   "path": "src/preview-copy.ts",
+   "beforeSha256": "832f1a3b03e8ce799607ee55400d5f6564119804a7b708aa29da6c94a9f57c76",
+   "afterSha256": "a5ef953b0b13d816bb8d5cd8bbd35d4c1dd118cfbad7e4a9d2f3aeb4bf3b1ad5",
+   "replacements": [
+    {
+     "offset": 2674,
+     "before": "podrží",
+     "after": "ponese"
+    }
+   ]
+  }
+ ]
+}
