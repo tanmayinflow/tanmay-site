@@ -1,3 +1,4 @@
+import {restoreRailSwipeIfCurrent} from './mobile-rail-swipe-2026-12-11.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -8,6 +9,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 /** Earlier guards call this first, so each still sees the bytes it recorded. */
 export function restoreOwnerCopyIfCurrent(path, bytes) {
+  bytes = restoreRailSwipeIfCurrent(path, bytes);
   const file = ownerCopyDelta.files.find(item => item.path === path);
   if (!file || sha(bytes) !== file.afterSha256) return bytes;
   let value = bytes;
