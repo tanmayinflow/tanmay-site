@@ -34,7 +34,7 @@ import { ResponsiveWorkNeeds, ResponsiveWorkOffer } from './desktop/ResponsiveWo
  */
 import { useState, useEffect, useRef, useCallback } from "react";
 import HomeReferences from "./components/HomeReferences";
-import { resolveLocation, syncRouteMetadata, scheduleRouteFocus } from "./runtime-navigation.js";
+import { resolveLocation, syncRouteMetadata, scheduleRouteFocus, focusSection } from "./runtime-navigation.js";
 import MobileSite, { useMobileViewport } from "./mobile/MobileSite";
 import MobileHomePreview from "./mobile/MobileHomePreview";
 import MobileCollaborationPreview from "./mobile/MobileCollaborationPreview";
@@ -442,7 +442,10 @@ html[data-sand="on"] .topbar{ background-image:none }
 .burger b:last-child{ transform:translateY(4px) }
 .burger[aria-expanded="true"] b:first-child{ transform:translateY(0) rotate(45deg) }
 .burger[aria-expanded="true"] b:last-child{ transform:translateY(0) rotate(-45deg) }
-@media (max-width:900px){
+@media (min-width:900px){
+  #main, #rezervace, #kontakt, #co-dostanes, #vzdelani {scroll-margin-top:var(--topbar-h)}
+}
+@media (max-width:899px){
   :root{ --topbar-h:62px }
   .topnav{ display:none }
   .burger{ display:block }
@@ -2896,7 +2899,7 @@ function PagePraxe({ lang }: any) {
     <section className="site-linen page-section practice-work-v8"><SecondaryHomeInkEdge side="bottom" />
       <div className="wrap practice-work-layout">
         <div>
-          <div className="section-head"><div><p className="label rv">{E("Společná práce","Free 20 minutes")}</p><h2 className="h-display h2 rv d1" style={{marginTop:12}}>{L("Co může setkání obsahovat","What a session may include")}</h2></div><p className="page-intro rv d1">{E("Většinu času se hýbeme. Ne všechno ale patří do každého setkání. Vybíráme jen to, co slouží aktuálnímu cíli.","Most of the time we move. Not everything belongs in every session. We choose only what serves the current goal.")}</p></div>
+          <div className="section-head"><div><p className="label rv">{E("Společná práce","Working together")}</p><h2 className="h-display h2 rv d1" style={{marginTop:12}}>{L("Co může setkání obsahovat","What a session may include")}</h2></div><p className="page-intro rv d1">{E("Většinu času se hýbeme. Ne všechno ale patří do každého setkání. Vybíráme jen to, co slouží aktuálnímu cíli.","Most of the time we move. Not everything belongs in every session. We choose only what serves the current goal.")}</p></div>
           <p className="scan-line rv">{E("DOVEDNOST · SÍLA · ROZSAH · POZORNOST","SKILL · STRENGTH · RANGE · ATTENTION")}</p>
           <div className="editorial-list" style={{marginTop:22}}>{session.map((x:any)=><article className="editorial-row rv" key={x[0]}><span className="num">{x[0]}</span><h3>{L(x[1],x[3])}</h3><p>{E(x[2],x[4])}</p></article>)}</div>
         </div>
@@ -2989,7 +2992,7 @@ function PagePribeh({ lang }: any) {
     <header className="site-linen page-hero about-hero-v912b hero-unified">
       <div className="about-hero-scene"><AboutHeroMineral /><div className="wrap">
         <div className="page-hero-grid">
-          <div className="about-hero-copy"><p className="label rv">{E("O mně","About me")}</p><h1 className="h-display h1 rv d1">Kryštof Švec</h1><p className="lead rv d2"><StoryIntroText text={L("Jsem osobní trenér v Praze. Síla, kalistenika a schopnost dobře ovládat vlastní tělo a mysl tvoří základ mé práce. Nejvíc mě ale zajímá, jak z jednotlivých tréninků vzniká praxe, kterou člověk dokáže držet sám.","I am a personal trainer in Prague. Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can sustain on their own.")}/></p><p className="act rv d3"><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div>
+          <div className="about-hero-copy"><p className="label rv">{E("O mně","About me")}</p><h1 className="h-display h1 rv d1">Kryštof Švec</h1><p className="lead rv d2"><StoryIntroText text={previewText(p.storyIntro,lang)}/></p><p className="act rv d3"><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div>
           <AboutHeroPortrait />
         </div>
       </div><SecondaryMaterialMask src="/media/refine-v9-14/home-paper-top.png" className="about-hero-foreground-v912b" /></div><div className="about-hero-proof-v912b"><div className="wrap">
@@ -3022,7 +3025,7 @@ function PagePribeh({ lang }: any) {
           <p className="page-intro rv d1">{E("Proto svou práci opírám také o profesní kvalifikaci a další vzdělání v tréninku, józe a psychologii.","That is why I also ground my work in professional qualifications and further education in training, yoga and psychology.")}</p>
         </div><EducationList lang={lang}/></div></section>
 
-    <section className="site-earth contact-coda"><div className="material-edge material-edge--linen" aria-hidden="true"/><div className="wrap"><h2 className="h-display h2 rv">{L("Co nabízím dnes","What I offer today")}</h2><p className="body-txt rv d1" style={{margin:"18px auto 0"}}>{E("Chceš zesílit, zpevnit se a přestat začínat od pondělí? Začni prvním tréninkem v Praze nebo online. Dostaneš plán na míru a vedení, které se přizpůsobí tvému týdnu.","Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week.")}</p><p className="rv d2" style={{marginTop:28}}><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div></section>
+    <section className="site-earth contact-coda"><div className="material-edge material-edge--linen" aria-hidden="true"/><div className="wrap"><h2 className="h-display h2 rv">{L("Co nabízím dnes","What I offer today")}</h2><p className="body-txt rv d1" style={{margin:"18px auto 0"}}>{previewText(p.storyOffer,lang)}</p><p className="rv d2" style={{marginTop:28}}><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div></section>
   </div>;
 }
 
@@ -3292,13 +3295,21 @@ function OpeningPreview({ lang, work=false }: any) {
       <div className="wrap grid">
         <div className="copy">
           <h1 className="h-display h1 rv d1">
-            {work ? L('Spolupráce','Work together') : 'Kryštof Švec'}
+            {work ? L('Spolupráce','Work with me') : 'Kryštof Švec'}
           </h1>
           <p className="kicker label rv">{c(work?p.workTitle:p.homeKicker)}</p>
-          {!work && <p className="responsive-opening-statement rv d2">{c(p.homeTitle).split(/(?<=\.) (?=A |And )/).map(line=><span key={line}>{line}</span>)}</p>}
-          {work && <p className="responsive-opening-values rv d2"><span>{L('Jistota v těle','Confidence in the body')}</span><span>{L('Radost v srdci','Joy in the heart')}</span><span>{L('Pohyb v životě','Movement in life')}</span></p>}
+          <p className="responsive-opening-statement rv d2">
+            <span>{c(p.homeTitle)}</span>{' '}
+            <span className="movement-subtitle">{c(p.homeSubtitle)}</span>
+          </p>
           <p className="body-txt rv d2">{c(work?p.workLead:p.homeLead)}</p>
-          {work ? <><p className="small rv d3">{c(p.workKicker)}</p><a className="responsive-opening-action rv d3" href="#co-dostanes">{L('Co dostaneš','What you get')}<span aria-hidden="true">↓</span></a></> : <p className="small rv d3">{c(p.micro)}</p>}
+          <p className="small rv d3">{c(work ? p.workKicker : p.micro)}</p>
+          <div className="opening-actions rv d3">
+            <a className="responsive-opening-action" href={work ? "#co-dostanes" : "#rezervace"}>
+              {work ? L("Co dostaneš", "What you get") : c(p.cta)}<span aria-hidden="true">↓</span>
+            </a>
+            {work && <a className="price-jump" href="#cenik">{L("Ceník", "Prices")}</a>}
+          </div>
         </div>
         {noPortrait ? null : (
           <div className="portrait-stage rv d1">
@@ -3332,7 +3343,7 @@ function HomeAudiencePreview({ lang }: any) {
   return <section className="sec sec--edged who" aria-labelledby="h-audience">
  <div className="strata strata--ink strata--hero" aria-hidden="true"/><TerrainCurrent/>
  <div className="wrap grid"><div className="prose"><h2 className="h-display h2 rv" id="h-audience">{c(p.audienceTitle)}</h2>
- <div className="rv d1" style={{marginTop:18}}><PreviewWants lang={lang}/><h3 className="responsive-audience-missing">{L('Co ti chybí','What’s missing')}</h3><p className="body-txt">{c(p.audienceClose)}</p>
+ <div className="rv d1" style={{marginTop:18}}><PreviewWants lang={lang}/><h3 className="responsive-audience-missing">{L('Kde začneme','Where we start')}</h3><p className="body-txt">{c(p.audienceClose)}</p>
  <div className="responsive-audience-action"><Go href="#rezervace" cs="Chci plán přesně pro mě" en="I want a plan made for me"/></div></div></div><SaltoField/></div></section>;
 }
 
@@ -3388,7 +3399,7 @@ function PageSpolupracePreview({ lang }: any) {
         <div className="proof-item"><strong>100+</strong><span>{L("klientů","clients")}</span></div>
         <div className="proof-item proof-item--education"><strong>{L("ODBORNÉ ZÁZEMÍ","PROFESSIONAL BACKGROUND")}</strong>
           <EducationList lang={lang}/>
-          <a className="proof-study" href={routePath("pribeh",lang)}>{L("celé vzdělání →","full education →")}</a>
+          <a className="proof-study" href={routePath("pribeh",lang)+"#vzdelani"}>{L("celé vzdělání →","full education →")}</a>
         </div>
       </div></div>
     </div>
@@ -3434,13 +3445,17 @@ export default function App() {
       if (!next) return;
       e.preventDefault();
       if (href === window.location.pathname && !/^#\//.test(window.location.hash || "")) {
-        window.scrollTo({ top: 0, behavior: "auto" });
+        if (window.location.hash) {
+          window.history.replaceState(window.history.state, "", href + window.location.search);
+        }
+        setMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
       window.history.pushState({}, "", href);
       setLoc(next);
       setMenuOpen(false);
-      window.scrollTo({ top: 0, behavior: "auto" });
+      window.scrollTo({ top: 0, behavior: "instant" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -3448,7 +3463,10 @@ export default function App() {
 
   useEffect(() => {
     const onPop = () => {
-      setLoc(readLocation());
+      const next = readLocation();
+      // A fragment change also fires popstate. Keep focus in the destination section.
+      setLoc(current => current.routeId === next.routeId && current.lang === next.lang &&
+        current.postId === next.postId ? current : next);
       setMenuOpen(false);
     };
     window.addEventListener("popstate", onPop);
@@ -3460,20 +3478,36 @@ export default function App() {
   useEffect(() => {
     syncRouteMetadata(document, loc, window.location.pathname);
     if (firstPaint.current) { firstPaint.current = false; return; }
-    return scheduleRouteFocus(document, window);
+    if (!window.location.hash) return scheduleRouteFocus(document, window);
   }, [loc]);
 
-  // Preview cross-page anchors must scroll after React has mounted the destination.
-  // Existing original routes keep their navigation; education is the new approved anchor.
+  // Ordinary links keep native history and scrolling. Pinned pages own their extra travel.
   useEffect(() => {
-    const hash = window.location.hash;
-    if (!hash) return;
+    const target = () => {
+      try { return document.getElementById(decodeURIComponent(window.location.hash.slice(1))); }
+      catch { return null; }
+    };
+    const focus = () => focusSection(target());
+    window.addEventListener("hashchange", focus);
     let active = true, frame = 0;
-    document.fonts.ready.then(() => {
+    const hash = window.location.hash;
+    if (hash) document.fonts.ready.then(() => {
       if (!active) return;
-      frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({behavior:"instant"}));
+      frame = requestAnimationFrame(() => {
+        if (hash !== window.location.hash) return;
+        const section = target();
+        if (!section) return;
+        if (!section.closest("#root[data-story-page-root], #root[data-preview-page-root]")) {
+          section.scrollIntoView({ behavior: "instant" });
+        }
+        focusSection(section);
+      });
     });
-    return () => { active = false; cancelAnimationFrame(frame); };
+    return () => {
+      active = false;
+      window.removeEventListener("hashchange", focus);
+      cancelAnimationFrame(frame);
+    };
   }, [loc]);
 
   /**

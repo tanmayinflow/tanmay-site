@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { focusSection } from '../runtime-navigation.js';
 import { bindPreviewRailSwipe } from './preview-rail-swipe';
 import { createScrollLayoutScheduler, railProgress, type RailGestureAnchor } from './scroll-layout-scheduler';
 import './preview-mobile-scroll.css';
@@ -77,14 +78,18 @@ export function usePreviewPageScroll(key:string) {
    else{delete page.dataset.previewPageRoot;page.style.removeProperty('--preview-page-pin');before.style.height='0px';after.style.height='0px';}
   };
   const goTo=(target:HTMLElement)=>{
+   if(target.id==='main'){scrollTo({top:0,behavior:'instant'});paint();return;}
    const natural=target.getBoundingClientRect().top-page.getBoundingClientRect().top;
    const travel=stages.filter(s=>s.host!==target&&!s.host.contains(target)&&s.start<natural).reduce((sum,s)=>sum+s.distance,0);
    scrollTo({top:Math.max(0,natural+travel-24),behavior:'instant'});paint();
   };
+  // The main landmark contains the contact section too. Only refine a contact link.
+  const destination=(target:HTMLElement)=>target.matches('.m-contact')
+   ? target.querySelector<HTMLElement>('[data-mobile-contact-target]')||target : target;
   const hash=()=>{
    hashFrame=0;if(!live||!location.hash)return;
    let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
-   const target=document.getElementById(id);if(target&&page.contains(target))goTo(target.querySelector<HTMLElement>('[data-mobile-contact-target]')||target);
+   const target=document.getElementById(id);if(target&&page.contains(target))goTo(destination(target));
   };
   const onHash=()=>{cancelAnimationFrame(hashFrame);hashFrame=requestAnimationFrame(hash);};
   const onClick=(e:MouseEvent)=>{
@@ -93,8 +98,10 @@ export function usePreviewPageScroll(key:string) {
    if(!link||link.hasAttribute('download')||link.target&&link.target!=='_self'||!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
    let id='';try{id=decodeURIComponent(link.hash.slice(1));}catch{return;}
    const target=document.getElementById(id);if(!target)return;
-   e.preventDefault();history.pushState(history.state,'',link.hash);goTo(target.querySelector<HTMLElement>('[data-mobile-contact-target]')||target);
-   target.querySelector<HTMLElement>('h2[tabindex]')?.focus({preventScroll:true});
+   e.preventDefault();
+   if(link.hash!==location.hash)history.pushState(history.state,'',link.hash);
+   goTo(destination(target));
+   focusSection(target);
   };
   const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!document.querySelector('dialog[open],.m-menu[data-open=true]')&&stages.some(s=>s.host.dataset.phase==='active')){escaped=true;configure();}};
   const unbindSwipes=hosts.map(host=>bindPreviewRailSwipe(host.querySelector<HTMLElement>('.preview-benefits-window')!,
@@ -114,7 +121,7 @@ export function usePreviewPageScroll(key:string) {
   window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',onViewport);
   window.addEventListener('pageshow',queueLayout);visualViewport?.addEventListener('resize',onViewport);visualViewport?.addEventListener('scroll',onViewport);
   reduced.addEventListener('change',configure);window.addEventListener('hashchange',onHash);
-  document.addEventListener('click',onClick,true);window.addEventListener('keydown',onKey);
+  document.addEventListener('click',onClick);window.addEventListener('keydown',onKey);
   page.addEventListener('load',queueLayout,true);configure();
   document.fonts.ready.then(()=>{if(live){queueLayout();onHash();}});
   return()=>{
@@ -123,7 +130,7 @@ export function usePreviewPageScroll(key:string) {
    window.removeEventListener('pageshow',queueLayout);visualViewport?.removeEventListener('resize',onViewport);visualViewport?.removeEventListener('scroll',onViewport);
    before.remove();after.remove();smallViewport.remove();delete page.dataset.previewPageRoot;page.style.removeProperty('--preview-page-pin');
    window.removeEventListener('scroll',queue);window.removeEventListener('resize',onViewport);reduced.removeEventListener('change',configure);
-   window.removeEventListener('hashchange',onHash);document.removeEventListener('click',onClick,true);window.removeEventListener('keydown',onKey);page.removeEventListener('load',queueLayout,true);
+   window.removeEventListener('hashchange',onHash);document.removeEventListener('click',onClick);window.removeEventListener('keydown',onKey);page.removeEventListener('load',queueLayout,true);
   };
  },[key]);
 }

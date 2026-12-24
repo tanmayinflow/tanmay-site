@@ -35,19 +35,26 @@ export function MobileHero({ page, lang, preview=false }: {page:'home'|'collabor
     return()=>{cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',measure);};
   },[]);
   const topic=t(page,lang);
-  const subtitle=preview ? previewText(page==='home'?p.homeKicker:p.workTitle,lang) : page==='home'?copy('Opening',0,lang):page==='collaboration'?copy('PageSpoluprace',5,lang):page==='practice'?copy('PagePraxe',3,lang):(lang==='en'?'A trainer who spent a year in a wheelchair':'Trenér, co strávil rok na vozíku');
+  const subtitle=preview ? previewText(page==='home'?p.homeKicker:p.workTitle,lang) : page==='home'?copy('Opening',0,lang):page==='collaboration'?copy('PageSpoluprace',5,lang):page==='practice'?copy('PagePraxe',3,lang):previewText(p.homeKicker,lang);
   const intro=page==='practice'?copy('PagePraxe',2,lang):null;
   const benefits=lang==='en'?['Confidence in your body','Joy in your heart','Movement in your life']:['Jistota v těle','Radost v srdci','Pohyb v životě'];
   const alt=page==='home'?copy('Opening',4,lang):page==='collaboration'?copy('PageSpoluprace',8,lang):page==='practice'?copy('PagePraxe',4,lang):(lang==='en'?'Kryštof Švec, a portrait in a plain black T-shirt.':'Kryštof Švec, portrét v černém tričku bez potisku.');
   return <><header className={'m-hero m-hero--'+(preview&&page==='collaboration'?'home preview-collaboration-hero':page)} ref={hero}>
-    <div className="m-hero-identity">{page==='practice'&&<MobileVajraBell/>}<h1>{page==='home'?'Kryštof Švec':page==='about'?'Kryštof':topic}</h1><p className="m-hero-service">{page==='about'?<><span>{lang==='en'?'A trainer':'Trenér,'}</span><span>{lang==='en'?'who spent a year in a wheelchair':'co strávil rok na vozíku'}</span></>:subtitle}</p>{page==='collaboration'&&!preview&&<p className="m-hero-intro m-hero-benefits">{benefits.map(benefit=><span key={benefit}>{benefit}</span>)}</p>}{intro&&<p className="m-hero-intro"><RichText>{intro}</RichText></p>}</div>
+    <div className="m-hero-identity">{page==='practice'&&<MobileVajraBell/>}<h1>{page==='home'?'Kryštof Švec':page==='about'?'Kryštof':topic}</h1><p className="m-hero-service">{subtitle}</p>{page==='collaboration'&&!preview&&<p className="m-hero-intro m-hero-benefits">{benefits.map(benefit=><span key={benefit}>{benefit}</span>)}</p>}{intro&&<p className="m-hero-intro"><RichText>{intro}</RichText></p>}</div>
     <div className="m-hero-scene">{page!=='practice'&&<Mineral kind={preview&&page==='collaboration'?'home':page}/>} {page==='collaboration'?(preview?<Photo asset="home" alt={copy('Opening',4,lang)} eager className="m-hero-photo"/>:<MobileCollaborationPortrait alt={alt}/>):<>{page==='practice'?<PracticeLsitPhoto lang={lang}/>:<Photo asset={page} alt={alt} eager className="m-hero-photo"/>}</>}<MaterialEdge tone={page==='home'?'dark':'linen'}/></div>
-  </header>{preview&&page==='collaboration'&&<div className="preview-collab-caption m-inner"><p>{benefits.map(benefit=><span key={benefit}>{benefit}</span>)}</p></div>}{page==='home'&&<div className="m-hero-caption m10-home-caption m-dark"><h2 id="m-home-statement">{preview?previewText(p.homeTitle,lang).split(/(?<=\.) (?=A |And )/).map(line=><span className="preview-statement-line" key={line}>{line}</span>):copy('Opening',1,lang)}</h2></div>}</>;
+  </header>
+  {preview && (page==='home'||page==='collaboration') ?
+    <div className={page==='home'?'m-hero-caption m10-home-caption m-dark movement-caption':'m-inner movement-caption movement-caption--work'}>
+      <h2 id={page==='home'?'m-home-statement':'m-work-statement'}>{previewText(p.homeTitle,lang)}</h2>
+      <p className="movement-subtitle">{previewText(p.homeSubtitle,lang)}</p>
+    </div>
+    : page==='home' && <div className="m-hero-caption m10-home-caption m-dark"><h2 id="m-home-statement">{copy('Opening',1,lang)}</h2></div>}
+  </>;
 }
 export function MobileProof({lang,preview=false,educationLink=true}:{lang:string;preview?:boolean;educationLink?:boolean}) {
   const c=(i:number)=>copy('PagePribeh',i,lang);
   const credentials=[...c(6).split(' · '),...c(7).split(' · ')].map(item=>item.charAt(0).toUpperCase()+item.slice(1)).sort((a,b)=>b.length-a.length);
-  return <div className="m-proof"><div className="m-proof-education"><h2 className="m-eyebrow">{lang==='en'?'Professional education':'Odborné vzdělání'}</h2>{preview?<EducationList lang={lang}/>:<ul className="m-proof-credentials">{credentials.map(item=><li key={item}>{item}</li>)}</ul>}{preview&&educationLink&&<a className="m-text-link" href={routePath("pribeh",lang)+"#vzdelani"}>{lang==="en"?"full education →":"celé vzdělání →"}</a>}</div><div className="m-proof-numbers"><div><strong>{lang==='en'?'10 years':'10 let'}</strong><span>{lang==='en'?'personal practice':'vlastní praxe'}</span></div><div><strong>100+</strong><span>{lang==='en'?'happy clients':'spokojených klientů'}</span></div></div></div>;
+  return <div className="m-proof"><div className="m-proof-education"><h2 className="m-eyebrow">{lang==='en'?'Professional education':'Odborné vzdělání'}</h2>{preview?<EducationList lang={lang}/>:<ul className="m-proof-credentials">{credentials.map(item=><li key={item}>{item}</li>)}</ul>}{preview&&educationLink&&<a className="m-text-link" href={routePath("pribeh",lang)+"#vzdelani"}>{lang==="en"?"full education →":"celé vzdělání →"}</a>}</div><div className="m-proof-numbers"><div><strong>{lang==='en'?'10 years':'10 let'}</strong><span>{lang==='en'?'personal practice':'vlastní praxe'}</span></div><div><strong>100+</strong><span>{lang==='en'?'clients':'klientů'}</span></div></div></div>;
 }
 export function ClientAccess({lang}:{lang:string}) {
   const text=copy('ClientStrip',2,lang);

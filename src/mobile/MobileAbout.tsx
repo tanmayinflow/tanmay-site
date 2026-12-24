@@ -1,5 +1,6 @@
 import { EducationColumns } from './PreviewEducation';
 import { routePath } from '../site.js';
+import { previewCopy, previewText } from '../preview-copy';
 import { approvedLists } from './approved-content';
 import { mobileText as t } from './mobile-copy';
 import { copy, Chapter, Photo, Rail } from './MobileElements';
@@ -10,7 +11,7 @@ import { MobileVajra } from './MobileVajra';
 
 export default function MobileAbout({lang}:{lang:string}) {
   const c=(i:number)=>copy('PagePribeh',i,lang);
-  const introduction=c(1).slice(c(1).indexOf('.')+1).trimStart();
+  const introduction=previewText(previewCopy.storyIntro,lang);
   return <>
     <MobileHero page="about" lang={lang}/>
     <div id="mobilni-obsah" className="m-about-intro-copy"><div className="m-inner"><p>{introduction.split(/(držet sám|sustain on their own)/).map((part,i)=>/^(držet sám|sustain on their own)$/.test(part)?<strong key={i}>{part}</strong>:part)}</p><a className="m-text-link preview-story-cta" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></div></div>
@@ -25,6 +26,6 @@ export default function MobileAbout({lang}:{lang:string}) {
       <p><RichText>{c(24)}</RichText></p>
       <EducationColumns lang={lang}/>
     </Chapter>
-    <Chapter title={c(34)} className="m-offer"><p>{lang==='en'?'Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week.':'Chceš zesílit, zpevnit se a přestat začínat od pondělí? Začni prvním tréninkem v Praze nebo online. Dostaneš plán na míru a vedení, které se přizpůsobí tvému týdnu.'}</p><a className="m-text-link preview-story-cta" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></Chapter>
+    <Chapter title={c(34)} className="m-offer"><p>{previewText(previewCopy.storyOffer,lang)}</p><a className="m-text-link preview-story-cta" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></Chapter>
   </>;
 }

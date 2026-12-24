@@ -50,6 +50,16 @@ export function syncRouteMetadata(doc, loc, pathname) {
   preloads.slice(fonts.length).forEach(link => link.remove());
 }
 
+/** Move the keyboard starting point with a section jump without scrolling twice. */
+export function focusSection(section) {
+  if (!section?.matches('main, section')) return;
+  const heading = section.querySelector('h1,h2') || section;
+  const temporary = !heading.hasAttribute('tabindex');
+  if (temporary) heading.setAttribute('tabindex', '-1');
+  heading.focus({preventScroll:true});
+  if (temporary) heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), {once:true});
+}
+
 /** Focus new content after a menu finishes closing; preserve the scroll position. */
 export function scheduleRouteFocus(doc, win) {
   let frame = 0, observer;

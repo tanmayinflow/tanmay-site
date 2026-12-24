@@ -174,6 +174,10 @@
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-benefits:not(.preview-barriers) { margin-bottom:8px; }
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-benefits + #jak-to-funguje { padding-top:12px; }
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-collaboration-hero[data-large-text="true"] .m-hero-service { height:auto; }
+ /* Reserve the actual line count on small phones so the caption clears the portrait. */
+ @media (max-width:374px), (max-height:700px) {
+  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-collaboration-hero .m-hero-service {height:auto}
+ }
  @container m-chapter (max-width:17em) {
   .tm-mobile[data-mobile-version][data-preview="v3"] .m-home-work .m-work-layout { padding-left:4px; }
  }
@@ -418,7 +422,7 @@
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-review-lead em {font-style:italic}
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-coach-vajra {display:block;width:54px;height:auto;margin:14px auto 0;color:var(--m-body);opacity:.75;transform:rotate(-24deg)}
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-collab-caption p {justify-content:center;gap:16px;font-size:clamp(1rem,4.2vw,1.1875rem)}
- .tm-mobile[data-mobile-version][data-preview="v3"] .preview-work-welcome .preview-work-location {max-width:none;font-size:clamp(.6875rem,2.8vw,.8125rem);white-space:nowrap}
+ .tm-mobile[data-mobile-version][data-preview="v3"] .preview-work-welcome .preview-work-location {max-width:none;font-size:clamp(.6875rem,2.8vw,.8125rem);text-wrap:balance}
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-week-example {color:#ca795b}
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-row {width:fit-content;max-width:100%;margin:28px auto;grid-template-columns:104px minmax(0,180px);gap:20px}
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-illustration {width:104px}
@@ -451,4 +455,50 @@
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-dock :is(.m-dock-primary,.m-dock-message) {
   box-shadow:0 2px 7px rgba(28,28,26,.08);
  }
+}
+
+/* Keep the first action and pricing link together on the offer pages. */
+@media (min-width:900px) {
+  [data-preview="v3"] .responsive-opening .opening-actions {margin-top:24px}
+  [data-preview="v3"] .responsive-opening .opening-actions .responsive-opening-action {margin:0}
+  [data-preview="v3"] .responsive-opening .opening-actions a:hover {text-decoration:underline;text-underline-offset:.25em}
+  [data-preview="v3"] .opening.responsive-opening.surf--sand > .wrap.grid {
+    padding-bottom:min(8vh,80px);
+  }
+}
+[data-preview="v3"] .opening-actions {display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+[data-preview="v3"] :is(.opening-actions,.small) .price-jump {
+  display:inline-flex;align-items:center;min-height:44px;
+  color:inherit;text-decoration:underline;text-underline-offset:.24em
+}
+[data-preview="v3"] .opening-actions .price-jump {padding-inline:6px;font-weight:500}
+[data-preview="v3"] :is(.opening-actions a,.small .price-jump):focus-visible {outline:2px solid currentColor;outline-offset:5px}
+[data-preview="v3"] .preview-work-welcome .opening-actions {justify-content:center;gap:6px 16px}
+
+/* Shared opening on Home and Work with me. Keep the two lines distinct at narrow widths. */
+[data-preview="v3"] .responsive-opening-statement .movement-subtitle {
+  margin-top: .48em;
+  font-size: .63em;
+  line-height: 1.32;
+  color: var(--earth);
+  text-wrap: balance;
+}
+@media (max-width: 899px) {
+  .tm-mobile[data-preview="v3"] .movement-caption { text-align: center; }
+  .tm-mobile[data-preview="v3"] .movement-caption--work { padding-block-start: 18px; color: var(--m-accent); }
+  .tm-mobile[data-preview="v3"] .movement-caption--work h2 { font-size: 1.75rem; line-height: 1.2; margin: 0; }
+  .tm-mobile[data-preview="v3"] .movement-caption .movement-subtitle {
+    margin: .4em auto 0;
+    font: 400 clamp(1.0625rem, 4.65vw, 1.3125rem)/1.32 var(--ff-display);
+    color: inherit;
+    text-wrap: balance;
+  }
+}
+
+/* On phones leave the message above the fixed contact buttons. The small
+   viewport stays stable when the browser toolbar collapses. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .tm-mobile[data-mobile-version="M10"][data-preview="v3"] .m-hero.m-hero--home:not([data-large-text="true"]) {
+    height: max(20rem, calc(100svh - var(--m-hero-header-height, var(--m-header-height)) - 12rem - env(safe-area-inset-bottom, 0px)));
+  }
 }

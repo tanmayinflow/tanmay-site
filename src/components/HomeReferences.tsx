@@ -26,25 +26,6 @@ export default function HomeReferences({ lang = "cs", preview = false }: { lang?
   const activeRef = useRef(0);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const readerButtons = useRef<(HTMLButtonElement | null)[]>([]);
-  const endPointer = rail.viewportProps.onPointerUp;
-  const pointerInRail = useRef(false);
-  // A mouse selection can end outside the rail; release its navigation guard too.
-  useEffect(() => {
-    const release = () => {
-      if (!pointerInRail.current) return;
-      pointerInRail.current = false;
-      endPointer();
-    };
-    const blur = () => { pointerInRail.current = false; };
-    document.addEventListener("pointerup", release);
-    document.addEventListener("pointercancel", release);
-    window.addEventListener("blur", blur);
-    return () => {
-      document.removeEventListener("pointerup", release);
-      document.removeEventListener("pointercancel", release);
-      window.removeEventListener("blur", blur);
-    };
-  }, [endPointer]);
   useEffect(() => {
     activeRef.current = active;
     setAnnouncement(language === "cs"
@@ -96,8 +77,7 @@ export default function HomeReferences({ lang = "cs", preview = false }: { lang?
           aria-label={tr("Zkušenosti klientek", "Client experiences")}>
           <div className="tmr-viewport" id={rail.id} ref={viewport} tabIndex={0}
             aria-label={tr("Recenze. Posouvejte šipkami nebo tahem.", "Reviews. Use arrow keys or swipe.")}
-            {...rail.viewportProps}
-            onPointerDown={() => { pointerInRail.current = true; rail.viewportProps.onPointerDown(); }}>
+            {...rail.viewportProps}>
             {rail.slots.map(({physical, index: i, clone}) => {
               const review = reviews[i];
               return <article key={physical} className="tmr-slide" role="group"

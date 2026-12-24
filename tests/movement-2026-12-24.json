@@ -1,0 +1,391 @@
+{
+  "baseline": "e24b05ae3a1766ba4be4f5a63fe47cc48312c99f",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "beforeSha256": "1052fb260b3190fbfa4d00a9fc12e64c35cfdc2d7f4ceda687f6558d3e456ccd",
+      "afterSha256": "9a142e7961bf967b15b7f3b7a4a7f705333610d0a8594db0884eb824847f75be",
+      "replacements": [
+        {
+          "offset": 166858,
+          "before": "L(\"Jsem osobní trenér v Praze. Síla, kalistenika a schopnost dobře ovládat vlastní tělo a mysl tvoří základ mé práce. Nejvíc mě ale zajímá, jak z jednotlivých tréninků vzniká praxe, kterou člověk dokáže držet sám.\",\"I am a personal trainer in Prague. Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can sustain on their own.\"",
+          "after": "previewText(p.storyIntro,lang"
+        },
+        {
+          "offset": 173657,
+          "before": "E(\"Chceš zesílit, zpevnit se a přestat začínat od pondělí? Začni prvním tréninkem v Praze nebo online. Dostaneš plán na míru a vedení, které se přizpůsobí tvému týdnu.\",\"Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week.\"",
+          "after": "previewText(p.storyOffer,lang"
+        },
+        {
+          "offset": 201845,
+          "before": "{!work && <p className=\"responsive-opening-statement rv d2\">{c(p.homeTitle).split(/(?<=\\.) (?=A |And )/).map(line=><span key={line}>{line}</span>)}</p>}\n          {work && <p className=\"responsive-opening-values rv d2\"><span>{L('Jistota v těle','Confidence in the body')}</span><span>{L('Radost v srdci','Joy in the heart')}</span><span>{L('Pohyb v životě','Movement in life')}</span></p>}",
+          "after": "<p className=\"responsive-opening-statement rv d2\">\n            <span>{c(p.homeTitle)}</span>{' '}\n            <span className=\"movement-subtitle\">{c(p.homeSubtitle)}</span>\n          </p>"
+        },
+        {
+          "offset": 204242,
+          "before": "Co ti chybí','What’s missing",
+          "after": "Kde začneme','Where we start"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/MobileAbout.tsx",
+      "beforeSha256": "6ce6420ac061df6ce3ce7939724e173f0a05da4d433f55cbfbf536a93f2fea2b",
+      "afterSha256": "ee63480130cdc66b45d529c1c109209997d45f1862c2070312016f69d49b8cf8",
+      "replacements": [
+        {
+          "offset": 95,
+          "before": "",
+          "after": "\nimport { previewCopy, previewText } from '../preview-copy';"
+        },
+        {
+          "offset": 649,
+          "before": "c(1).slice(c(1).indexOf('.')+1).trimStart(",
+          "after": "previewText(previewCopy.storyIntro,lang"
+        },
+        {
+          "offset": 2352,
+          "before": "lang==='en'?'Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week.':'Chceš zesílit, zpevnit se a přestat začínat od pondělí? Začni prvním tréninkem v Praze nebo online. Dostaneš plán na míru a vedení, které se přizpůsobí tvému týdnu.'",
+          "after": "previewText(previewCopy.storyOffer,lang)"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/MobileHomePreview.tsx",
+      "beforeSha256": "85e927dfb7b8345455c6009f193d191b9fc869ae0585c4afd0c6bf6ff3b10637",
+      "afterSha256": "4f33a855ed525a3ae444d74fa8d47cc621e9605c8f1ddf909965aec77c3caa85",
+      "replacements": [
+        {
+          "offset": 1898,
+          "before": "\"What’s missing\":'Co ti chybí",
+          "after": "'Where we start':'Kde začneme"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/MobileShared.tsx",
+      "beforeSha256": "f65bb760af55e6b7d8354f21c3d8f0a2db1356dfbc9f468525f0f7b3c8a2f935",
+      "afterSha256": "0df4fc751c7e763ada5160c5d9734747ebee293f6bb3d5465070845a410d088d",
+      "replacements": [
+        {
+          "offset": 2474,
+          "before": "(lang==='en'?'A trainer who spent a year in a wheelchair':'Trenér, co strávil rok na vozíku'",
+          "after": "previewText(p.homeKicker,lang"
+        },
+        {
+          "offset": 3319,
+          "before": "page==='about'?<><span>{lang==='en'?'A trainer':'Trenér,'}</span><span>{lang==='en'?'who spent a year in a wheelchair':'co strávil rok na vozíku'}</span></>:",
+          "after": ""
+        },
+        {
+          "offset": 4019,
+          "before": "{preview&&page==='collaboration'&&<div className=\"preview-collab-caption m-inner\"><p>{benefits.map(benefit=><span key={benefit}>{benefit}</span>)}</p></div>}{page==='home'&&<div className=\"m-hero-caption m10-home-caption m-dark\"><h2 id=\"m-home-statement\">{preview?previewText(p.homeTitle,lang).split(/(?<=\\.) (?=A |And )/).map(line=><span className=\"preview-statement-line\" key={line}>{line}</span>):copy('Opening',1,lang)}</h2></div>}",
+          "after": "\n  {preview && (page==='home'||page==='collaboration') ?\n    <div className={page==='home'?'m-hero-caption m10-home-caption m-dark movement-caption':'m-inner movement-caption movement-caption--work'}>\n      <h2 id={page==='home'?'m-home-statement':'m-work-statement'}>{previewText(p.homeTitle,lang)}</h2>\n      <p className=\"movement-subtitle\">{previewText(p.homeSubtitle,lang)}</p>\n    </div>\n    : page==='home' && <div className=\"m-hero-caption m10-home-caption m-dark\"><h2 id=\"m-home-statement\">{copy('Opening',1,lang)}</h2></div>}\n  "
+        },
+        {
+          "offset": 5555,
+          "before": "happy clients':'spokojených ",
+          "after": "clients':'"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/PreviewDetails.tsx",
+      "beforeSha256": "0019ffa9227c0e6c5ac4fe919d18d0e37352ff8616eb6552ce593a106b75811a",
+      "afterSha256": "8e8501016b1d47c14c7e4f514d28d5bb2091e1504b9996396f93001e96d343f8",
+      "replacements": [
+        {
+          "offset": 211,
+          "before": "Owner's latest mobile wording; the desktop proposal keeps its reviewed copy",
+          "after": "Shared overrides used by both public layouts"
+        },
+        {
+          "offset": 386,
+          "before": " bio:previewCopy.bio.map(text=>text.replace(' a jasná priorita','').replace(' and a clear priority','')),\n cheer:previewCopy.cheer.map(text=>text.replace('roztleskávač a rovnocenný přítel','roztleskávač, průvodce a rovnocenný přítel').replace('cheerleader and a friend on equal terms','cheerleader, guide and a friend on equal terms').replace('hecuju tě','povzbuzuju').replace('push you on','encourage you')),\n destination:['Silnější a lehčí tělo, které se ti líbí. Energie na celý den. Sebevědomí a klid ve svém těle. Pohyb, na který se těšíš.','A stronger, lighter body you like. Energy for the whole day. Confidence and calm in your own body. Movement you look forward to.'],\n",
+          "after": ""
+        },
+        {
+          "offset": 689,
+          "before": "'v síle,','v síle a bez bolesti.').replace('many strong years ahead,','many strong, pain-free years ahead.').replace(",
+          "after": ""
+        },
+        {
+          "offset": 1281,
+          "before": " why:['Proč 4 týdny? Začne tě to bavit a uvidíš, že plán drží i v horším týdnu.','Why 4 weeks? You will start enjoying it and see that the plan holds up even during a difficult week.'],\n",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "path": "src/preview-copy.ts",
+      "beforeSha256": "03581203a43bfa81e63ee2c894dca2ef113598a449f5fcf69f13972079511fd5",
+      "afterSha256": "647c5af7a85393616f1b3821e9fef5d9293ee77b79f7a50137e487ba5401f85f",
+      "replacements": [
+        {
+          "offset": 3,
+          "before": "Exact owner-approved brief 3.2; preview-only. Year-round closing selected.\r\nimport { WHATSAPP_URL, MAIL",
+          "after": "Shared public copy for the desktop and mobile layouts, including review routes.\r\nimport { WHATSAPP_URL, MAIL, MOVEMENT"
+        },
+        {
+          "offset": 369,
+          "before": "jdeme 3 důvody, proč ti to zatím nejde, a tvůj první krok.\",\r\n    \"We find 3 reasons it hasn’t worked yet, and your first step",
+          "after": " úvod si můžeme na 15 minut zavolat.\",\r\n    \"We can start with a 15-minute call"
+        },
+        {
+          "offset": 589,
+          "before": "\r\n    \"Zesílíš. Zhubneš. A tentokrát vydržíš.\",\r\n    \"You’ll get stronger. You’ll lose fat. And this time it’ll last",
+          "after": "MOVEMENT.cs.title, MOVEMENT.en.title],\r\n  \"homeSubtitle\": [MOVEMENT.cs.subtitle, MOVEMENT.en.subtitle],\r\n  \"storyIntro\": [\r\n    `„${MOVEMENT.cs.title}“ Pro mě to začíná tím, že si i uprostřed těžkého cviku všimnu, jak dýchám. Jako trenéra mě nejvíc zajímá, jak z tréninků vzniká praxe, kterou člověk dokáže držet sám.`,\r\n    `“${MOVEMENT.en.title}” For me, that starts with noticing how I breathe in the middle of a hard exercise. As a coach, I want to help people build a practice they can sustain on their own.`\r\n  ],\r\n  \"storyOffer\": [\r\n    \"V Praze i online tě provedu prvním tréninkem. Ukážu ti, jak na něj navázat doma, venku nebo v posilovně.\",\r\n    \"In Prague or online, I’ll guide you through your first session and show you how to keep going at home, outdoors or in the gym"
+        },
+        {
+          "offset": 1449,
+          "before": "Síla s vlastní vahou a plán, který unese i těžký týden. Ty jen přijdeš, zbytek vedu já.\",\r\n    \"Bodyweight strength and a plan that survives a hard week. You just show up, I lead the rest",
+          "after": "Chceš se naučit stojku? Nebo zase s lehkostí vstát ze země? Obojí mě baví učit. Ukážu ti, kde začít a jak pokračovat i beze mě.\",\r\n    \"Want to learn a handstand? Or get up from the floor with ease again? I love teaching both. I’ll show you where to start and how to keep going on your own"
+        },
+        {
+          "offset": 1792,
+          "before": "Co od svého těla opravdu chceš?\",\r\n    \"What do you really want from your body",
+          "after": "Na co chceš mít sílu?\",\r\n    \"What do you want to be strong for"
+        },
+        {
+          "offset": 1896,
+          "before": "Líbit se sobě i ostatním.\",\r\n      \"To like what you see, and be like",
+          "after": "Zvládnout první shyb nebo stojku.\",\r\n      \"To do my first pull-up or handstan"
+        },
+        {
+          "offset": 2008,
+          "before": "sílu a energii na celý den.\",\r\n      \"Strength and energy for the whole day",
+          "after": "večer ještě energii na hraní s dětmi.\",\r\n      \"To have energy left to play with the kids in the evening"
+        },
+        {
+          "offset": 2237,
+          "before": "Přestat začínat od pondělí.\",\r\n      \"To stop starting over on Monday",
+          "after": "Vyrazit na celý den do hor.\",\r\n      \"To spend a whole day in the mountains"
+        },
+        {
+          "offset": 2357,
+          "before": "Všechno tohle jde. Nechybí ti vůle. Chybí ti plán na míru a někdo, kdo tě povede.\",\r\n    \"All of this is possible. You don’t lack willpower. You lack a plan made for you and someone to lead you",
+          "after": "Ukážeš mi, co ti jde a kde se pohyb zadrhne. Společně najdeme variantu cviku, která ti dá zabrat a ke které se budeš chtít vracet.\",\r\n    \"Show me what feels easy and where you get stuck. Together we’ll find a version of the movement that challenges you and makes you want to come back"
+        },
+        {
+          "offset": 3227,
+          "before": "Tělo, co vypadá dobře a hlavně tě podrží i ve stáří\",\r\n        \"A body that looks good and, above all, carries you into old age",
+          "after": "Nový pohyb rozdělený na kroky, které zvládneš\",\r\n        \"A new skill broken down into manageable steps"
+        },
+        {
+          "offset": 3685,
+          "before": "Plán, co platí jen v dobrých dnech, je ztrátou tvé energie a času.\",\r\n    \"A plan that only works on good days wastes your energy and time",
+          "after": "Když se ti změní týden, změníme i trénink.\",\r\n    \"When your week changes, we adjust your training"
+        },
+        {
+          "offset": 3927,
+          "before": "Zhubneš a zpevníš se.\",\r\n        \"You’ll lose fat and firm up",
+          "after": "Radost z pohybu.\",\r\n        \"The joy of movement"
+        },
+        {
+          "offset": 4007,
+          "before": "V zrcadle konečně uvidíš tělo svých snů.\",\r\n        \"In the mirror you’ll finally see the body of your dreams",
+          "after": "Chvíli visíš na kruzích, pak zkoušíš stojku u zdi. Časem zjistíš, co tě baví natolik, že si to chceš zkusit znovu.\",\r\n        \"Hang from the rings, then try a handstand against the wall. Find the movement you want to try again"
+        },
+        {
+          "offset": 4294,
+          "before": "ilné, spolehlivé tělo, co nebolí.\",\r\n        \"A strong, reliable body that doesn’t hurt",
+          "after": "íla pro běžný den.\",\r\n        \"Everyday strength"
+        },
+        {
+          "offset": 4378,
+          "before": "Doběhneš autobus. Nákup, dítě v náručí i pět pater schodů zvládneš bez funění.\",\r\n        \"You’ll catch the bus. Shopping bags, a child in your arms, five flights of stairs, all without gasping",
+          "after": "Na tréninku zvedáš činku. Doma neseš nákup do pátého patra.\",\r\n        \"In the gym you lift a weight. At home you carry the groceries up five flights of stairs"
+        },
+        {
+          "offset": 4591,
+          "before": "Více energie.\",\r\n        \"More energy",
+          "after": "Rovnováha.\",\r\n        \"Balance"
+        },
+        {
+          "offset": 4654,
+          "before": "Ráno vstaneš svěží a večer ti zbyde síla na své lidi i na sebe.\",\r\n        \"You wake up fresh and still have strength in the evening for your people and yourself",
+          "after": "Zkus si ve stoji na jedné noze pomalu natáhnout ponožku. I tohle je trénink rovnováhy.\",\r\n        \"Try putting on a sock slowly while standing on one leg. That’s balance training, too"
+        },
+        {
+          "offset": 4890,
+          "before": "Budeš se hýbat lehce i v sedmdesáti.\",\r\n        \"You’ll move easily at seventy",
+          "after": "Jistota v pohybu.\",\r\n        \"Confidence in movement"
+        },
+        {
+          "offset": 4974,
+          "before": "Komplexní trénink a síla jsou tvoje pojistka na dlouhý život.\",\r\n        \"All-round training and strength are your insurance for a long life",
+          "after": "Dřep, opora o ruce, vstávání ze země. Začneme v rozsahu, ve kterém máš pohyb pod kontrolou.\",\r\n        \"Squat, put weight on your hands, get up from the floor. We start in a range you can control"
+        },
+        {
+          "offset": 5224,
+          "before": "Sebevědomí a živost.\",\r\n        \"Confidence and vitality",
+          "after": "Kdy přidat a kdy ubrat.\",\r\n        \"When to push and when to rest"
+        },
+        {
+          "offset": 5325,
+          "before": "estaneš řešit okolí a najdeš svou vlastní hodnotu.\",\r\n        \"You stop worrying about what others think and find your own worth",
+          "after": "i posledním opakování si všimni, jestli ještě dýcháš volně a máš pohyb pod kontrolou.\",\r\n        \"On your last rep, notice whether you’re still breathing freely and moving with control"
+        },
+        {
+          "offset": 5576,
+          "before": "Začneš kvůli postavě. Vydržíš, protože si své tělo a pohyb zamiluješ.\",\r\n    \"You’ll start for the body. You’ll stay because you’ll fall in love with your body and with movement",
+          "after": "Ať máš z pohybu radost i za třicet let.\",\r\n    \"So you can still enjoy moving thirty years from now"
+        },
+        {
+          "offset": 5876,
+          "before": "Najdeme 3 důvody, proč ti to zatím nejde. Odejdeš s jasným rozhodnutím.\",\r\n        \"We find 3 reasons it hasn’t worked yet. You leave with a clear decision",
+          "after": "Řekneš mi, co chceš zvládnout a co ti v tom zatím brání. Domluvíme se, kde začít.\",\r\n        \"Tell me what you want to do and what’s getting in the way. We’ll decide where to start"
+        },
+        {
+          "offset": 6609,
+          "before": "mezi nimi v aplikaci. Zesílíš a uvidíš, že to drží.\",\r\n        \"4 sessions in a month and a plan in between in the app. You get stronger and see that it hold",
+          "after": "v aplikaci. Mezi setkáními si vyzkoušíš, co ti funguje doma nebo venku.\",\r\n        \"Four sessions in a month and a plan in the app. Between sessions, try out what works for you at home or outdoor"
+        },
+        {
+          "offset": 6972,
+          "before": "Domluvíme si setkání. Najdeme 3 důvody, proč ti to zatím nejde. Odejdeš s jasným rozhodnutím.\",\r\n        \"We arrange a meeting. We find 3 reasons it hasn’t worked yet. You leave with a clear decision",
+          "after": "Napíšeš mi, co chceš zvládnout. Domluvíme si první trénink nebo 15 minut zdarma na telefonu.\",\r\n        \"Tell me what you want to work on. We’ll arrange your first session or a free 15-minute call"
+        },
+        {
+          "offset": 8324,
+          "before": "Pohyb byl tím, o co jsem se vždy opíral. Pak přišla těžká nehoda. Rok jsem strávil na vozíku a návrat mi trval dva roky. Až potom jsem se stal trenérem na plný úvazek. Teď chápu, proč je zdraví a tohle tělo ta nejcennější věc a jasná priorita. Rok jsem vedl studio jako hlavní trenér. Celkem jsem trénoval víc než 100 lidí. Nehoda není moje kvalifikace, ale vysvětluje, proč tuhle práci beru vážně.\",\r\n    \"I’m Kryštof. Movement was what I always relied on. Then came a serious accident. I spent a year in a wheelchair, and my recovery took two years. Only after that did I become a full-time trainer. Now I understand why health and this body are the most precious things and a clear priority. I ran a studio for a year as head trainer. In total I have trained more than 100 people. The accident isn’t my qualification. It explains why I take this work seriously",
+          "after": "Z parkouru si do tréninku beru hravost, z kalisteniky trpělivost a z jógy pozornost k dechu. Po těžké nehodě jsem strávil rok na vozíku. Návrat k pohybu mi trval dva roky. Až potom jsem se stal trenérem na plný úvazek. Rok jsem vedl studio jako hlavní trenér. Celkem jsem trénoval víc než 100 lidí.\",\r\n    \"I’m Kryštof. Parkour taught me to play, calisthenics taught me patience, and yoga taught me to pay attention to my breath. After a serious accident, I spent a year in a wheelchair. Getting back to movement took two years. I then became a full-time trainer. I spent a year running a studio as head trainer and have coached more than 100 people in total"
+        },
+        {
+          "offset": 9035,
+          "before": "a tréninku jsem tvůj osobní roztleskávač a rovnocenný přítel. Fandím ti, hecuju tě a raduju se z každého tvého pokroku.\",\r\n    \"In training I’m your personal cheerleader and a friend on equal terms. I root for you, push you on and celebrate every bit of your progress",
+          "after": "ěkdy tě povzbudím, ať zkusíš ještě jeden shyb. Jindy ti řeknu, že pro dnešek to stačí. Časem to poznáš i beze mě.\",\r\n    \"Some days I’ll cheer you on for one more pull-up. Other days I’ll say that’s enough. In time you’ll know which it is, even when I’m not there"
+        },
+        {
+          "offset": 9627,
+          "before": "hceš začít dřív, než zase řekneš „od pondělí“?\",\r\n    \"Want to start before you say “from Monday” agai",
+          "after": "o by tě bavilo umět?\",\r\n    \"What would you love to lear"
+        },
+        {
+          "offset": 9721,
+          "before": "Rezervuj si první trénink v Praze nebo online. Za 60 minut víš, kde jsi, máš cíl a plán na míru.\",\r\n    \"Book your first session in Prague or online. In 60 minutes you know where you are, and you have a goal and a plan made for you",
+          "after": "Napiš mi, co tě láká. Na prvním tréninku v Praze nebo online si během 60 minut vyzkoušíme, kde začít, a sestavíme plán.\",\r\n    \"Tell me what you’d love to try. In our first 60 minutes together, in Prague or online, we’ll find a starting point and build a plan"
+        },
+        {
+          "offset": 10163,
+          "before": "osobní trénink Praha a online\",\r\n    \"4-Week Start · personal training Prague and online",
+          "after": "4 osobní tréninky a plán mezi nimi\",\r\n    \"4-Week Start · 4 individual sessions and a plan for the days between"
+        },
+        {
+          "offset": 10310,
+          "before": "Za 4 týdny zesílíš, zpevníš se a přestaneš začínat od pondělí.\",\r\n    \"In 4 weeks you’ll be stronger, firmer and done with starting over on Monday.",
+          "after": "Osobní tréninky · Praha a online\",\r\n    \"Personal training · Prague and online"
+        },
+        {
+          "offset": 10423,
+          "before": "Bez hodin v posilovně a bez drastických diet. Ty jen přijdeš, zbytek vedu já.\",\r\n    \"No hours in the gym, no crash diets. You just show up, I lead the rest",
+          "after": "Při prvním setkání mi ukážeš, jak se hýbeš. Vybereme, na čem chceš pracovat, a rovnou si vyzkoušíš, co můžeš trénovat i doma.\",\r\n    \"At our first session, you’ll show me how you move. We’ll choose a skill to work on and try out exercises you can practice at home"
+        },
+        {
+          "offset": 10850,
+          "before": "Začínáš od pondělí. Pár týdnů to jde. Pak přijde práce, únava nebo bolest a jsi zase na začátku.\",\r\n    \"You start on Monday. It works for a few weeks. Then work, fatigue or pain hits and you’re back at the star",
+          "after": "Možná se ke cvičení vracíš po letech. Nebo trénuješ pravidelně a už nějakou dobu nevíš, jak dál.\",\r\n    \"Maybe it’s been years since you last trained. Or maybe you train regularly and you’re wondering where to go nex"
+        },
+        {
+          "offset": 11120,
+          "before": "Silnější a lehčí tělo, které se ti líbí. Energie na celý den. Pohyb, na který se těšíš.\",\r\n    \"A stronger, lighter body you like. Energy all day. Movement you look forward to",
+          "after": "Chceš se při pohybu cítit jistě, rozumět svému tréninku a těšit se na něj.\",\r\n    \"You want to know what to work on next, feel confident as you move and look forward to training again"
+        },
+        {
+          "offset": 11790,
+          "before": "Motivace ti nevydrží.\",\r\n        \"Your motivation doesn’t last",
+          "after": "Chybí ti chuť cvičit.\",\r\n        \"You don’t feel like training"
+        },
+        {
+          "offset": 11889,
+          "before": "Pevné termíny ti pomůžou udržet pravidelnost. Společně hledáme radost, hru a smysl v pohybu, aby ses na trénink těšil.\",\r\n        \"Regular appointments help you stay consistent. Together we find joy, play and meaning in movement, so you look forward to training",
+          "after": "Zkusíme si hrát s rovnováhou, lézt nebo cvičit na kruzích. Z toho, co tě chytne, pak postavíme trénink.\",\r\n        \"We’ll play with balance, try crawling or get on the rings. Then we’ll build your training around what you enjoy"
+        },
+        {
+          "offset": 12176,
+          "before": "udí tě to, nebo tě něco bolí.\",\r\n        \"You get bored or something hurts",
+          "after": "ěkterý cvik ti nesedí.\",\r\n        \"An exercise doesn’t feel right"
+        },
+        {
+          "offset": 12278,
+          "before": "Každý trénink je jiný. Když tě něco bolí, najdeme pohyb, který nám to pomůže vyřešit.\",\r\n        \"Every session is different. If something hurts, we find movement that helps us work through it",
+          "after": "Změníme úchop, přidáme oporu nebo zkusíme jiný cvik.\",\r\n        \"We can change your grip, add support or try a different exercise"
+        },
+        {
+          "offset": 12690,
+          "before": "vážíš si svého těla a chceš se dožít spousty let v síle,\",\r\n      \"you value your body and want many strong years ahead",
+          "after": "chceš mít sílu na to, co tě baví, i za třicet let,\",\r\n      \"you want to keep doing what you love thirty years from now"
+        },
+        {
+          "offset": 12841,
+          "before": "chceš zhubnout, zpevnit se a líbit se sobě i ostatním,\",\r\n      \"you want to lose fat, firm up and like what you see, and be liked",
+          "after": "láká tě první shyb, stojka nebo pohyb na kruzích,\",\r\n      \"you’d like to try a pull-up, a handstand or a new skill on the rings"
+        },
+        {
+          "offset": 13115,
+          "before": "nechceš přemýšlet, co a jak cvičit,\",\r\n      \"you don’t want to figure out what and how to train",
+          "after": "chceš rozumět tomu, co trénuješ a proč,\",\r\n      \"you want to understand what you’re practicing and why"
+        },
+        {
+          "offset": 14206,
+          "before": "Víš, kde jsi a kam se za 4 týdny dostaneš.\",\r\n        \"You know where you are and where you’ll be in 4 weeks",
+          "after": "Společně vybereme, na čem budeš příští 4 týdny pracovat.\",\r\n        \"We’ll pick a goal for the next four weeks together"
+        },
+        {
+          "offset": 14492,
+          "before": "Síla, technika, postava. Z tréninku odcházíš s energií.\",\r\n        \"Strength, technique, shape. You leave each session with energy",
+          "after": "Zkoušíme různé varianty cviků a postupně přidáváme na obtížnosti.\",\r\n        \"We try different versions of each exercise and gradually increase the challenge"
+        },
+        {
+          "offset": 15962,
+          "before": "Za měsíc ucítíš, že jsi silnější, a uvidíš, že plán drží i v horším týdnu.\",\r\n    \"Why 4 weeks? In a month you’ll feel stronger and see the plan holds even in a worse week",
+          "after": "Máme čas vyzkoušet plán mezi tréninky a upravit ho podle toho, jak se ti daří.\",\r\n    \"Why four weeks? There’s time to test your plan between sessions and adjust it based on how things go"
+        },
+        {
+          "offset": 18178,
+          "before": "Silnější se budeš cítit už během prvních týdnů. Viditelná změna přichází s pravidelností. Proto začínáme Startem 4 týdny.\",\r\n        \"You’ll feel stronger within the first weeks. Visible change comes with consistency. That’s why we start with the 4-Week Start",
+          "after": "Záleží na tom, co trénuješ. U shybu může být prvním posunem delší výdrž ve visu. Po čtyřech týdnech se spolu podíváme, co se změnilo.\",\r\n        \"It depends on your goal. For a pull-up, the first sign of progress might be a longer hang. After four weeks we’ll look at what’s changed together"
+        }
+      ]
+    },
+    {
+      "path": "src/preview-v3.css",
+      "beforeSha256": "3b330cd22091a3c412bfbf334b5691b433fe1e56274e401bb0f5ee1d191f9c5c",
+      "afterSha256": "4723cb495c3ec255c7025f720fac3f36c5b942ba25bb6e948a54d683c6727387",
+      "replacements": [
+        {
+          "offset": 52715,
+          "before": "",
+          "after": "\n/* Shared opening on Home and Work with me. Keep the two lines distinct at narrow widths. */\n[data-preview=\"v3\"] .responsive-opening-statement .movement-subtitle {\n  margin-top: .48em;\n  font-size: .63em;\n  line-height: 1.32;\n  color: var(--earth);\n  text-wrap: balance;\n}\n@media (max-width: 899px) {\n  .tm-mobile[data-preview=\"v3\"] .movement-caption { text-align: center; }\n  .tm-mobile[data-preview=\"v3\"] .movement-caption--work { padding-block-start: 18px; color: var(--m-accent); }\n  .tm-mobile[data-preview=\"v3\"] .movement-caption--work h2 { font-size: 1.75rem; line-height: 1.2; margin: 0; }\n  .tm-mobile[data-preview=\"v3\"] .movement-caption .movement-subtitle {\n    margin: .4em auto 0;\n    font: 400 clamp(1.0625rem, 4.65vw, 1.3125rem)/1.32 var(--ff-display);\n    color: inherit;\n    text-wrap: balance;\n  }\n}\n\n/* On phones leave the message above the fixed contact buttons. The small\n   viewport stays stable when the browser toolbar collapses. */\n@media (max-width: 899px) and (orientation: portrait) {\n  .tm-mobile[data-mobile-version=\"M10\"][data-preview=\"v3\"] .m-hero.m-hero--home:not([data-large-text=\"true\"]) {\n    height: max(20rem, calc(100svh - var(--m-hero-header-height, var(--m-header-height)) - 12rem - env(safe-area-inset-bottom, 0px)));\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "src/site.js",
+      "beforeSha256": "ac92f119e8bdc734c5a31ef96e96efe08324086a34e5bc12c007cbca399f2252",
+      "afterSha256": "77513f602421fbd7c83e0ec49f42f4b184a5078546e82442873673b6d099cd5c",
+      "replacements": [
+        {
+          "offset": 1362,
+          "before": "",
+          "after": "// Shared by the openings, the coach’s introduction and link previews.\nexport const MOVEMENT = {\n  cs: { title: \"Stůj při svém těle.\", subtitle: \"Pro radost z pohybu, rovnováhu a zdraví.\" },\n  en: { title: \"Be on your body’s side.\", subtitle: \"For the joy of movement, balance and health.\" },\n};\nconst homeDescription = {\n  cs: MOVEMENT.cs.title + \" \" + MOVEMENT.cs.subtitle + \" Kryštof Švec, osobní trenér v Praze a online. Síla, kalistenika a jóga.\",\n  en: MOVEMENT.en.title + \" \" + MOVEMENT.en.subtitle + \" Personal training with Kryštof Švec in Prague and online. Strength, calisthenics and yoga.\",\n};\nconst workDescription = {\n  cs: MOVEMENT.cs.title + \" Osobní tréninky s Kryštofem v Praze a online. Jak probíhá první trénink, plán mezi setkáními, program Start 4 týdny a ceník.\",\n  en: MOVEMENT.en.title + \" Train with Kryštof in Prague or online. Explore your first session, practice between sessions, the 4-Week Start and prices.\",\n};\n\n"
+        },
+        {
+          "offset": 2838,
+          "before": "{\n      cs: \"Osobní trénink v Praze pro sílu, pohybovou jistotu a praxi, která drží. Individuálně, v menší skupině nebo online. Jednorázově i dlouhodobě.\",\n      en: \"I help people rebuild a reliable relationship with the body and build a practice that holds in ordinary life. Personal work in Prague. Movement, meditation and direct contact with wild nature.\",\n    }",
+          "after": "homeDescription"
+        },
+        {
+          "offset": 4410,
+          "before": "{\n      cs: \"Jednorázový trénink nebo delší vedení individuálně, v menší skupině či online. Síla, dovednost, volnost v pohybu a praxe, která se dá držet.\",\n      en: \"A single session or longer-term guidance one-to-one, in a small group or online. Strength, skill, freedom in movement and a practice you can sustain.\",\n    }",
+          "after": "workDescription"
+        },
+        {
+          "offset": 6231,
+          "before": "{cs:'Zesílíš, zhubneš a tentokrát vydržíš. Síla s vlastní vahou a plán, který unese i těžký týden. Prvních 15 minut zdarma.',en:'You’ll get stronger, lose fat and this time it’ll last. Bodyweight strength and a plan that survives a hard week. First 15 minutes free.'} : {cs:'Za 4 týdny zesílíš, zpevníš se a přestaneš začínat od pondělí. Bez hodin v posilovně a bez drastických diet. 3 200 Kč. Začni 15 minutami zdarma.',en:'In 4 weeks you’ll be stronger, firmer and done with starting over on Monday. No hours in the gym, no crash diets. CZK 3,200. Start with a free 15 minutes.'}",
+          "after": "homeDescription : workDescription"
+        }
+      ]
+    }
+  ]
+}

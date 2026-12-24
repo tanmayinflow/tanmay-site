@@ -9,7 +9,7 @@ import { routePath } from '../site.js';
 import { approved } from './preview-approved-content';
 import { Arrow, Chapter, Photo, TextLink } from './MobileElements';
 import { MobileHero, MobileProof, MobileContact } from './MobileShared';
-import { mobilePreviewCopy as p, PreviewSteps, PreviewCurveArrow } from './PreviewDetails';
+import { PriceNote, mobilePreviewCopy as p, PreviewSteps, PreviewCurveArrow } from './PreviewDetails';
 import { usePreviewPageScroll } from './preview-mobile-scroll';
 import { previewText, previewWhatsApp } from '../preview-copy';
 
@@ -22,7 +22,10 @@ export default function MobileCollaborationPreview({lang}:{lang:string}) {
    <section className="m-inner preview-work-welcome" aria-label={c(p.startLabel)}>
     <p className="preview-work-manifesto">{c(p.workLead)}</p>
     <p className="preview-work-location">{c(p.workKicker)}</p>
-    <a className="preview-work-button" href="#co-dostanes">{lang==='en'?'What you get':'Co dostaneš'}<Arrow down/></a>
+    <div className="opening-actions">
+      <a className="preview-work-button" href="#co-dostanes">{lang==='en'?'What you get':'Co dostaneš'}<Arrow down/></a>
+      <a className="price-jump" href="#cenik">{lang==='en'?'Prices':'Ceník'}</a>
+    </div>
    </section>
 
    <Chapter title={c(p.needsTitle)} id="mobilni-obsah" className="preview-work-needs">
@@ -46,7 +49,7 @@ export default function MobileCollaborationPreview({lang}:{lang:string}) {
      <PreviewSteps lang={lang} included/>
      <div className="preview-work-week"><h3>{c(p.weekTitle).split(/(\([^)]*\))/).map((part,i)=>part.startsWith('(')?<span className="preview-week-example" key={i}>{part}</span>:part)}</h3><p>{c(p.week)}</p><MobileCycle lang={lang}/></div>
      <p className="preview-work-reason">{c(p.why)}</p>
-     <div className="preview-work-price"><p><strong>{c(p.price)}</strong></p><p className="small">{c(p.priceSmall)}</p><a className="preview-work-button" href={previewWhatsApp(lang,true)} target="_blank" rel="noopener noreferrer">{c(p.firstCta)}</a><a className="m-text-link release-consultation" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{lang==='en'?'Still unsure? Book 15 free minutes.':'Ještě váháš? Domluv si 15 minut zdarma.'}</a></div>
+     <div className="preview-work-price"><p><strong>{c(p.price)}</strong></p><PriceNote lang={lang}/><a className="preview-work-button" href={previewWhatsApp(lang,true)} target="_blank" rel="noopener noreferrer">{c(p.firstCta)}</a><a className="m-text-link release-consultation" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{lang==='en'?'Still unsure? Book 15 free minutes.':'Ještě váháš? Domluv si 15 minut zdarma.'}</a></div>
     </Chapter>
    </div>
 

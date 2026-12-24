@@ -41,11 +41,23 @@ export function useCircularRail(count:number) {
     // Native panning sends pointercancel before the user lifts their finger.
     // Touch lifecycle remains authoritative, including a stationary long hold.
     const touchStart=()=>{touching.current=true;dragging.current=true;pending.current=[];moving.current=false;target.current=null;clearTimeout(timer.current);};
-    const touchEnd=(event:TouchEvent)=>{if(event.touches.length)return;touching.current=false;dragging.current=false;clearTimeout(timer.current);timer.current=window.setTimeout(settle,180);};
-    const blur=()=>{touching.current=false;dragging.current=false;};
+    const touchEnd=(event:TouchEvent)=>{if(!touching.current||event.touches.length)return;touching.current=false;dragging.current=false;clearTimeout(timer.current);timer.current=window.setTimeout(settle,180);};
+    // A selection can end outside the card, including a release over the page.
+    const release=()=>{
+      if(!dragging.current||touching.current)return;
+      dragging.current=false;
+      clearTimeout(timer.current);
+      timer.current=window.setTimeout(settle,180);
+    };
+    const blur=()=>{touching.current=false;release();};
+    document.addEventListener('pointerup',release);
+    document.addEventListener('pointercancel',release);
     e.addEventListener('touchstart',touchStart,{passive:true});document.addEventListener('touchend',touchEnd,{passive:true});document.addEventListener('touchcancel',touchEnd,{passive:true});window.addEventListener('blur',blur);
     e.addEventListener('scrollend',settle);
-    return()=>{size.disconnect();e.removeEventListener('scrollend',settle);e.removeEventListener('touchstart',touchStart);document.removeEventListener('touchend',touchEnd);document.removeEventListener('touchcancel',touchEnd);window.removeEventListener('blur',blur);clearTimeout(timer.current);cancelAnimationFrame(frame.current||0);};
+    return()=>{
+      document.removeEventListener('pointerup',release);
+      document.removeEventListener('pointercancel',release);
+      size.disconnect();e.removeEventListener('scrollend',settle);e.removeEventListener('touchstart',touchStart);document.removeEventListener('touchend',touchEnd);document.removeEventListener('touchcancel',touchEnd);window.removeEventListener('blur',blur);clearTimeout(timer.current);cancelAnimationFrame(frame.current||0);};
   },[count,jump,settle]);
   useEffect(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)');const stop=()=>{if(media.matches){pending.current=[];moving.current=false;target.current=null;jump(count+activeRef.current)}};media.addEventListener('change',stop);return()=>media.removeEventListener('change',stop);},[count,jump]);
   advance.current=()=>{
@@ -59,9 +71,8 @@ export function useCircularRail(count:number) {
   const step=useCallback((direction:number)=>{pending.current.push(direction<0?-1:1);advance.current();},[]);
   const goTo=useCallback((index:number)=>{pending.current=[];moving.current=false;target.current=null;activeRef.current=logical(index);setActive(logical(index));jump(count+logical(index));},[count,jump,logical]);
   const onScroll=()=>{scrolledAt.current=performance.now();const index=logical(nearest());activeRef.current=index;setActive(index);clearTimeout(timer.current);timer.current=window.setTimeout(settle,220);};
-  const onKeyDown=(e:KeyboardEvent<HTMLDivElement>)=>{if(e.target!==e.currentTarget||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='Home'||e.key==='End')goTo(e.key==='Home'?0:count-1);else step(e.key==='ArrowRight'?1:-1);};
+  const onKeyDown=(e:KeyboardEvent<HTMLDivElement>)=>{if(e.target!==e.currentTarget||e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='Home'||e.key==='End')goTo(e.key==='Home'?0:count-1);else step(e.key==='ArrowRight'?1:-1);};
   const onPointerDown=()=>{dragging.current=true;pending.current=[];moving.current=false;target.current=null;clearTimeout(timer.current)};
-  const onPointerUp=()=>{if(touching.current)return;dragging.current=false;clearTimeout(timer.current);timer.current=window.setTimeout(settle,180)};
   const onFocusCapture=()=>{pending.current=[];moving.current=false;target.current=null;cancelAnimationFrame(frame.current||0);};
-  return {ref,id,active,step,goTo,slots:Array.from({length:count*3},(_,physical)=>({physical,index:logical(physical),clone:physical<count||physical>=count*2})),viewportProps:{onScroll,onKeyDown,onPointerDown,onPointerUp,onPointerCancel:onPointerUp,onFocusCapture}};
+  return {ref,id,active,step,goTo,slots:Array.from({length:count*3},(_,physical)=>({physical,index:logical(physical),clone:physical<count||physical>=count*2})),viewportProps:{onScroll,onKeyDown,onPointerDown,onFocusCapture}};
 }

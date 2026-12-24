@@ -34,6 +34,20 @@ export const LANGS = ["cs", "en"];
  */
 export const POSTS = [];
 
+// Shared by the openings, the coach’s introduction and link previews.
+export const MOVEMENT = {
+  cs: { title: "Stůj při svém těle.", subtitle: "Pro radost z pohybu, rovnováhu a zdraví." },
+  en: { title: "Be on your body’s side.", subtitle: "For the joy of movement, balance and health." },
+};
+const homeDescription = {
+  cs: MOVEMENT.cs.title + " " + MOVEMENT.cs.subtitle + " Kryštof Švec, osobní trenér v Praze a online. Síla, kalistenika a jóga.",
+  en: MOVEMENT.en.title + " " + MOVEMENT.en.subtitle + " Personal training with Kryštof Švec in Prague and online. Strength, calisthenics and yoga.",
+};
+const workDescription = {
+  cs: MOVEMENT.cs.title + " Osobní tréninky s Kryštofem v Praze a online. Jak probíhá první trénink, plán mezi setkáními, program Start 4 týdny a ceník.",
+  en: MOVEMENT.en.title + " Train with Kryštof in Prague or online. Explore your first session, practice between sessions, the 4-Week Start and prices.",
+};
+
 /**
  * Public routes. `nav` marks the deliberately short primary header navigation.
  * Titles and descriptions are written from the visible content of each
@@ -49,10 +63,7 @@ export const ROUTES = [
       cs: "Osobní trenér v Praze | Kryštof Švec · Tanmay Practice",
       en: "tanmay · movement and practice coaching · Prague",
     },
-    description: {
-      cs: "Osobní trénink v Praze pro sílu, pohybovou jistotu a praxi, která drží. Individuálně, v menší skupině nebo online. Jednorázově i dlouhodobě.",
-      en: "I help people rebuild a reliable relationship with the body and build a practice that holds in ordinary life. Personal work in Prague. Movement, meditation and direct contact with wild nature.",
-    },
+    description: homeDescription,
   },
   {
     id: "praxe",
@@ -91,10 +102,7 @@ export const ROUTES = [
       cs: "Spolupráce | Trénink v Praze a online · tanmay practice",
       en: "Work with me | Training in Prague and online · tanmay practice",
     },
-    description: {
-      cs: "Jednorázový trénink nebo delší vedení individuálně, v menší skupině či online. Síla, dovednost, volnost v pohybu a praxe, která se dá držet.",
-      en: "A single session or longer-term guidance one-to-one, in a small group or online. Strength, skill, freedom in movement and a practice you can sustain.",
-    },
+    description: workDescription,
   },
   {
     id: "denik",
@@ -126,7 +134,7 @@ export const ROUTES = [
     id, original, preview: true, nav: false, num: undefined, path: {cs,en},
     label: {cs:'Náhled',en:'Preview'},
     title: original === 'home' ? {cs:'Osobní trenér Praha | Kryštof Švec · tanmay practice',en:'Personal trainer Prague | Kryštof Švec · tanmay practice'} : {cs:'Start 4 týdny · osobní trénink Praha | tanmay practice',en:'4-Week Start · personal training Prague | tanmay practice'},
-    description: original === 'home' ? {cs:'Zesílíš, zhubneš a tentokrát vydržíš. Síla s vlastní vahou a plán, který unese i těžký týden. Prvních 15 minut zdarma.',en:'You’ll get stronger, lose fat and this time it’ll last. Bodyweight strength and a plan that survives a hard week. First 15 minutes free.'} : {cs:'Za 4 týdny zesílíš, zpevníš se a přestaneš začínat od pondělí. Bez hodin v posilovně a bez drastických diet. 3 200 Kč. Začni 15 minutami zdarma.',en:'In 4 weeks you’ll be stronger, firmer and done with starting over on Monday. No hours in the gym, no crash diets. CZK 3,200. Start with a free 15 minutes.'},
+    description: original === 'home' ? homeDescription : workDescription,
   })),
 ];
 

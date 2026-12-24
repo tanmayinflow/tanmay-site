@@ -3,7 +3,7 @@ import { useResponsiveCycleMotion } from './useResponsiveCycleMotion';
 import CollaborationCycle from '../components/CollaborationCycle';
 import { copy } from '../mobile/MobileElements';
 import { RichText } from '../mobile/MobileRichText';
-import { mobilePreviewCopy as p } from '../mobile/PreviewDetails';
+import { PriceNote, mobilePreviewCopy as p } from '../mobile/PreviewDetails';
 import { previewText, previewWhatsApp } from '../preview-copy';
 import './responsive-work-story.css';
 import './responsive-work-flow.css';
@@ -57,6 +57,6 @@ export function ResponsiveWorkOffer({ lang }: { lang: string }) {
     <header className="responsive-work-offer-heading"><h2 className="h-display h2" id="responsive-work-offer-title">{c(p.startLabel)}</h2><p>{c(p.startTitle)}</p></header>
     <div className="responsive-work-inclusions">{p.startItems.map(([title, body], index) => <article key={title[0]}><h3>{c(title)}</h3><p>{c(body)}</p>{index < p.startItems.length - 1 && <Curve className={index % 2 ? 'is-mirrored' : ''}/>}</article>)}</div>
     <div className="responsive-work-week"><div><h3>{c(p.weekTitle).split(/(\([^)]*\))/).map((part, index) => part.startsWith('(') ? <span className="preview-week-example" key={index}>{part}</span> : part)}</h3><p>{c(p.week)}</p></div><ResponsiveWorkCycle lang={lang}/></div>
-    <div className="responsive-work-decision"><p className="responsive-work-reason">{c(p.why)}</p><div className="responsive-work-price"><p><strong>{c(p.price)}</strong></p><p className="small">{c(p.priceSmall)}</p><a className="responsive-work-button" href={previewWhatsApp(lang, true)} target="_blank" rel="noopener noreferrer">{c(p.firstCta)}</a><a className="release-consultation" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{lang === 'en' ? 'Still unsure? Book 15 free minutes.' : 'Ještě váháš? Domluv si 15 minut zdarma.'}</a></div></div>
+    <div className="responsive-work-decision"><p className="responsive-work-reason">{c(p.why)}</p><div className="responsive-work-price"><p><strong>{c(p.price)}</strong></p><PriceNote lang={lang}/><a className="responsive-work-button" href={previewWhatsApp(lang, true)} target="_blank" rel="noopener noreferrer">{c(p.firstCta)}</a><a className="release-consultation" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{lang === 'en' ? 'Still unsure? Book 15 free minutes.' : 'Ještě váháš? Domluv si 15 minut zdarma.'}</a></div></div>
   </div></section>;
 }

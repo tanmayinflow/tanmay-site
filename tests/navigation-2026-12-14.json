@@ -1,0 +1,335 @@
+{
+  "baseline": "f93eb02b886ee836dc049f0b1729e2e70064a95d",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "beforeSha256": "abb808014a4a5f741f2c708a88a3cbad03627cfbc804d0caa2710a726b1f0ac2",
+      "afterSha256": "1052fb260b3190fbfa4d00a9fc12e64c35cfdc2d7f4ceda687f6558d3e456ccd",
+      "replacements": [
+        {
+          "offset": 2164,
+          "before": "",
+          "after": ", focusSection"
+        },
+        {
+          "offset": 20227,
+          "before": "ax-width:900",
+          "after": "in-width:900px){\n  #main, #rezervace, #kontakt, #co-dostanes, #vzdelani {scroll-margin-top:var(--topbar-h)}\n}\n@media (max-width:899"
+        },
+        {
+          "offset": 155418,
+          "before": "Free 20 minutes",
+          "after": "Working together"
+        },
+        {
+          "offset": 202519,
+          "before": "together",
+          "after": "with me"
+        },
+        {
+          "offset": 203134,
+          "before": "{work ? <><p className=\"small rv d3\">{c(p.workKicker)}</p><a className=\"responsive-opening-action rv d3\" href=\"#co-dostanes\">{L('Co dostaneš','What you get')}<span aria-hidden=\"true\">↓</span></a></> : <p className=\"small rv d3\">{c(p.micro)}</p>}",
+          "after": "<p className=\"small rv d3\">{c(work ? p.workKicker : p.micro)}</p>\n          <div className=\"opening-actions rv d3\">\n            <a className=\"responsive-opening-action\" href={work ? \"#co-dostanes\" : \"#rezervace\"}>\n              {work ? L(\"Co dostaneš\", \"What you get\") : c(p.cta)}<span aria-hidden=\"true\">↓</span>\n            </a>\n            {work && <a className=\"price-jump\" href=\"#cenik\">{L(\"Ceník\", \"Prices\")}</a>}\n          </div>"
+        },
+        {
+          "offset": 209003,
+          "before": "",
+          "after": "+\"#vzdelani\""
+        },
+        {
+          "offset": 211038,
+          "before": "window.scrollTo({ top: 0, behavior: \"auto",
+          "after": "if (window.location.hash) {\n          window.history.replaceState(window.history.state, \"\", href + window.location.search);\n        }\n        setMenuOpen(false);\n        window.scrollTo({ top: 0, behavior: \"instant"
+        },
+        {
+          "offset": 211417,
+          "before": "auto",
+          "after": "instant"
+        },
+        {
+          "offset": 211614,
+          "before": "setLoc(readLocation()",
+          "after": "const next = readLocation();\n      // A fragment change also fires popstate. Keep focus in the destination section.\n      setLoc(current => current.routeId === next.routeId && current.lang === next.lang &&\n        current.postId === next.postId ? current : next"
+        },
+        {
+          "offset": 212328,
+          "before": "",
+          "after": "if (!window.location.hash) "
+        },
+        {
+          "offset": 212419,
+          "before": "Preview cross-page anchors must scroll after React has mounted the destination.\n  // Existing original routes keep their navigation; education is the new approved anchor",
+          "after": "Ordinary links keep native history and scrolling. Pinned pages own their extra travel"
+        },
+        {
+          "offset": 212526,
+          "before": "",
+          "after": "    const target = () => {\n      try { return document.getElementById(decodeURIComponent(window.location.hash.slice(1))); }\n      catch { return null; }\n    };\n    const focus = () => focusSection(target());\n    window.addEventListener(\"hashchange\", focus);\n    let active = true, frame = 0;\n"
+        },
+        {
+          "offset": 212865,
+          "before": "!hash) return;\n    let active = true, frame = 0;\n   ",
+          "after": "hash)"
+        },
+        {
+          "offset": 212974,
+          "before": "document.getElementById(hash.slice(1))?.scrollIntoView({behavior:\"instant\"})",
+          "after": "{\n        if (hash !== window.location.hash) return;\n        const section = target();\n        if (!section) return;\n        if (!section.closest(\"#root[data-story-page-root], #root[data-preview-page-root]\")) {\n          section.scrollIntoView({ behavior: \"instant\" });\n        }\n        focusSection(section);\n      }"
+        },
+        {
+          "offset": 213321,
+          "before": " active = false; cancelAnimationFrame(frame);",
+          "after": "\n      active = false;\n      window.removeEventListener(\"hashchange\", focus);\n      cancelAnimationFrame(frame);\n   "
+        }
+      ]
+    },
+    {
+      "path": "src/components/HomeReferences.tsx",
+      "beforeSha256": "4ae8ad064bd2ba8a491cc180cd9e7966b31c0bbaf09d2749e45cdcea1d5b6047",
+      "afterSha256": "aceb315cebf287fb556c2dd0bb771a9b0f1b13688f65fc1729ea9d4834c4b4ab",
+      "replacements": [
+        {
+          "offset": 1575,
+          "before": "  const endPointer = rail.viewportProps.onPointerUp;\n  const pointerInRail = useRef(false);\n  // A mouse selection can end outside the rail; release its navigation guard too.\n  useEffect(() => {\n    const release = () => {\n      if (!pointerInRail.current) return;\n      pointerInRail.current = false;\n      endPointer();\n    };\n    const blur = () => { pointerInRail.current = false; };\n    document.addEventListener(\"pointerup\", release);\n    document.addEventListener(\"pointercancel\", release);\n    window.addEventListener(\"blur\", blur);\n    return () => {\n      document.removeEventListener(\"pointerup\", release);\n      document.removeEventListener(\"pointercancel\", release);\n      window.removeEventListener(\"blur\", blur);\n    };\n  }, [endPointer]);\n",
+          "after": ""
+        },
+        {
+          "offset": 4264,
+          "before": "\n            onPointerDown={() => { pointerInRail.current = true; rail.viewportProps.onPointerDown(); }}",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "path": "src/components/story-page-scroll.ts",
+      "beforeSha256": "34072b82b879299ed660ebf3f6753c7c9348a74e4d40300e1188ef0df571fd42",
+      "afterSha256": "ca46e4297705994165930d4bccdc0dfcbb48efbfadc48974b2dc4a3b9fc36495",
+      "replacements": [
+        {
+          "offset": 11344,
+          "before": "document.fonts.ready.then(settled);",
+          "after": "// Direct links below the timeline need its full travel even without a hashchange.\n  const initialHash=location.hash;\n  document.fonts.ready.then(()=>{\n    if(!live)return;\n    settled();\n    if(initialHash && initialHash===location.hash)onHash();\n  });\n  "
+        }
+      ]
+    },
+    {
+      "path": "src/desktop/ResponsiveWork.tsx",
+      "beforeSha256": "74658701dae4da282178220a1edc65e167cbf304155c0421eb624c052498f5bd",
+      "afterSha256": "6bed9c2421d4dc759e84cef1e86b79898162cb36f0205856e01dd19fd8add34e",
+      "replacements": [
+        {
+          "offset": 298,
+          "before": "",
+          "after": "PriceNote, "
+        },
+        {
+          "offset": 5423,
+          "before": "p className=\"small\">{c(p.priceSmall)}</p",
+          "after": "PriceNote lang={lang}/"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/MobileCollaborationPreview.tsx",
+      "beforeSha256": "542db799362cefe95398db48913ed4c8762b50780b3ceabb5e7253aa39c315bb",
+      "afterSha256": "256baec5ba8770b424a8c04c11a5098656e2d6be72ea318253f196cb365ee5ab",
+      "replacements": [
+        {
+          "offset": 666,
+          "before": "",
+          "after": "PriceNote, "
+        },
+        {
+          "offset": 1385,
+          "before": "a className=\"preview-work-button\" href=\"#co-dostanes\">{lang==='en'?'What you get':'Co dostaneš'}<Arrow down/></a",
+          "after": "div className=\"opening-actions\">\r\n      <a className=\"preview-work-button\" href=\"#co-dostanes\">{lang==='en'?'What you get':'Co dostaneš'}<Arrow down/></a>\r\n      <a className=\"price-jump\" href=\"#cenik\">{lang==='en'?'Prices':'Ceník'}</a>\r\n    </div"
+        },
+        {
+          "offset": 2992,
+          "before": "p className=\"small\">{c(p.priceSmall)}</p",
+          "after": "PriceNote lang={lang}/"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/MobileStoryCard.tsx",
+      "beforeSha256": "bc9e4a61a4e58872e2f9a8a6ab87e7f9be2f3dbfbb33f85a6951b98b5048b7c4",
+      "afterSha256": "2534d91b6773a8f25bcfde593233e38c5bcaab02112ff1be263235d2de803c51",
+      "replacements": [
+        {
+          "offset": 2945,
+          "before": "const href=link.getAttribute('href');if(href?.startsWith('#'))requestAnimationFrame(()=>document.getElementById(href.slice(1))?.scrollIntoView());",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/PreviewDetails.tsx",
+      "beforeSha256": "444dc9c3e5890eb8c3d91691981521904de4ed697d0985efc06c520428773e1d",
+      "afterSha256": "0019ffa9227c0e6c5ac4fe919d18d0e37352ff8616eb6552ce593a106b75811a",
+      "replacements": [
+        {
+          "offset": 2345,
+          "before": "",
+          "after": "export function PriceNote({lang}:{lang:string}) {\n return <p className=\"small\">{previewText(previewCopy.priceSmall,lang)}{' '}\n  <a className=\"price-jump\" href=\"#cenik\">{lang==='en'?'Full price list':'Celý ceník'}</a>\n </p>;\n}\n\n"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/approved-content.ts",
+      "beforeSha256": "d960850f269c8502a8c776edac909b143d81ec5b047835e1b2eb9f6d2a61a9d2",
+      "afterSha256": "5c6bfe7c7b2bb3e0c1885f80fa1ae4e241a59abfa3f33e5010a2d93d1b4d3402",
+      "replacements": [
+        {
+          "offset": 9592,
+          "before": "Free 20 minutes",
+          "after": "Working together"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/mobile-m5.css",
+      "beforeSha256": "21aa7269d5b17829ccaa916f0dd143dd0d5078ecb190f4f94c33caf24e635500",
+      "afterSha256": "b79bca1f1756986dff8d9c64ee2dbbfe7455c4aa71a4fccdf8c9f66a4440de02",
+      "replacements": [
+        {
+          "offset": 6795,
+          "before": "justify;text-align-last:",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/preview-approved-content.ts",
+      "beforeSha256": "d960850f269c8502a8c776edac909b143d81ec5b047835e1b2eb9f6d2a61a9d2",
+      "afterSha256": "5c6bfe7c7b2bb3e0c1885f80fa1ae4e241a59abfa3f33e5010a2d93d1b4d3402",
+      "replacements": [
+        {
+          "offset": 9592,
+          "before": "Free 20 minutes",
+          "after": "Working together"
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/preview-mobile-scroll.ts",
+      "beforeSha256": "d26f61aca83eb5754a747367da753ef42f14a8b31bc9f1579b4282c7781981f7",
+      "afterSha256": "c43a8009f0cb77bee786dd6a282c3dacbd5469c5a4107027d67ffbecf59fb8ca",
+      "replacements": [
+        {
+          "offset": 35,
+          "before": "",
+          "after": "import { focusSection } from '../runtime-navigation.js';\n"
+        },
+        {
+          "offset": 5375,
+          "before": "",
+          "after": "   if(target.id==='main'){scrollTo({top:0,behavior:'instant'});paint();return;}\n"
+        },
+        {
+          "offset": 5751,
+          "before": "",
+          "after": "  // The main landmark contains the contact section too. Only refine a contact link.\n  const destination=(target:HTMLElement)=>target.matches('.m-contact')\n   ? target.querySelector<HTMLElement>('[data-mobile-contact-target]')||target : target;\n"
+        },
+        {
+          "offset": 6224,
+          "before": "target.querySelector<HTMLElement>('[data-mobile-contact-target]')||target",
+          "after": "destination(target)"
+        },
+        {
+          "offset": 6889,
+          "before": "history.pushState(history.state,'',link.hash);goTo(target.querySelector<HTMLElement>('[data-mobile-contact-target]')||target);\n   target.querySelector<HTMLElement>('h2[tabindex]')?.focus({preventScroll:true}",
+          "after": "\n   if(link.hash!==location.hash)history.pushState(history.state,'',link.hash);\n   goTo(destination(target));\n   focusSection(target"
+        },
+        {
+          "offset": 8604,
+          "before": ",true",
+          "after": ""
+        },
+        {
+          "offset": 9498,
+          "before": ",true",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "path": "src/mobile/useCircularRail.ts",
+      "beforeSha256": "c874f7ea080d63a114e0e354c9dbab2e7bdd84d25c127a97aedf45baf1a423c1",
+      "afterSha256": "92c35885a1097fb40f70ebd1b052f2c65cb643ce83efb96d5fadc73f552121a0",
+      "replacements": [
+        {
+          "offset": 3230,
+          "before": "event.touches.length)return;touching.current=false;dragging.current=false;clearTimeout(timer.current);timer.current=window.setTimeout(settle,180);};\r\n    const blur=()=>{touching.current=false;dragging.current=false;}",
+          "after": "!touching.current||event.touches.length)return;touching.current=false;dragging.current=false;clearTimeout(timer.current);timer.current=window.setTimeout(settle,180);};\r\n    // A selection can end outside the card, including a release over the page.\r\n    const release=()=>{\r\n      if(!dragging.current||touching.current)return;\r\n      dragging.current=false;\r\n      clearTimeout(timer.current);\r\n      timer.current=window.setTimeout(settle,180);\r\n    };\r\n    const blur=()=>{touching.current=false;release();};\r\n    document.addEventListener('pointerup',release);\r\n    document.addEventListener('pointercancel',release)"
+        },
+        {
+          "offset": 4142,
+          "before": "",
+          "after": "\r\n      document.removeEventListener('pointerup',release);\r\n      document.removeEventListener('pointercancel',release);\r\n      "
+        },
+        {
+          "offset": 6162,
+          "before": "",
+          "after": "e.altKey||e.ctrlKey||e.metaKey||"
+        },
+        {
+          "offset": 6522,
+          "before": "  const onPointerUp=()=>{if(touching.current)return;dragging.current=false;clearTimeout(timer.current);timer.current=window.setTimeout(settle,180)};\r\n",
+          "after": ""
+        },
+        {
+          "offset": 6863,
+          "before": "PointerUp,onPointerCancel:onPointerUp,on",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "path": "src/preview-copy.ts",
+      "beforeSha256": "a5ef953b0b13d816bb8d5cd8bbd35d4c1dd118cfbad7e4a9d2f3aeb4bf3b1ad5",
+      "afterSha256": "03581203a43bfa81e63ee2c894dca2ef113598a449f5fcf69f13972079511fd5",
+      "replacements": [
+        {
+          "offset": 15700,
+          "before": " Celý ceník je úplně dole.\",\r\n    \"CZK 800 per session. Full prices at the bottom",
+          "after": "\",\r\n    \"CZK 800 per session"
+        }
+      ]
+    },
+    {
+      "path": "src/preview-v3.css",
+      "beforeSha256": "5330ab57b08b8110a29243d81105761b0c37771311c328b4c4ffa0ba5455c7b0",
+      "afterSha256": "3b330cd22091a3c412bfbf334b5691b433fe1e56274e401bb0f5ee1d191f9c5c",
+      "replacements": [
+        {
+          "offset": 18665,
+          "before": "",
+          "after": " /* Reserve the actual line count on small phones so the caption clears the portrait. */\n @media (max-width:374px), (max-height:700px) {\n  .tm-mobile[data-mobile-version][data-preview=\"v3\"] .preview-collaboration-hero .m-hero-service {height:auto}\n }\n"
+        },
+        {
+          "offset": 49252,
+          "before": "white-space:nowrap",
+          "after": "text-wrap:balance"
+        },
+        {
+          "offset": 51596,
+          "before": "",
+          "after": "\n/* Keep the first action and pricing link together on the offer pages. */\n@media (min-width:900px) {\n  [data-preview=\"v3\"] .responsive-opening .opening-actions {margin-top:24px}\n  [data-preview=\"v3\"] .responsive-opening .opening-actions .responsive-opening-action {margin:0}\n  [data-preview=\"v3\"] .responsive-opening .opening-actions a:hover {text-decoration:underline;text-underline-offset:.25em}\n  [data-preview=\"v3\"] .opening.responsive-opening.surf--sand > .wrap.grid {\n    padding-bottom:min(8vh,80px);\n  }\n}\n[data-preview=\"v3\"] .opening-actions {display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}\n[data-preview=\"v3\"] :is(.opening-actions,.small) .price-jump {\n  display:inline-flex;align-items:center;min-height:44px;\n  color:inherit;text-decoration:underline;text-underline-offset:.24em\n}\n[data-preview=\"v3\"] .opening-actions .price-jump {padding-inline:6px;font-weight:500}\n[data-preview=\"v3\"] :is(.opening-actions a,.small .price-jump):focus-visible {outline:2px solid currentColor;outline-offset:5px}\n[data-preview=\"v3\"] .preview-work-welcome .opening-actions {justify-content:center;gap:6px 16px}\n"
+        }
+      ]
+    },
+    {
+      "path": "src/runtime-navigation.js",
+      "beforeSha256": "599e5506af773feca81674d1582e2d5a3f52a097fa2ee46bc07b027eb74ce27b",
+      "afterSha256": "7c1895ca3463944feb7f0f2a60720895d6e283d458e1b51e54876c29343f1371",
+      "replacements": [
+        {
+          "offset": 3485,
+          "before": "",
+          "after": "/** Move the keyboard starting point with a section jump without scrolling twice. */\nexport function focusSection(section) {\n  if (!section?.matches('main, section')) return;\n  const heading = section.querySelector('h1,h2') || section;\n  const temporary = !heading.hasAttribute('tabindex');\n  if (temporary) heading.setAttribute('tabindex', '-1');\n  heading.focus({preventScroll:true});\n  if (temporary) heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), {once:true});\n}\n\n"
+        }
+      ]
+    }
+  ]
+}

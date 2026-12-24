@@ -223,7 +223,7 @@ export const approved = {
     ],
     [
       "Společná práce",
-      "Free 20 minutes"
+      "Working together"
     ],
     [
       "Co může setkání obsahovat",

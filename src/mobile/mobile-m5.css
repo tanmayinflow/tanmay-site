@@ -62,7 +62,7 @@
  .tm-mobile[data-mobile-version] .m-home-about .m-about-bio {margin:18px 0 0;font-size:.8125rem;line-height:1.7}
  .tm-mobile[data-mobile-version] .m-client-access {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:8px;text-align:left;align-items:center}
  .tm-mobile[data-mobile-version] .m-client-access h3 {grid-area:1/1;margin:0;font-size:1.125rem}
- .tm-mobile[data-mobile-version] .m-client-access p {grid-area:2/1;font-size:.75rem;line-height:1.7;text-align:justify;text-align-last:left;hyphens:auto;margin:0;max-width:none}
+ .tm-mobile[data-mobile-version] .m-client-access p {grid-area:2/1;font-size:.75rem;line-height:1.7;text-align:left;hyphens:auto;margin:0;max-width:none}
  .tm-mobile[data-mobile-version] .m-client-access .m-client-entry {grid-area:1/2/3/3;max-width:100px;margin:0;padding-inline:12px;font-size:.625rem;line-height:1.5;text-align:center}
  .tm-mobile[data-mobile-version] .m-dock {gap:4px}
  .tm-mobile[data-mobile-version] .m-dock .m-dock-primary {background:var(--m-bar-color);color:#1c1c1a}

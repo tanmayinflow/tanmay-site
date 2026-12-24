@@ -155,7 +155,14 @@ export function attachStoryPageScroll(host:HTMLElement, reader:HTMLElement, runw
   window.addEventListener('keydown',onKey);host.addEventListener('tanmay:story-phase',choose);reader.addEventListener('scroll',read,{passive:true});
   window.addEventListener('load',settled);window.addEventListener('pageshow',settled);
   document.fonts.addEventListener('loadingdone',settled);
-  document.fonts.ready.then(settled);configure();
+  // Direct links below the timeline need its full travel even without a hashchange.
+  const initialHash=location.hash;
+  document.fonts.ready.then(()=>{
+    if(!live)return;
+    settled();
+    if(initialHash && initialHash===location.hash)onHash();
+  });
+  configure();
   return()=>{
     live=false;layout.dispose();cancelAnimationFrame(frame);cancelAnimationFrame(hashFrame);resize.disconnect();
     window.removeEventListener('load',settled);window.removeEventListener('pageshow',settled);document.fonts.removeEventListener('loadingdone',settled);
