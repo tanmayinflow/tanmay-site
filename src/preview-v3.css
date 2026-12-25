@@ -474,31 +474,3 @@
 [data-preview="v3"] .opening-actions .price-jump {padding-inline:6px;font-weight:500}
 [data-preview="v3"] :is(.opening-actions a,.small .price-jump):focus-visible {outline:2px solid currentColor;outline-offset:5px}
 [data-preview="v3"] .preview-work-welcome .opening-actions {justify-content:center;gap:6px 16px}
-
-/* Shared opening on Home and Work with me. Keep the two lines distinct at narrow widths. */
-[data-preview="v3"] .responsive-opening-statement .movement-subtitle {
-  margin-top: .48em;
-  font-size: .63em;
-  line-height: 1.32;
-  color: var(--earth);
-  text-wrap: balance;
-}
-@media (max-width: 899px) {
-  .tm-mobile[data-preview="v3"] .movement-caption { text-align: center; }
-  .tm-mobile[data-preview="v3"] .movement-caption--work { padding-block-start: 18px; color: var(--m-accent); }
-  .tm-mobile[data-preview="v3"] .movement-caption--work h2 { font-size: 1.75rem; line-height: 1.2; margin: 0; }
-  .tm-mobile[data-preview="v3"] .movement-caption .movement-subtitle {
-    margin: .4em auto 0;
-    font: 400 clamp(1.0625rem, 4.65vw, 1.3125rem)/1.32 var(--ff-display);
-    color: inherit;
-    text-wrap: balance;
-  }
-}
-
-/* On phones leave the message above the fixed contact buttons. The small
-   viewport stays stable when the browser toolbar collapses. */
-@media (max-width: 899px) and (orientation: portrait) {
-  .tm-mobile[data-mobile-version="M10"][data-preview="v3"] .m-hero.m-hero--home:not([data-large-text="true"]) {
-    height: max(20rem, calc(100svh - var(--m-hero-header-height, var(--m-header-height)) - 12rem - env(safe-area-inset-bottom, 0px)));
-  }
-}

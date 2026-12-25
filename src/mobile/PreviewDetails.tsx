@@ -3,15 +3,19 @@ import { useRef } from 'react';
 import { useProcessConnectors } from './PreviewMotion';
 import { PreviewProcessRoad } from './PreviewProcessRoad';
 
-// Shared overrides used by both public layouts.
+// Owner's latest mobile wording; the desktop proposal keeps its reviewed copy.
 export const mobilePreviewCopy={...previewCopy,
  oldTitle:['Stará cesta, nebo nová praxe?','The old way, or a new practice?'],
+ bio:previewCopy.bio.map(text=>text.replace(' a jasná priorita','').replace(' and a clear priority','')),
+ cheer:previewCopy.cheer.map(text=>text.replace('roztleskávač a rovnocenný přítel','roztleskávač, průvodce a rovnocenný přítel').replace('cheerleader and a friend on equal terms','cheerleader, guide and a friend on equal terms').replace('hecuju tě','povzbuzuju').replace('push you on','encourage you')),
+ destination:['Silnější a lehčí tělo, které se ti líbí. Energie na celý den. Sebevědomí a klid ve svém těle. Pohyb, na který se těšíš.','A stronger, lighter body you like. Energy for the whole day. Confidence and calm in your own body. Movement you look forward to.'],
  needsClose:['Ten rozdíl překonáme spolu.\nKrok za krokem.','We will overcome the gap together.\nStep by step.'],
- forItems:previewCopy.forItems.map(pair=>pair.map(text=>{const sentence=text.replace('máš málo času, protože práce a rodina,','máš málo času kvůli práci a rodině.').replace(/[,.;]$/,'.');return sentence.charAt(0).toUpperCase()+sentence.slice(1);})),
+ forItems:previewCopy.forItems.map(pair=>pair.map(text=>{const sentence=text.replace('máš málo času, protože práce a rodina,','máš málo času kvůli práci a rodině.').replace('v síle,','v síle a bez bolesti.').replace('many strong years ahead,','many strong, pain-free years ahead.').replace(/[,.;]$/,'.');return sentence.charAt(0).toUpperCase()+sentence.slice(1);})),
  notFor:['Není to pro tebe, když hledáš rychlé zázraky za týden.','This is not for you if you are looking for quick miracles in a week.'],
  qualification:['Moje celé akreditované vzdělání a osobní příběh','My full accredited education and personal story'],
  firstCta:['Chci první trénink','I want my first session'],
  week:previewCopy.week.map(text=>text.replace('20 minut','30 minut').replace('20 minutes','30 minutes').replace('Neděle','Průběžně').replace('Sunday','Throughout the week')),
+ why:['Proč 4 týdny? Začne tě to bavit a uvidíš, že plán drží i v horším týdnu.','Why 4 weeks? You will start enjoying it and see that the plan holds up even during a difficult week.'],
 };
 
 export function PriceNote({lang}:{lang:string}) {

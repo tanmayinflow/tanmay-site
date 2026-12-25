@@ -2992,7 +2992,7 @@ function PagePribeh({ lang }: any) {
     <header className="site-linen page-hero about-hero-v912b hero-unified">
       <div className="about-hero-scene"><AboutHeroMineral /><div className="wrap">
         <div className="page-hero-grid">
-          <div className="about-hero-copy"><p className="label rv">{E("O mně","About me")}</p><h1 className="h-display h1 rv d1">Kryštof Švec</h1><p className="lead rv d2"><StoryIntroText text={previewText(p.storyIntro,lang)}/></p><p className="act rv d3"><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div>
+          <div className="about-hero-copy"><p className="label rv">{E("O mně","About me")}</p><h1 className="h-display h1 rv d1">Kryštof Švec</h1><p className="lead rv d2"><StoryIntroText text={L("Jsem osobní trenér v Praze. Síla, kalistenika a schopnost dobře ovládat vlastní tělo a mysl tvoří základ mé práce. Nejvíc mě ale zajímá, jak z jednotlivých tréninků vzniká praxe, kterou člověk dokáže držet sám.","I am a personal trainer in Prague. Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can sustain on their own.")}/></p><p className="act rv d3"><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div>
           <AboutHeroPortrait />
         </div>
       </div><SecondaryMaterialMask src="/media/refine-v9-14/home-paper-top.png" className="about-hero-foreground-v912b" /></div><div className="about-hero-proof-v912b"><div className="wrap">
@@ -3025,7 +3025,7 @@ function PagePribeh({ lang }: any) {
           <p className="page-intro rv d1">{E("Proto svou práci opírám také o profesní kvalifikaci a další vzdělání v tréninku, józe a psychologii.","That is why I also ground my work in professional qualifications and further education in training, yoga and psychology.")}</p>
         </div><EducationList lang={lang}/></div></section>
 
-    <section className="site-earth contact-coda"><div className="material-edge material-edge--linen" aria-hidden="true"/><div className="wrap"><h2 className="h-display h2 rv">{L("Co nabízím dnes","What I offer today")}</h2><p className="body-txt rv d1" style={{margin:"18px auto 0"}}>{previewText(p.storyOffer,lang)}</p><p className="rv d2" style={{marginTop:28}}><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div></section>
+    <section className="site-earth contact-coda"><div className="material-edge material-edge--linen" aria-hidden="true"/><div className="wrap"><h2 className="h-display h2 rv">{L("Co nabízím dnes","What I offer today")}</h2><p className="body-txt rv d1" style={{margin:"18px auto 0"}}>{E("Chceš zesílit, zpevnit se a přestat začínat od pondělí? Začni prvním tréninkem v Praze nebo online. Dostaneš plán na míru a vedení, které se přizpůsobí tvému týdnu.","Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week.")}</p><p className="rv d2" style={{marginTop:28}}><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div></section>
   </div>;
 }
 
@@ -3298,10 +3298,8 @@ function OpeningPreview({ lang, work=false }: any) {
             {work ? L('Spolupráce','Work with me') : 'Kryštof Švec'}
           </h1>
           <p className="kicker label rv">{c(work?p.workTitle:p.homeKicker)}</p>
-          <p className="responsive-opening-statement rv d2">
-            <span>{c(p.homeTitle)}</span>{' '}
-            <span className="movement-subtitle">{c(p.homeSubtitle)}</span>
-          </p>
+          {!work && <p className="responsive-opening-statement rv d2">{c(p.homeTitle).split('\n').map(line=><span key={line}>{line}</span>)}</p>}
+          {work && <p className="responsive-opening-values rv d2"><span>{L('Jistota v těle','Confidence in the body')}</span><span>{L('Radost v srdci','Joy in the heart')}</span><span>{L('Pohyb v životě','Movement in life')}</span></p>}
           <p className="body-txt rv d2">{c(work?p.workLead:p.homeLead)}</p>
           <p className="small rv d3">{c(work ? p.workKicker : p.micro)}</p>
           <div className="opening-actions rv d3">
@@ -3343,7 +3341,7 @@ function HomeAudiencePreview({ lang }: any) {
   return <section className="sec sec--edged who" aria-labelledby="h-audience">
  <div className="strata strata--ink strata--hero" aria-hidden="true"/><TerrainCurrent/>
  <div className="wrap grid"><div className="prose"><h2 className="h-display h2 rv" id="h-audience">{c(p.audienceTitle)}</h2>
- <div className="rv d1" style={{marginTop:18}}><PreviewWants lang={lang}/><h3 className="responsive-audience-missing">{L('Kde začneme','Where we start')}</h3><p className="body-txt">{c(p.audienceClose)}</p>
+ <div className="rv d1" style={{marginTop:18}}><PreviewWants lang={lang}/><h3 className="responsive-audience-missing">{L('Co ti chybí','What’s missing')}</h3><p className="body-txt">{c(p.audienceClose)}</p>
  <div className="responsive-audience-action"><Go href="#rezervace" cs="Chci plán přesně pro mě" en="I want a plan made for me"/></div></div></div><SaltoField/></div></section>;
 }
 

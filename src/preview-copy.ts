@@ -1,5 +1,5 @@
-// Shared public copy for the desktop and mobile layouts, including review routes.
-import { WHATSAPP_URL, MAIL, MOVEMENT } from "./site.js";
+// Exact owner-approved brief 3.2; preview-only. Year-round closing selected.
+import { WHATSAPP_URL, MAIL } from "./site.js";
 export const previewCopy = {
   "cta": [
     "Domluv si 15 minut zdarma",
@@ -10,52 +10,46 @@ export const previewCopy = {
     "Book your first session"
   ],
   "micro": [
-    "Na úvod si můžeme na 15 minut zavolat.",
-    "We can start with a 15-minute call."
+    "Najdeme 3 důvody, proč ti to zatím nejde, a tvůj první krok.",
+    "We find 3 reasons it hasn’t worked yet, and your first step."
   ],
   "homeKicker": [
     "Osobní trenér · Praha a online",
     "Personal trainer · Prague and online"
   ],
-  "homeTitle": [MOVEMENT.cs.title, MOVEMENT.en.title],
-  "homeSubtitle": [MOVEMENT.cs.subtitle, MOVEMENT.en.subtitle],
-  "storyIntro": [
-    `„${MOVEMENT.cs.title}“ Pro mě to začíná tím, že si i uprostřed těžkého cviku všimnu, jak dýchám. Jako trenéra mě nejvíc zajímá, jak z tréninků vzniká praxe, kterou člověk dokáže držet sám.`,
-    `“${MOVEMENT.en.title}” For me, that starts with noticing how I breathe in the middle of a hard exercise. As a coach, I want to help people build a practice they can sustain on their own.`
-  ],
-  "storyOffer": [
-    "V Praze i online tě provedu prvním tréninkem. Ukážu ti, jak na něj navázat doma, venku nebo v posilovně.",
-    "In Prague or online, I’ll guide you through your first session and show you how to keep going at home, outdoors or in the gym."
+  "homeTitle": [
+    "Stůj při svém těle.\nPro radost z pohybu, rovnováhu a zdraví.",
+    "Be on your body’s side.\nFor the joy of movement, balance and health."
   ],
   "homeLead": [
-    "Chceš se naučit stojku? Nebo zase s lehkostí vstát ze země? Obojí mě baví učit. Ukážu ti, kde začít a jak pokračovat i beze mě.",
-    "Want to learn a handstand? Or get up from the floor with ease again? I love teaching both. I’ll show you where to start and how to keep going on your own."
+    "Síla s vlastní vahou a plán, který unese i těžký týden. Ty jen přijdeš, zbytek vedu já.",
+    "Bodyweight strength and a plan that survives a hard week. You just show up, I lead the rest."
   ],
   "audienceTitle": [
-    "Na co chceš mít sílu?",
-    "What do you want to be strong for?"
+    "Co od svého těla opravdu chceš?",
+    "What do you really want from your body?"
   ],
   "wants": [
     [
-      "Zvládnout první shyb nebo stojku.",
-      "To do my first pull-up or handstand."
+      "Líbit se sobě i ostatním.",
+      "To like what you see, and be liked."
     ],
     [
-      "Mít večer ještě energii na hraní s dětmi.",
-      "To have energy left to play with the kids in the evening."
+      "Mít sílu a energii na celý den.",
+      "Strength and energy for the whole day."
     ],
     [
       "Hýbat se lehce i v sedmdesáti.",
       "To move easily at seventy."
     ],
     [
-      "Vyrazit na celý den do hor.",
-      "To spend a whole day in the mountains."
+      "Přestat začínat od pondělí.",
+      "To stop starting over on Monday."
     ]
   ],
   "audienceClose": [
-    "Ukážeš mi, co ti jde a kde se pohyb zadrhne. Společně najdeme variantu cviku, která ti dá zabrat a ke které se budeš chtít vracet.",
-    "Show me what feels easy and where you get stuck. Together we’ll find a version of the movement that challenges you and makes you want to come back."
+    "Všechno tohle jde. Nechybí ti vůle. Chybí ti plán na míru a někdo, kdo tě povede.",
+    "All of this is possible. You don’t lack willpower. You lack a plan made for you and someone to lead you."
   ],
   "oldTitle": [
     "Stará cesta, nebo praxe?",
@@ -78,8 +72,8 @@ export const previewCopy = {
         "The same exercises that bring no results"
       ],
       [
-        "Nový pohyb rozdělený na kroky, které zvládneš",
-        "A new skill broken down into manageable steps"
+        "Tělo, co vypadá dobře a hlavně tě podrží i ve stáří",
+        "A body that looks good and, above all, carries you into old age"
       ]
     ],
     [
@@ -94,8 +88,8 @@ export const previewCopy = {
     ]
   ],
   "oldClose": [
-    "Když se ti změní týden, změníme i trénink.",
-    "When your week changes, we adjust your training."
+    "Plán, co platí jen v dobrých dnech, je ztrátou tvé energie a času.",
+    "A plan that only works on good days wastes your energy and time."
   ],
   "benefitsTitle": [
     "Co z toho budeš mít?",
@@ -104,58 +98,58 @@ export const previewCopy = {
   "benefits": [
     [
       [
-        "Radost z pohybu.",
-        "The joy of movement."
+        "Zhubneš a zpevníš se.",
+        "You’ll lose fat and firm up."
       ],
       [
-        "Chvíli visíš na kruzích, pak zkoušíš stojku u zdi. Časem zjistíš, co tě baví natolik, že si to chceš zkusit znovu.",
-        "Hang from the rings, then try a handstand against the wall. Find the movement you want to try again."
+        "V zrcadle konečně uvidíš tělo svých snů.",
+        "In the mirror you’ll finally see the body of your dreams."
       ]
     ],
     [
       [
-        "Síla pro běžný den.",
-        "Everyday strength."
+        "Silné, spolehlivé tělo, co nebolí.",
+        "A strong, reliable body that doesn’t hurt."
       ],
       [
-        "Na tréninku zvedáš činku. Doma neseš nákup do pátého patra.",
-        "In the gym you lift a weight. At home you carry the groceries up five flights of stairs."
+        "Doběhneš autobus. Nákup, dítě v náručí i pět pater schodů zvládneš bez funění.",
+        "You’ll catch the bus. Shopping bags, a child in your arms, five flights of stairs, all without gasping."
       ]
     ],
     [
       [
-        "Rovnováha.",
-        "Balance."
+        "Více energie.",
+        "More energy."
       ],
       [
-        "Zkus si ve stoji na jedné noze pomalu natáhnout ponožku. I tohle je trénink rovnováhy.",
-        "Try putting on a sock slowly while standing on one leg. That’s balance training, too."
+        "Ráno vstaneš svěží a večer ti zbyde síla na své lidi i na sebe.",
+        "You wake up fresh and still have strength in the evening for your people and yourself."
       ]
     ],
     [
       [
-        "Jistota v pohybu.",
-        "Confidence in movement."
+        "Budeš se hýbat lehce i v sedmdesáti.",
+        "You’ll move easily at seventy."
       ],
       [
-        "Dřep, opora o ruce, vstávání ze země. Začneme v rozsahu, ve kterém máš pohyb pod kontrolou.",
-        "Squat, put weight on your hands, get up from the floor. We start in a range you can control."
+        "Komplexní trénink a síla jsou tvoje pojistka na dlouhý život.",
+        "All-round training and strength are your insurance for a long life."
       ]
     ],
     [
       [
-        "Kdy přidat a kdy ubrat.",
-        "When to push and when to rest."
+        "Sebevědomí a živost.",
+        "Confidence and vitality."
       ],
       [
-        "Při posledním opakování si všimni, jestli ještě dýcháš volně a máš pohyb pod kontrolou.",
-        "On your last rep, notice whether you’re still breathing freely and moving with control."
+        "Přestaneš řešit okolí a najdeš svou vlastní hodnotu.",
+        "You stop worrying about what others think and find your own worth."
       ]
     ]
   ],
   "benefitsClose": [
-    "Ať máš z pohybu radost i za třicet let.",
-    "So you can still enjoy moving thirty years from now."
+    "Začneš kvůli postavě. Vydržíš, protože si své tělo a pohyb zamiluješ.",
+    "You’ll start for the body. You’ll stay because you’ll fall in love with your body and with movement."
   ],
   "howTitle": [
     "Jak to funguje?",
@@ -168,8 +162,8 @@ export const previewCopy = {
         "Free 15 minutes."
       ],
       [
-        "Řekneš mi, co chceš zvládnout a co ti v tom zatím brání. Domluvíme se, kde začít.",
-        "Tell me what you want to do and what’s getting in the way. We’ll decide where to start."
+        "Najdeme 3 důvody, proč ti to zatím nejde. Odejdeš s jasným rozhodnutím.",
+        "We find 3 reasons it hasn’t worked yet. You leave with a clear decision."
       ]
     ],
     [
@@ -188,8 +182,8 @@ export const previewCopy = {
         "Access to your own app and your first training cycle."
       ],
       [
-        "4 tréninky za měsíc a plán v aplikaci. Mezi setkáními si vyzkoušíš, co ti funguje doma nebo venku.",
-        "Four sessions in a month and a plan in the app. Between sessions, try out what works for you at home or outdoors."
+        "4 tréninky za měsíc a plán mezi nimi v aplikaci. Zesílíš a uvidíš, že to drží.",
+        "4 sessions in a month and a plan in between in the app. You get stronger and see that it holds."
       ]
     ]
   ],
@@ -200,8 +194,8 @@ export const previewCopy = {
         "Message me on WhatsApp."
       ],
       [
-        "Napíšeš mi, co chceš zvládnout. Domluvíme si první trénink nebo 15 minut zdarma na telefonu.",
-        "Tell me what you want to work on. We’ll arrange your first session or a free 15-minute call."
+        "Domluvíme si setkání. Najdeme 3 důvody, proč ti to zatím nejde. Odejdeš s jasným rozhodnutím.",
+        "We arrange a meeting. We find 3 reasons it hasn’t worked yet. You leave with a clear decision."
       ]
     ],
     [
@@ -238,12 +232,12 @@ export const previewCopy = {
     "Who will lead you?"
   ],
   "bio": [
-    "Jsem Kryštof. Z parkouru si do tréninku beru hravost, z kalisteniky trpělivost a z jógy pozornost k dechu. Po těžké nehodě jsem strávil rok na vozíku. Návrat k pohybu mi trval dva roky. Až potom jsem se stal trenérem na plný úvazek. Rok jsem vedl studio jako hlavní trenér. Celkem jsem trénoval víc než 100 lidí.",
-    "I’m Kryštof. Parkour taught me to play, calisthenics taught me patience, and yoga taught me to pay attention to my breath. After a serious accident, I spent a year in a wheelchair. Getting back to movement took two years. I then became a full-time trainer. I spent a year running a studio as head trainer and have coached more than 100 people in total."
+    "Jsem Kryštof. Pohyb byl tím, o co jsem se vždy opíral. Pak přišla těžká nehoda. Rok jsem strávil na vozíku a návrat mi trval dva roky. Až potom jsem se stal trenérem na plný úvazek. Teď chápu, proč je zdraví a tohle tělo ta nejcennější věc a jasná priorita. Rok jsem vedl studio jako hlavní trenér. Celkem jsem trénoval víc než 100 lidí. Nehoda není moje kvalifikace, ale vysvětluje, proč tuhle práci beru vážně.",
+    "I’m Kryštof. Movement was what I always relied on. Then came a serious accident. I spent a year in a wheelchair, and my recovery took two years. Only after that did I become a full-time trainer. Now I understand why health and this body are the most precious things and a clear priority. I ran a studio for a year as head trainer. In total I have trained more than 100 people. The accident isn’t my qualification. It explains why I take this work seriously."
   ],
   "cheer": [
-    "Někdy tě povzbudím, ať zkusíš ještě jeden shyb. Jindy ti řeknu, že pro dnešek to stačí. Časem to poznáš i beze mě.",
-    "Some days I’ll cheer you on for one more pull-up. Other days I’ll say that’s enough. In time you’ll know which it is, even when I’m not there."
+    "Na tréninku jsem tvůj osobní roztleskávač a rovnocenný přítel. Fandím ti, hecuju tě a raduju se z každého tvého pokroku.",
+    "In training I’m your personal cheerleader and a friend on equal terms. I root for you, push you on and celebrate every bit of your progress."
   ],
   "live": [
     "To, co učím, sám žiju.",
@@ -254,40 +248,40 @@ export const previewCopy = {
     "Qualified personal trainer · Yoga instructor · full education →"
   ],
   "closingTitle": [
-    "Co by tě bavilo umět?",
-    "What would you love to learn?"
+    "Chceš začít dřív, než zase řekneš „od pondělí“?",
+    "Want to start before you say “from Monday” again?"
   ],
   "closingLead": [
-    "Napiš mi, co tě láká. Na prvním tréninku v Praze nebo online si během 60 minut vyzkoušíme, kde začít, a sestavíme plán.",
-    "Tell me what you’d love to try. In our first 60 minutes together, in Prague or online, we’ll find a starting point and build a plan."
+    "Rezervuj si první trénink v Praze nebo online. Za 60 minut víš, kde jsi, máš cíl a plán na míru.",
+    "Book your first session in Prague or online. In 60 minutes you know where you are, and you have a goal and a plan made for you."
   ],
   "closingMicro": [
     "Jasné rozhodnutí, jasný výsledek.",
     "A clear decision, a clear result."
   ],
   "workKicker": [
-    "Start 4 týdny · 4 osobní tréninky a plán mezi nimi",
-    "4-Week Start · 4 individual sessions and a plan for the days between"
+    "Start 4 týdny · osobní trénink Praha a online",
+    "4-Week Start · personal training Prague and online"
   ],
   "workTitle": [
-    "Osobní tréninky · Praha a online",
-    "Personal training · Prague and online"
+    "Za 4 týdny zesílíš, zpevníš se a přestaneš začínat od pondělí.",
+    "In 4 weeks you’ll be stronger, firmer and done with starting over on Monday."
   ],
   "workLead": [
-    "Při prvním setkání mi ukážeš, jak se hýbeš. Vybereme, na čem chceš pracovat, a rovnou si vyzkoušíš, co můžeš trénovat i doma.",
-    "At our first session, you’ll show me how you move. We’ll choose a skill to work on and try out exercises you can practice at home."
+    "Bez hodin v posilovně a bez drastických diet. Ty jen přijdeš, zbytek vedu já.",
+    "No hours in the gym, no crash diets. You just show up, I lead the rest."
   ],
   "needsTitle": [
     "Kde jsi teď a kam chceš?",
     "Where are you now, and where do you want to be?"
   ],
   "now": [
-    "Možná se ke cvičení vracíš po letech. Nebo trénuješ pravidelně a už nějakou dobu nevíš, jak dál.",
-    "Maybe it’s been years since you last trained. Or maybe you train regularly and you’re wondering where to go next."
+    "Začínáš od pondělí. Pár týdnů to jde. Pak přijde práce, únava nebo bolest a jsi zase na začátku.",
+    "You start on Monday. It works for a few weeks. Then work, fatigue or pain hits and you’re back at the start."
   ],
   "destination": [
-    "Chceš se při pohybu cítit jistě, rozumět svému tréninku a těšit se na něj.",
-    "You want to know what to work on next, feel confident as you move and look forward to training again."
+    "Silnější a lehčí tělo, které se ti líbí. Energie na celý den. Pohyb, na který se těšíš.",
+    "A stronger, lighter body you like. Energy all day. Movement you look forward to."
   ],
   "barriersTitle": [
     "Co mezi tím stojí?",
@@ -306,22 +300,22 @@ export const previewCopy = {
     ],
     [
       [
-        "Chybí ti chuť cvičit.",
-        "You don’t feel like training."
+        "Motivace ti nevydrží.",
+        "Your motivation doesn’t last."
       ],
       [
-        "Zkusíme si hrát s rovnováhou, lézt nebo cvičit na kruzích. Z toho, co tě chytne, pak postavíme trénink.",
-        "We’ll play with balance, try crawling or get on the rings. Then we’ll build your training around what you enjoy."
+        "Pevné termíny ti pomůžou udržet pravidelnost. Společně hledáme radost, hru a smysl v pohybu, aby ses na trénink těšil.",
+        "Regular appointments help you stay consistent. Together we find joy, play and meaning in movement, so you look forward to training."
       ]
     ],
     [
       [
-        "Některý cvik ti nesedí.",
-        "An exercise doesn’t feel right."
+        "Nudí tě to, nebo tě něco bolí.",
+        "You get bored or something hurts."
       ],
       [
-        "Změníme úchop, přidáme oporu nebo zkusíme jiný cvik.",
-        "We can change your grip, add support or try a different exercise."
+        "Každý trénink je jiný. Když tě něco bolí, najdeme pohyb, který nám to pomůže vyřešit.",
+        "Every session is different. If something hurts, we find movement that helps us work through it."
       ]
     ]
   ],
@@ -335,20 +329,20 @@ export const previewCopy = {
   ],
   "forItems": [
     [
-      "chceš mít sílu na to, co tě baví, i za třicet let,",
-      "you want to keep doing what you love thirty years from now,"
+      "vážíš si svého těla a chceš se dožít spousty let v síle,",
+      "you value your body and want many strong years ahead,"
     ],
     [
-      "láká tě první shyb, stojka nebo pohyb na kruzích,",
-      "you’d like to try a pull-up, a handstand or a new skill on the rings,"
+      "chceš zhubnout, zpevnit se a líbit se sobě i ostatním,",
+      "you want to lose fat, firm up and like what you see, and be liked,"
     ],
     [
       "máš za sebou spoustu nových začátků,",
       "you’ve had a lot of fresh starts,"
     ],
     [
-      "chceš rozumět tomu, co trénuješ a proč,",
-      "you want to understand what you’re practicing and why,"
+      "nechceš přemýšlet, co a jak cvičit,",
+      "you don’t want to figure out what and how to train,"
     ],
     [
       "máš málo času, protože práce a rodina,",
@@ -382,8 +376,8 @@ export const previewCopy = {
         "Entry test and goal"
       ],
       [
-        "Společně vybereme, na čem budeš příští 4 týdny pracovat.",
-        "We’ll pick a goal for the next four weeks together."
+        "Víš, kde jsi a kam se za 4 týdny dostaneš.",
+        "You know where you are and where you’ll be in 4 weeks."
       ]
     ],
     [
@@ -392,8 +386,8 @@ export const previewCopy = {
         "4 one-to-one 60-minute sessions"
       ],
       [
-        "Zkoušíme různé varianty cviků a postupně přidáváme na obtížnosti.",
-        "We try different versions of each exercise and gradually increase the challenge."
+        "Síla, technika, postava. Z tréninku odcházíš s energií.",
+        "Strength, technique, shape. You leave each session with energy."
       ]
     ],
     [
@@ -426,8 +420,8 @@ export const previewCopy = {
     "Tuesday morning · 60 minutes with me. You know exactly what you’re doing and why. · Thursday and Saturday · 20 minutes from your app plan, at home, outdoors or while travelling. · Sunday · you log how it went. I adjust next week from that."
   ],
   "why": [
-    "Proč 4 týdny? Máme čas vyzkoušet plán mezi tréninky a upravit ho podle toho, jak se ti daří.",
-    "Why four weeks? There’s time to test your plan between sessions and adjust it based on how things go."
+    "Proč 4 týdny? Za měsíc ucítíš, že jsi silnější, a uvidíš, že plán drží i v horším týdnu.",
+    "Why 4 weeks? In a month you’ll feel stronger and see the plan holds even in a worse week."
   ],
   "price": [
     "4 tréninky jednotlivě by stály 4 000 Kč. Ve Startu 4 týdny zaplatíš 3 200 Kč.",
@@ -485,8 +479,8 @@ export const previewCopy = {
         "When will I see a difference?"
       ],
       "answer": [
-        "Záleží na tom, co trénuješ. U shybu může být prvním posunem delší výdrž ve visu. Po čtyřech týdnech se spolu podíváme, co se změnilo.",
-        "It depends on your goal. For a pull-up, the first sign of progress might be a longer hang. After four weeks we’ll look at what’s changed together."
+        "Silnější se budeš cítit už během prvních týdnů. Viditelná změna přichází s pravidelností. Proto začínáme Startem 4 týdny.",
+        "You’ll feel stronger within the first weeks. Visible change comes with consistency. That’s why we start with the 4-Week Start."
       ],
       "label": [
         "Domluv si 15 minut zdarma →",
