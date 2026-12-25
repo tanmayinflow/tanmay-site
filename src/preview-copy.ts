@@ -22,7 +22,7 @@ export const previewCopy = {
     "Be on your body’s side.\nFor the joy of movement, balance and health."
   ],
   "homeLead": [
-    "Síla s vlastní vahou a plán, který unese i těžký týden. Ty jen přijdeš, zbytek vedu já.",
+    "Chci ti pomoct lépe poznat své tělo a najít si vlastní cestu k pohybu. Takovou, po které s radostí půjdeš dál i beze mě.",
     "Bodyweight strength and a plan that survives a hard week. You just show up, I lead the rest."
   ],
   "audienceTitle": [

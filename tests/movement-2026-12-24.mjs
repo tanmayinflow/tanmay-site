@@ -30,7 +30,7 @@ export const homeOnly = [
   },
   {
     "path": "src/preview-copy.ts",
-    "sha": "69ae36b7461b2e46bded4b2659a9c91d1dc4b0b80c0101c8f65199f61b475771",
+    "sha": "74e918803fc034f2367f8646dd7067d04ca8dc82ad0b10ca7fea955a608af9c7",
     "changes": [
       [
         "Zesílíš. Zhubneš. A tentokrát vydržíš.",
@@ -39,6 +39,10 @@ export const homeOnly = [
       [
         "You’ll get stronger. You’ll lose fat. And this time it’ll last.",
         "Be on your body’s side.\\nFor the joy of movement, balance and health."
+      ],
+      [
+        "Síla s vlastní vahou a plán, který unese i těžký týden. Ty jen přijdeš, zbytek vedu já.",
+        "Chci ti pomoct lépe poznat své tělo a najít si vlastní cestu k pohybu. Takovou, po které s radostí půjdeš dál i beze mě."
       ]
     ]
   }
