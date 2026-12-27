@@ -8,7 +8,7 @@ import "./collaboration-pricing.css";
 export default function CollaborationPricing({ lang = "cs", preview = false }: { lang?: string; preview?: boolean }) {
   const language: PricingLanguage = lang === "en" ? "en" : "cs";
   const text = (cs: string, en: string) => language === "cs" ? cs : en;
-  const offer = preview && language === "cs" ? p.terms.cs : null;
+  const offer = preview ? p.terms[language] : null;
   return (
     <section className="site-linen collaboration-pricing" id="cenik" data-start={offer ? "" : undefined} aria-labelledby="training-prices-title">
       <div className="wrap">
@@ -20,7 +20,7 @@ export default function CollaborationPricing({ lang = "cs", preview = false }: {
             <tr role="row">
               <th scope="col" role="columnheader">{text("Trénink", "Training")}</th>
               <th scope="col" role="columnheader">{text("Délka", "Duration")}</th>
-              <th scope="col" role="columnheader">{text("Cena", "Price per session")}</th>
+              <th scope="col" role="columnheader">{text("Cena", "Price")}</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
@@ -28,7 +28,7 @@ export default function CollaborationPricing({ lang = "cs", preview = false }: {
               <tr key={item.id} role="row" data-price-id={item.id} className={item.regular ? "price-row-regular" : undefined}>
                 <th scope="row" role="rowheader">
                   <span>{item.label[language]}</span>
-                  {item.regular && <small>{text("Při předplacení alespoň " + REGULAR_TRAINING.minPrepaidSessions + "\u00a0tréninků", "When prepaid")}</small>}
+                  {item.regular && <small>{text("Při předplacení alespoň " + REGULAR_TRAINING.minPrepaidSessions + "\u00a0tréninků", "When you prepay for " + REGULAR_TRAINING.minPrepaidSessions + " or more sessions")}</small>}
                 </th>
                 <td className="price-duration" role="cell">{item.minutes}<span> {text("minut", "minutes")}</span></td>
                 <td className="price-amount" role="cell">
@@ -59,15 +59,15 @@ export default function CollaborationPricing({ lang = "cs", preview = false }: {
         </> : (
           <div className="pricing-afterword">
             <p className="pricing-terms" id="regular-training-terms">
-              {preview ? p.terms.en : <>
+
               {text("Zvýhodněná cena platí při předplacení alespoň ", "The reduced rate applies when you prepay for at least ")}
               <strong>{REGULAR_TRAINING.minPrepaidSessions}{text(" individuálních tréninků na měsíc od prvního tréninku", " one-to-one sessions for one month from the first session")}</strong>.
               {text(" Čtyři tréninky vyjdou na ", " Four sessions cost ")}
               <strong>{formatTrainingPrice(REGULAR_TRAINING.priceForFourCzk, language)}</strong>.
               {text(" Termíny domlouváme předem. Úvodní hovor (20 minut) je zdarma.", " We agree the dates and times in advance. The first call (20 minutes) is free.")}
-              </>}
+
             </p>
-            <a className="pricing-contact go" href="#kontakt">{preview ? previewText(p.cta,lang) : text("Domluvit trénink", "Arrange a session")}<span className="arw" aria-hidden="true">→</span></a>
+            <a className="pricing-contact go" href="#kontakt">{text("Domluvit trénink", "Arrange a session")}<span className="arw" aria-hidden="true">→</span></a>
           </div>
         )}
       </div>

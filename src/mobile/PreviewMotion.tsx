@@ -3,7 +3,7 @@ import { previewCopy, previewText } from '../preview-copy';
 
 /** Left-aligned statements inside one centered, naturally sized list. */
 export function MobilePreviewWants({lang}:{lang:string}) {
- const wants=[...previewCopy.wants,['Cítit klid a jistotu ve svém těle.','Feel calm and confidence in my own body.']];
+ const wants=[...previewCopy.wants,['Cítit klid a jistotu ve svém těle.','Calm and confident in my own skin.']];
  return <ul className="preview-wants-editorial">{wants.map(pair=><li key={pair[0]}><p className="preview-want-text">{previewText(pair,lang)}</p></li>)}</ul>;
 }
 
@@ -34,8 +34,8 @@ export function useProcessConnectors(root:RefObject<HTMLOListElement>,key:string
      const box=item.getBoundingClientRect(),left=i%2===0?box.width-width-16:16;
      const intersects=last.right>box.left+left+10&&last.left<box.left+left+width;
      let top=intersects?last.bottom-box.top+6:last.top+last.height*.55-box.top-8;
-     if(list.closest('#jak-to-funguje:lang(cs)')){
-      // The Czech Home arrows have different rotations and offsets. Keep both in the existing gap.
+     if(list.closest('#jak-to-funguje')){
+      // The Home arrows have different rotations and offsets. Keep both in the existing gap.
       const gapTop=box.height-height;
       if(i===0&&intersects)top=Math.min(top,gapTop-14);
       if(i===1)top=gapTop-13;

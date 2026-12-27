@@ -163,15 +163,15 @@ export const approved = {
     ],
     [
       "Praxe, co tě podrží.",
-      "A practice that supports you."
+      "A practice you can count on."
     ],
     [
       "Naučit se stát na rukou chce praxi. Lehnout si na záda a chvíli odpočívat bez výčitek? Někdy ještě větší.",
-      "It is not a perfect routine or a plan that only works on good days. Practice gives movement direction while changing shape to reflect current reality."
+      "Learning to stand on your hands takes practice. Lying on your back for a rest without feeling guilty? Sometimes that takes even more."
     ],
     [
       "Forma se mění. Směr zůstává.",
-      "The form changes. The direction remains."
+      "The form changes. The direction stays the same."
     ],
     [
       "Sedím bosý na skalním výběžku v přírodě.",
@@ -179,15 +179,15 @@ export const approved = {
     ],
     [
       "Co tady znamená praxe?",
-      "What practice means here"
+      "What do I mean by practice?"
     ],
     [
       "Praxe je to, co jednotlivé tréninky propojuje a dává jim směr.\n\nNaučit se shyb je někdy snazší než mít se sebou trpělivost. Naštěstí se dá trénovat obojí.",
-      "Training is specific work at a specific time. Practice is what connects individual sessions: intention, repetition, a record, and the ability to adjust the next step."
+      "Practice is what ties your training sessions together and gives them direction.\n\nSometimes it’s easier to learn to do a pull-up than to be patient with yourself. Luckily, you can practise both."
     ],
     [
       "Včera ses po celém dni u počítače protáhla a řekla sis „Tohle jsem potřebovala.“ Dneska se protáhneš už v deset dopoledne.\n\nA když na to celý týden zapomeneš?\n\nI návraty chtějí praxi.",
-      "The aim is not to complete everything at any cost. It is to know how to return to practice when time, energy or conditions change. Consistency is key."
+      "Yesterday, after a whole day at your desk, you stretched and thought, “I needed that.” Today, you stretch at ten in the morning.\n\nAnd if you forget all week?\n\nComing back takes practice too."
     ],
     [
       "Trénink",
@@ -215,11 +215,11 @@ export const approved = {
     ],
     [
       "Tělo mě učí vnímat, co se děje. Praxe mi pomáhá rozhodnout se, co s tím. A divoká příroda mi pravidelně připomíná, že poslední slovo mít nemusím.",
-      "They are not three separate areas. The body shows what is actually happening, practice gives it direction, and wild nature reminds us that not everything can be controlled."
+      "My body teaches me to notice what’s happening. Practice helps me decide what to do about it. And out in the wild, I’m regularly reminded that I don’t always get the last word."
     ],
     [
       "Tělo, praxe a divoká příroda mají společný střed.\nPřítomnost. A v ní můžeš najít i ten svůj.",
-      "Presence is not a fourth anchor. It emerges when the three are held together."
+      "At the centre of all three is presence.\nIt’s where you can find your own centre, too."
     ],
     [
       "Společná práce",
@@ -227,11 +227,11 @@ export const approved = {
     ],
     [
       "Co spolu budeme dělat?",
-      "What a session may include"
+      "What will we do together?"
     ],
     [
       "Většinu času se hýbeme. Objevujeme, co už tvoje tělo umí, co se může naučit a co k tomu potřebuje.\n\nNěkdy je to víc síly. Jindy víc důvěry v tu, kterou už máš.",
-      "Most of the time we move. Not everything belongs in every session. We choose only what serves the current goal."
+      "We’ll spend most of our time moving. We’ll explore what your body can already do, what it can learn and what it needs to get there.\n\nSometimes you need more strength. Sometimes you need a little more trust in the strength you already have."
     ],
     [
       "DOVEDNOST · SÍLA · ROZSAH · POZORNOST",
@@ -247,11 +247,11 @@ export const approved = {
     ],
     [
       "Činka váží stejně jako minule. Kolik toho ale dneska neseš ty?",
-      "Not everything that shows up in training begins in training."
+      "The bar weighs the same as last time. What are you carrying today?"
     ],
     [
       "Ne všechno, co se projeví v tréninku, vzniká v tréninku.\n\nZajímá mě, jak spíš, co tě zaměstnává, co ti bere energii a co ti ji vrací.\n\nČasem sama poznáš, kdy si přidat a kdy už toho máš naloženo dost.",
-      "Sleep, work, relationships, stress and the reason a person trains all affect what the body can carry and how they return to practice. Reflection helps make those connections visible and choose the next step accordingly."
+      "Some of what shows up in training starts long before we meet.\n\nI want to know how you’re sleeping, what’s on your mind, what drains your energy and what gives it back.\n\nIn time, you’ll know when to add a little weight and when you’re already carrying enough."
     ],
     [
       "Praxe nezačíná v jiném životě. Začíná v tomhle.",
@@ -271,19 +271,19 @@ export const approved = {
     ],
     [
       "Nejdřív počítáš kroky. Pak už jen tančíš.",
-      "It is not only about the practice you do."
+      "First you count the steps. Then you just dance."
     ],
     [
       "Znáš ten okamžik, kdy se do něčeho ponoříš tak hluboko, že zapomeneš na čas i na sebe? Právě takové pohroužení pro mě vyjadřuje jméno Tanmay.",
-      "Tanmay comes from the Sanskrit tad, “that”, and the suffix -maya, “made of that” or “permeated by that”. It describes a state of being so fully absorbed in something that it becomes part of who you are."
+      "Ever been so absorbed in something that you lose track of time and forget yourself completely? That’s what the name Tanmay means to me."
     ],
     [
       "Je mi blízký obraz šípu, který v okamžiku zásahu splyne s cílem. Když se úplně ponoříš do tance, kde končíš ty a kde začíná tanec?",
-      "In the tradition I personally draw from, the path is not sought outside the body or outside the conditions of life. The body is not only a tool of practice. It is part of the path itself. What appears does not have to stand outside it. It can become part of the path."
+      "I like the image of an arrow becoming one with its target the moment it hits. When you lose yourself in a dance, where do you end and where does the dance begin?"
     ],
     [
       "A kde končí trénink a začíná život?\n\nNa tréninku si všímáš dechu při dřepu. Pak si ho jednou všimneš uprostřed hádky. A v té krátké chvíli mezi nádechem a odpovědí si uvědomíš, že máš na výběr.",
-      "I am drawn to the image of an arrow that, once it strikes, does not remain beside the target but becomes one with it. What you give your body, attention and time to gradually shapes how you move, perceive and live. That is why tanmay practice is not just a collection of training sessions, but a path from understanding to lived experience and from shared sessions to a practice you can hold yourself."
+      "And where does training end and life begin?\n\nYou notice your breath as you squat. Then one day you notice it in the middle of an argument. In that brief pause between taking a breath and answering, you realise you have a choice."
     ],
     [
       "poznat → praktikovat → žít",
@@ -291,19 +291,19 @@ export const approved = {
     ],
     [
       "Nejdřív utváříš svou praxi. Časem tvoje praxe utváří tebe.",
-      "It is about the practice that shapes you."
+      "First you shape your practice. In time, your practice shapes you."
     ],
     [
       "Možná už jsme spolu začali.",
-      "Practice begins with a concrete step."
+      "Maybe we’ve already started."
     ],
     [
       "Všimla sis při čtení svého dechu? Zkusila jsi zvednout nohu?\n\nPříště se můžeme potkat v Praze nebo online. Už po prvním tréninku budeš vědět, co cvičit, jak a proč.\n\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém.",
-      "It can be one session or longer-term guidance, in person in Prague or online."
+      "Did you notice your breath as you read? Did you try lifting your leg?\n\nNext time, we can meet in Prague or online. By the end of our first session, you’ll know what to practise, how and why.\n\nThen it’s up to you whether to carry on with me or on your own."
     ],
     [
       "Jak probíhá spolupráce",
-      "Ways to work together"
+      "How we’ll work together"
     ]
   ],
   "PagePribeh": [
@@ -313,7 +313,7 @@ export const approved = {
     ],
     [
       "Jsem osobní trenér v Praze. Síla, kalistenika a schopnost dobře ovládat vlastní tělo a mysl tvoří základ mé práce. Nejvíc mě ale zajímá, jak z jednotlivých tréninků vzniká praxe, kterou člověk dokáže držet sám.",
-      "I am a personal trainer in Prague. Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can sustain on their own."
+      "I love standing on my hands. After a year in a wheelchair, I appreciate standing on my own two feet even more.\n\nI’m a personal trainer in Prague. I’d love to help you discover what your body and mind can do."
     ],
     [
       "10 LET",
@@ -349,7 +349,7 @@ export const approved = {
     ],
     [
       "Co mají společného stojka, meditace a chůze po padlém kmeni? Při všech třech se hodí mít hlavu tam, kde máš tělo.",
-      "My work does not come from a single method. It formed between movement, attention and time spent outdoors."
+      "What do handstands, meditation and walking along a fallen tree have in common? All three are easier when your mind is where your body is."
     ],
     [
       "Pád · sestup · návrat",
@@ -357,11 +357,11 @@ export const approved = {
     ],
     [
       "Jak jsem se učil stát při svém těle",
-      "When body and life stopped being something I could take for granted"
+      "How I learnt to be on my body’s side"
     ],
     [
       "Dlouho jsem sám sebe posuzoval podle toho, co všechno dokážu. Dobře jsem věděl, co od svého těla chci. Po nehodě jsem se učil vnímat, co potřebuje ono ode mě.\n\nDva roky jsem se vracel k pohybu. A přitom jsem se znovu seznamoval sám se sebou.",
-      "Returning did not mean continuing where I had left off. It meant learning again what my body could carry, what I could trust, and what remained to lean on when performance and certainty were gone."
+      "For years, I judged myself by what I could do. I knew exactly what I wanted from my body. After the accident, I had to learn to listen to what it needed from me.\n\nIt took me two years to find my way back to movement. Along the way, I got to know myself all over again."
     ],
     [
       "Pád",
@@ -369,7 +369,7 @@ export const approved = {
     ],
     [
       "O tom, jak daleko dokážu skočit, jsem přemýšlel často. O tom, že vůbec můžu chodit, skoro nikdy.\n\nPak přišla těžká nehoda a následné kóma.",
-      "Movement, physical capacity and discipline were what I relied on for a long time. A serious accident and the coma that followed interrupted that life in a single moment."
+      "I used to think a lot about how far I could jump. How often did I stop to think that I could walk at all? Hardly ever.\n\nThen a serious accident left me in a coma."
     ],
     [
       "Sestup",
@@ -377,7 +377,7 @@ export const approved = {
     ],
     [
       "Po nehodě jsem ztratil kontrolu nad vlastním tělem. Rok jsem strávil na vozíku a dlouhé měsíce se zotavoval po operacích.\n\nKdyž jsem se nemohl spolehnout na vlastní sílu, začal jsem zjišťovat, o co jiného se v sobě můžu opřít.",
-      "The return took two years. After the accident I lost control of my own body, spent a year in a wheelchair and long months recovering from operations. What changed was not only what my body could do, but also how I saw myself. I had to learn again what was possible, what was too much, and what remained when performance disappeared."
+      "After the accident, I lost control of my body. I spent a year in a wheelchair and months recovering from surgery.\n\nWhen I couldn’t rely on my physical strength, I began to discover what else I could draw on."
     ],
     [
       "Návrat",
@@ -385,15 +385,15 @@ export const approved = {
     ],
     [
       "Dlouho jsem svoje tělo učil stát na rukou. Během návratu k pohybu se naše role obrátily. Začalo mě učit, jak stát při něm.\n\nA přiznávám, že někdy je pro mě pořád těžší dopřát si den volna než udělat stojku.",
-      "I did not return to the same body or the same view of training. I became more attentive to capacity, conditions and small steps that can actually be repeated. The body changed from a tool of performance into a teacher."
+      "I spent years teaching my body to do a handstand. As I learnt to move again, we swapped roles. My body taught me how to be on its side.\n\nI’ll admit it. Some days I still find it harder to take a day off than to do a handstand."
     ],
     [
       "",
-      "The accident is not my qualification. It explains why I take this work seriously."
+      ""
     ],
     [
       "Jak to poznáš na tréninku?",
-      "What I carry from it into my work"
+      "How does that shape our sessions?"
     ],
     [
       "Odborné zázemí",
@@ -401,11 +401,11 @@ export const approved = {
     ],
     [
       "O pohybu se učím roky. O tobě od první minuty.",
-      "Personal experience matters. On its own, it is not enough."
+      "I’ve spent years learning about movement. I start learning about you the minute we meet."
     ],
     [
       "Díky tréninku, józe a studiu psychologie znám spoustu cest, jak se k cíli dostat. Která bude ta tvoje, zjistíme společně.",
-      "That is why I also ground my work in professional qualifications and further education in training, yoga and psychology."
+      "Between coaching, yoga and studying psychology, I’ve learnt there are many ways to reach a goal. We’ll find yours together."
     ],
     [
       "Profesní kvalifikace",
@@ -445,15 +445,15 @@ export const approved = {
     ],
     [
       "Můj příběh už znáš. Jaký bude ten tvůj?",
-      "What I offer today"
+      "You know my story. What will yours be?"
     ],
     [
       "Možná začíná prvním shybem. Možná rozhodnutím, že si konečně uděláš čas sama na sebe.",
-      "Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week."
+      "Maybe it starts with your first pull-up. Maybe it’s the day you finally decide to make time for yourself."
     ],
     [
       "Jak spolu můžeme trénovat",
-      "Ways to work together"
+      "How we can train together"
     ]
   ],
   "PageSpoluprace": [
@@ -575,27 +575,27 @@ export const approved = {
     ],
     [
       "Já navrhnu",
-      "A clear plan"
+      "I make a plan"
     ],
     [
       "Co cvičit, jak na to a proč právě teď.",
-      "You know what matters now and what to keep hold of."
+      "What to do, how to do it and why it’s right for you now."
     ],
     [
       "Ty vyzkoušíš",
-      "A real record"
+      "You try it out"
     ],
     [
       "A klidně mi řekni, že můj oblíbený cvik tvůj oblíbený nebude.",
-      "You record what you actually did and how your body responded."
+      "And if my favourite exercise isn’t yours, please tell me."
     ],
     [
       "Společně doladíme",
-      "Ongoing adjustment"
+      "We fine-tune it"
     ],
     [
       "Kde přidat, kde ubrat a co zkusit úplně jinak.",
-      "The next step comes from what actually happened, not from how the week was supposed to look."
+      "Where to push a little harder, where to ease off and what to try instead."
     ],
     [
       "Kde jsou hranice",
@@ -641,7 +641,7 @@ export const approvedLists = {
         "Schválně, o co se teď opíráš? Ještě před chvílí sis o svém těle četla. Teď ho vnímáš.\n\nSvůj dech i teplo vlastního těla máš pořád s sebou. Ať jsi kdekoliv, máš se k čemu vrátit.",
         "Gateway",
         "Body",
-        "The body is the first place where practice becomes real. It shows what is possible today, how much capacity you have and how you respond to the work."
+        "What’s supporting your weight right now? A moment ago, you were reading about your body. Now you can feel it.\n\nYour breath and the warmth of your body are always with you. Wherever you are, you have something to come back to."
       ],
       [
         "02",
@@ -650,7 +650,7 @@ export const approvedLists = {
         "Mezi „vím, co mi prospívá“ a „dělám to“ bývá někdy pěkný kus cesty.\n\nCo se naučíš na tréninku, si odnášíš do života. A co tě naučí život, přinášíš na další trénink.\n\nPo tomhle mostě se chodí oběma směry.",
         "Bridge",
         "Practice",
-        "Practice connects intention with repetition, and individual training sessions with ordinary life. It gives each step continuity."
+        "It can be quite a walk from “I know what’s good for me” to “I do it.”\n\nYou take what you learn in training into everyday life. And you bring what life teaches you to our next session.\n\nYou can cross this bridge both ways."
       ],
       [
         "03",
@@ -659,7 +659,7 @@ export const approvedLists = {
         "Divoká příroda je pro mě tím nejstarším a nejčistším zrcadlem. Nic od tebe neočekává. O to jasněji v ní můžeš vidět, co všechno od sebe očekáváš ty.\n\nMožná právě proto se tak daleko od všeho dostaneš tak blízko k sobě.\n\nKdyž se zklidní hladina horského jezera, uvidíš v ní svou tvář.\n\nA co uvidíš, když se zklidníš ty?",
         "Mirror",
         "Wild nature",
-        "Wild nature is not a backdrop. Weather, terrain and the rhythm of the day do not adapt to your plan, and return you to what is actually in front of you."
+        "For me, nature is the oldest, clearest mirror. It expects nothing of you. That makes it easier to see just how much you expect of yourself.\n\nMaybe that’s why you can get so close to yourself when you’re so far from everything else.\n\nWhen a mountain lake grows still, you can see your face in it.\n\nWhat do you see when you grow still?"
       ]
     ],
     "session": [
@@ -668,28 +668,28 @@ export const approvedLists = {
         "Dovednost a technika",
         "Chceš se naučit stát na rukou? Nejdřív ti ukážu, jak se ze stojky dostat zpátky na nohy.\n\nKdyž víš, jak dolů, snáz si troufneš nahoru.",
         "Skill and technique",
-        "We break a handstand, pull-up, ring work or another movement into parts that can actually be trained. We begin with a variation you can perform cleanly."
+        "Want to learn to stand on your hands? First, I’ll show you how to get back on your feet.\n\nIt’s easier to go up when you know how to come down."
       ],
       [
         "02",
         "Síla pro konkrétní cíl",
         "Řekni mi, co chceš zvládnout. Společně zjistíme, kde ti zatím chybí síla.\n\nA přesně tam začneme.",
         "Strength for a specific goal",
-        "We build strength through the range and intensity the goal requires. Bodyweight, rings, weights and other tools are means, not the goal."
+        "Tell me what you’d like to be able to do. Together we’ll find out where you need a little more strength.\n\nThat’s exactly where we’ll start."
       ],
       [
         "03",
         "Rozsah a kontrola",
         "Jak vysoko zvedneš nohu švihem? A jak vysoko ji dokážeš zvednout pomalu a chvíli tam udržet?",
         "Range and control",
-        "We work where movement loses confidence, range or control. The aim is not the greatest possible range, but the range you can genuinely control."
+        "How high can you swing your leg? Now how high can you lift it slowly and hold it there for a moment?"
       ],
       [
         "04",
         "Dech a pozornost",
         "V hlavě už jsi možná u desátého dřepu. Tvoje tělo je teprve u třetího.\n\nVšimneš si svého dechu a jste zase spolu.",
         "Breath and attention",
-        "They are not a separate ritual. They help you notice tension, effort, fatigue and the moment when it makes sense to add or take away."
+        "In your head, you’re already on your tenth squat. Your body’s still on its third.\n\nYou notice your breath and there you are, back together."
       ]
     ]
   },
@@ -700,21 +700,21 @@ export const approvedLists = {
         "Parkour a kalistenika",
         "Parkour proměnil celé město v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě.",
         "Parkour and calisthenics",
-        "Parkour taught me to find a way through. Calisthenics taught me to build strength and skill patiently from the foundations."
+        "Parkour turned the whole city into my playground. Calisthenics showed me I could spend years discovering new things to do on a single pull-up bar."
       ],
       [
         "02",
         "Jóga, meditace a buddhismus",
         "Hodně jsem se naučil pohybem. Překvapivě dost i ve chvílích, kdy jsem se ani nehnul. Naučily mě pracovat s rovnováhou, dechem a pozorností. Vnímat, kdy tělo potřebuje úsilí a kdy prostor.",
         "Yoga, meditation and Buddhism",
-        "They taught me to work with balance, breath and attention, and to notice when the body needs effort and when it needs space."
+        "I’ve learnt a lot from moving. A surprising amount from keeping still, too. Yoga, meditation and Buddhism taught me about balance, breath and attention. I learnt to tell when my body needs a challenge and when it needs space."
       ],
       [
         "03",
         "Divoká příroda",
         "Vrací mě k tomu, co se nedá urychlit ani plně kontrolovat. Tělo i praxe mají svůj rytmus a reagují na skutečné podmínky.",
         "Wild nature",
-        "It returns me to what cannot be hurried or fully controlled. The body and practice have their own rhythm and respond to real conditions."
+        "Out in the wild, I remember how much is beyond my control and how little I can hurry along. My body and my practice have their own rhythms. Both respond to what’s happening around me."
       ]
     ],
     "approach": [
@@ -722,22 +722,22 @@ export const approvedLists = {
         "01",
         "Kdy se z „aspoň“ stalo „jen“?",
         "Až mi řekneš, že dáš jen jeden shyb, připomenu ti, jak moc sis přála udělat aspoň jeden klik.",
-        "Performance is not the whole picture",
-        "I care not only about what a person can do, but under what conditions, with how much effort, and how the body responds."
+        "When did “at least” become “only”?",
+        "When you tell me you can only do one pull-up, I’ll remind you how much you wanted to do at least one push-up."
       ],
       [
         "02",
         "Jak se máš?",
         "Klidně přeskoč to zdvořilé „dobře“. Podle tvé odpovědi totiž občas přepíšu půlku tréninku.",
-        "A plan has to meet the real day",
-        "I do not see a plan as a fixed prescription. It should give direction while responding to what is actually happening."
+        "How are you?",
+        "Feel free to skip the polite “Fine, thanks.” Sometimes your answer makes me rewrite half the session."
       ],
       [
         "03",
         "Těším se, až mi do toho začneš mluvit.",
         "Třeba až mi uprostřed tréninku navrhneš, že bys jeden cvik vyměnila za jiný. A rovnou mi vysvětlíš proč.",
-        "Practice should become your own",
-        "I do not want someone to simply follow my instructions. I want them to understand their training and be able to hold their practice themselves."
+        "I can’t wait for you to start making changes to my plan.",
+        "Maybe halfway through a session you’ll suggest swapping one exercise for another. And you’ll tell me exactly why."
       ]
     ]
   },

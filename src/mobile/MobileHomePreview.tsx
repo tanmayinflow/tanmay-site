@@ -29,7 +29,7 @@ export default function MobileHomePreview({lang}:{lang:string}) {
    <Chapter title={c(p.audienceTitle)} className="m-home-audience m-dark"><div className="m-audience-orbit"><Photo asset="salto" alt={t('saltoAlt',lang)} className="m-salto"/><div className="preview-audience-copy"><PreviewWants lang={lang}/><div className="preview-missing">
     <h3>{c(p.audienceCloseTitle)}</h3>
     <p>{c(p.audienceClose)}</p>
-    <TextLink href="#rezervace">{lang==='en'?'I want a plan made for me':c(p.homeCta)}</TextLink>
+    <TextLink href="#rezervace">{c(p.homeCta)}</TextLink>
     {c(p.homeCtaNote) && <small style={{display:"block", textAlign:"right", marginTop:6, lineHeight:1.35}}>{c(p.homeCtaNote)}</small>}
    </div></div></div></Chapter>
    <PreviewHandstand lang={lang}/>

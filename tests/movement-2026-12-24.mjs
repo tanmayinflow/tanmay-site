@@ -1,3 +1,4 @@
+import { restoreEnglishIfCurrent } from './english-copy-2026-12-27.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -1494,6 +1495,7 @@ export const homeOnly = [
 export const reviewedFiles = [...movementDelta.files, ...homeOnly.filter(item => item.beforeSha256)];
 
 export function restoreMovementIfCurrent(path, bytes) {
+  bytes = restoreEnglishIfCurrent(path, bytes);
   const file = reviewedFiles.find(item => item.path === path);
   if (!file) return bytes;
   const hash = sha(bytes);

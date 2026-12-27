@@ -14,7 +14,7 @@ export function PracticeInvitation({lang, mobile = false}: {lang: string; mobile
   const paragraphs = copy('PagePraxe', 35, lang).split('\n\n');
   return paragraphs.map((text, index) => (
     <p key={text} className={mobile ? undefined : 'body-txt rv d1'}
-      style={{margin:mobile ? undefined : '18px auto 0',textWrap:lang==='cs' ? 'balance' : undefined}}>
+      style={{margin:mobile ? undefined : '18px auto 0',textWrap:'balance'}}>
       {index > 0 && index === paragraphs.length - 1 ? <strong>{text}</strong> : <RichText>{text}</RichText>}
     </p>
   ));
@@ -22,9 +22,9 @@ export function PracticeInvitation({lang, mobile = false}: {lang: string; mobile
 
 export function PracticeMeaningDetails({lang, mobile = false}: {lang: string; mobile?: boolean}) {
   const paragraphs = [30, 31].flatMap(index => copy('PagePraxe', index, lang).split('\n\n'));
-  const extraPhrases = ['A kde končí trénink a začíná život?'];
+  const extraPhrases = ['A kde končí trénink a začíná život?', 'And where does training end and life begin?'];
   return paragraphs.map(text => (
-    <p key={text} className={mobile ? undefined : 'body-txt rv d2'} style={lang==='cs' ? {textWrap:'balance'} : undefined}>
+    <p key={text} className={mobile ? undefined : 'body-txt rv d2'} style={{textWrap:'balance'}}>
       {emphasizeCopy(text, {extraPhrases})}
     </p>
   ));
@@ -32,15 +32,21 @@ export function PracticeMeaningDetails({lang, mobile = false}: {lang: string; mo
 
 export function PracticeReflectionBody({lang}: {lang: string}) {
   return copy('PagePraxe', 23, lang).split('\n\n').map((paragraph, index) => (
-    <p key={paragraph} style={lang==='cs' ? {textWrap:'balance',marginTop:index ? '0.75em' : undefined} : undefined}><RichText>{paragraph}</RichText></p>
+    <p key={paragraph} style={{textWrap:'balance',marginTop:index ? '0.75em' : undefined}}><RichText>{paragraph}</RichText></p>
   ));
 }
 
 export function PracticeSessionClosing({lang}: {lang: string}) {
-  if (lang !== 'cs') return null;
+  const [lead, closing] = lang === 'en' ? [
+    'I’d take three clean reps over three hundred sloppy ones any day.',
+    'Sometimes less is more. Especially in strength training.',
+  ] : [
+    'Tři čistá opakování pro mě mají mnohem větší cenu než tři sta odbytých.',
+    'Méně je někdy víc. V silovém tréninku obzvlášť.',
+  ];
   return <p className="practice-session-closing body-txt" style={{marginBlock:'1.5em 1em',textWrap:'balance'}}>
-    <strong className="copy-emphasis" style={{display:'block'}}>Tři čistá opakování pro mě mají mnohem větší cenu než tři sta odbytých.</strong>{' '}
-    Méně je někdy víc. V silovém tréninku obzvlášť.
+    <strong className="copy-emphasis" style={{display:'block'}}>{lead}</strong>{' '}
+    {closing}
   </p>;
 }
 
@@ -56,7 +62,9 @@ export function PracticeSessionText({text}: {text: string}) {
 
 export function PracticeDefinition({lang, mobile = false}: {lang: string; mobile?: boolean}) {
   const paragraphs = [6, 7].flatMap(index => copy('PagePraxe', index, lang).split('\n\n'));
-  const extraPhrases = ['Naštěstí se dá trénovat obojí.', 'I návraty chtějí praxi.'];
+  const extraPhrases = lang === 'en'
+    ? ['Luckily, you can practise both.', 'Coming back takes practice too.']
+    : ['Naštěstí se dá trénovat obojí.', 'I návraty chtějí praxi.'];
   return <div className={mobile ? 'm7-definition-copy' : 'page-intro rv d1'}>
     {paragraphs.map((text, index) => (
       <p key={text} style={!mobile && index > 0 ? {marginTop:'1em'} : undefined}>
@@ -70,9 +78,8 @@ export default function MobilePractice({lang}:{lang:string}) {
   const c=(i:number)=>copy('PagePraxe',i,lang);
   return <>
     <MobileHero page="practice" lang={lang}/>
-    <Chapter title={lang==='cs'?c(5):c(1)} id="mobilni-obsah" className="m-practice-intro m-definition m7-practice-definition">
+    <Chapter title={c(5)} id="mobilni-obsah" className="m-practice-intro m-definition m7-practice-definition">
       <PracticeDefinition lang={lang} mobile/>
-      {lang==='en' && (<div className="m-definition-pair">{[8,10].map(i=><div key={i}><h3>{c(i)}</h3>{' '}<span aria-hidden="true">—</span>{' '}<p><RichText>{c(i+1)}</RichText></p></div>)}</div>)}
     </Chapter>
     <Chapter title={c(13)} eyebrow={c(12)} className="m-anchors m-dark">
       <p className="m-page-lead"><RichText>{c(14)}</RichText></p><MobilePracticeAnchors lang={lang} stance={c(15)}/>
@@ -83,12 +90,12 @@ export default function MobilePractice({lang}:{lang:string}) {
       <PracticeSessionClosing lang={lang}/>
     </Chapter>
     <Chapter title={c(21)} className="m-reflection">
-      <p className="m-statement m7-reflection-subtitle" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{c(22)}</p><PracticeReflectionBody lang={lang}/><ReflectionStatement text={c(24)}/>
+      <p className="m-statement m7-reflection-subtitle" style={{textWrap:'balance'}}>{c(22)}</p><PracticeReflectionBody lang={lang}/><ReflectionStatement text={c(24)}/>
     </Chapter>
     <Chapter title={c(28)} eyebrow={c(27)} className="m-meaning m-dark">
       <div className="m-meaning-origin"><TanmayCalligraphy/><div className="m-etymology"><strong className="etymology-term">tad</strong> · {c(25)}<br/><strong className="etymology-term">-maya</strong> · {lang==='en'?'formed from it':'z toho utvořený'}<br/>→ <strong className="etymology-term">tanmaya</strong></div></div>
       <p><RichText>{c(29)}</RichText></p><Detail title={lang==='en'?'Read more':'Číst dál'} className="m7-meaning-more" arrow><PracticeMeaningDetails lang={lang} mobile/></Detail>
-      <p className="m-meaning-path"><RichText>{c(32)}</RichText></p><p className="m-meaning-closing" style={lang==='cs' ? {textWrap:'balance'} : undefined}><RichText>{c(33)}</RichText></p>
+      <p className="m-meaning-path"><RichText>{c(32)}</RichText></p><p className="m-meaning-closing" style={{textWrap:'balance'}}><RichText>{c(33)}</RichText></p>
     </Chapter>
     <Chapter title={c(34)} className="m-offer">
       <PracticeInvitation lang={lang} mobile/>

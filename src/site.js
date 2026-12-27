@@ -47,11 +47,11 @@ export const ROUTES = [
     label: { cs: "Domů", en: "Home" },
     title: {
       cs: "Osobní trenér v Praze | Kryštof Švec · Tanmay Practice",
-      en: "tanmay · movement and practice coaching · Prague",
+      en: "Personal trainer in Prague | Kryštof Švec · Tanmay Practice",
     },
     description: {
       cs: "Osobní trénink v Praze pro sílu, pohybovou jistotu a praxi, která drží. Individuálně, v menší skupině nebo online. Jednorázově i dlouhodobě.",
-      en: "I help people rebuild a reliable relationship with the body and build a practice that holds in ordinary life. Personal work in Prague. Movement, meditation and direct contact with wild nature.",
+      en: "I’m Kryštof, a personal trainer in Prague. Let’s find a way to move that you enjoy enough to keep going on your own. Train with me in Prague or online.",
     },
   },
   {
@@ -66,7 +66,7 @@ export const ROUTES = [
     },
     description: {
       cs: "Praxe, ke které se dá vracet. Tělo, praxe a divoká příroda, společná práce, reflexe a význam jména tanmay.",
-      en: "A practice you can return to. Body, practice and wild nature, working together, reflection and the meaning of the name tanmay.",
+      en: "Learning to do a pull-up can be easier than learning to be patient with yourself. Luckily, you can practise both. Here’s how we’ll work together.",
     },
   },
   {
@@ -78,7 +78,7 @@ export const ROUTES = [
     title: { cs: "O mně | Kryštof Švec · tanmay practice", en: "About me | Kryštof Švec · tanmay practice" },
     description: {
       cs: "Kryštof Švec, osobní trenér v Praze. Deset let vlastní pohybové praxe, zkušenost s 100+ klienty a odborné zázemí v tréninku, józe a psychologii.",
-      en: "Kryštof Švec, personal trainer in Prague. Ten years of personal movement practice, experience with 100+ clients, and professional grounding in training, yoga and psychology.",
+      en: "I’m Kryštof Švec. I love standing on my hands. After a year in a wheelchair, I appreciate standing on my own two feet even more. Here’s how that shaped the way I coach.",
     },
   },
   {
@@ -93,7 +93,7 @@ export const ROUTES = [
     },
     description: {
       cs: "Jednorázový trénink nebo delší vedení individuálně, v menší skupině či online. Síla, dovednost, volnost v pohybu a praxe, která se dá držet.",
-      en: "A single session or longer-term guidance one-to-one, in a small group or online. Strength, skill, freedom in movement and a practice you can sustain.",
+      en: "Try one session or start with four weeks of coaching, a plan in my app and support between sessions. In Prague or online. Our first 20-minute call is free.",
     },
   },
   {
@@ -126,7 +126,7 @@ export const ROUTES = [
     id, original, preview: true, nav: false, num: undefined, path: {cs,en},
     label: {cs:'Náhled',en:'Preview'},
     title: original === 'home' ? {cs:'Osobní trenér Praha | Kryštof Švec · tanmay practice',en:'Personal trainer Prague | Kryštof Švec · tanmay practice'} : {cs:'Start 4 týdny · osobní trénink Praha | tanmay practice',en:'4-Week Start · personal training Prague | tanmay practice'},
-    description: original === 'home' ? {cs:'Zesílíš, zhubneš a tentokrát vydržíš. Síla s vlastní vahou a plán, který unese i těžký týden. Prvních 20 minut zdarma.',en:'You’ll get stronger, lose fat and this time it’ll last. Bodyweight strength and a plan that survives a hard week. First 20 minutes free.'} : {cs:'Za 4 týdny zesílíš, zpevníš se a přestaneš začínat od pondělí. Bez hodin v posilovně a bez drastických diet. 3 200 Kč. Začni 20 minutami zdarma.',en:'In 4 weeks you’ll be stronger, firmer and done with starting over on Monday. No hours in the gym, no crash diets. CZK 3,200. Start with a free 20 minutes.'},
+    description: original === 'home' ? {cs:'Zesílíš, zhubneš a tentokrát vydržíš. Síla s vlastní vahou a plán, který unese i těžký týden. Prvních 20 minut zdarma.',en:'Personal training in Prague and online. Get to know your body and find a way of moving you enjoy. Book a free 20-minute call.'} : {cs:'Za 4 týdny zesílíš, zpevníš se a přestaneš začínat od pondělí. Bez hodin v posilovně a bez drastických diet. 3 200 Kč. Začni 20 minutami zdarma.',en:'Four one-hour sessions, a plan in my app and support between sessions for CZK 3,200. Book a free 20-minute call.'},
   })),
 ];
 

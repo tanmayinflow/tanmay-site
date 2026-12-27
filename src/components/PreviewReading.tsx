@@ -1,16 +1,19 @@
 import { useEffect, useRef } from 'react';
 import { previewCopy as p, previewText } from '../preview-copy';
-import { Photo } from '../mobile/MobileElements';
+import { copy, Photo } from '../mobile/MobileElements';
 import { mobilePreviewCopy } from '../mobile/PreviewDetails';
 import { mobileText } from '../mobile/mobile-copy';
 import { bindPreviewRailSwipe } from '../mobile/preview-rail-swipe';
 import { createScrollLayoutScheduler, railProgress, type RailGestureAnchor } from '../mobile/scroll-layout-scheduler';
 
-export function StoryIntroText({lang,mobile=false}:{lang:string;mobile?:boolean}) {
-  if (lang === 'en') return <>{!mobile && 'I am a personal trainer in Prague. '}Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can <strong>sustain on their own</strong>.</>;
+export function StoryIntroText({lang}:{lang:string}) {
+  const [opening, invitation] = lang === 'en' ? copy('PagePribeh', 1, lang).split('\n\n') : [
+    'Baví mě stát na rukou. Po roce na vozíku si ale o to víc vážím toho, že můžu stát na vlastních nohou.',
+    'Jsem osobní trenér v Praze a rád ti pomůžu objevit, co všechno tvoje tělo a mysl dokážou.',
+  ];
   return <>
-    <strong style={{fontFamily:'var(--ff-body)'}}>Baví mě stát na rukou. Po roce na vozíku si ale o to víc vážím toho, že můžu stát na vlastních nohou.</strong>
-    <span style={{display:'block',marginTop:'0.8em'}}>Jsem osobní trenér v Praze a rád ti pomůžu objevit, co všechno tvoje tělo a mysl dokážou.</span>
+    <strong style={{fontFamily:'var(--ff-body)'}}>{opening}</strong>
+    <span style={{display:'block',marginTop:'0.8em'}}>{invitation}</span>
   </>;
 }
 
@@ -39,7 +42,7 @@ export function PreviewWants({lang}:{lang:string}) {
   preference.addEventListener('change',cancel);
   return()=>{observer.disconnect();cancel();preference.removeEventListener('change',cancel);};
  },[]);
- return <ul className="preview-wants" ref={root}>{[...p.wants,['Cítit klid a jistotu ve svém těle.','Feel calm and confidence in my own body.']].map((x,i)=><li key={x[0]}><span aria-hidden="true">0{i+1}</span><p>{previewText(x,lang)}</p></li>)}</ul>;
+ return <ul className="preview-wants" ref={root}>{[...p.wants,['Cítit klid a jistotu ve svém těle.','Calm and confident in my own skin.']].map((x,i)=><li key={x[0]}><span aria-hidden="true">0{i+1}</span><p>{previewText(x,lang)}</p></li>)}</ul>;
 }
 
 /** Native scroll moves only the row; the full mobile scene releases at its end. */

@@ -159,7 +159,7 @@ export default function MobileSite({ loc, children, preview=false }: { loc: Loca
     </dialog>
     <main id="main" key={routeId+lang+(loc.postId||'')}>{children}{!['home','spoluprace','praxe','pribeh'].includes(routeId)&&<MobileContact lang={lang} preview/>}</main>
     <footer className="m-footer">{routeId!=='home'&&<a className="m-logo" href={routePath('home',lang)} aria-label={'tanmay · '+t('home',lang)}><BrandWordmark /></a>}<p>© {new Date().getFullYear()} Kryštof Švec<span className="m-footer-brand"> · Tanmay Practice · {t('prague',lang)}</span></p><a href={routePath('soukromi',lang)}>{t('privacy',lang)}</a></footer>
-    <div ref={dock} className="m-dock" hidden={blocked||keyboard} aria-label={lang==='en'?'Quick contact':'Rychlý kontakt'}><a className="m-dock-primary" href={contactHref} onClick={toContact}>{lang==='en'?'Free 20 minutes':'20 minut zdarma'}</a><a className="m-dock-message" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer" aria-label={t('wa',lang)}><MessageIcon /></a></div>
+    <div ref={dock} className="m-dock" hidden={blocked||keyboard} aria-label={lang==='en'?'Quick contact':'Rychlý kontakt'}><a className="m-dock-primary" href={contactHref} onClick={toContact}>{lang==='en'?'Free 20-minute call':'20 minut zdarma'}</a><a className="m-dock-message" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer" aria-label={t('wa',lang)}><MessageIcon /></a></div>
   </div>;
 }
 

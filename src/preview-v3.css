@@ -425,7 +425,7 @@
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-work-welcome .preview-work-location {max-width:none;font-size:clamp(.6875rem,2.8vw,.8125rem);text-wrap:balance}
  .tm-mobile[data-mobile-version][data-preview="v3"] .preview-week-example {color:#ca795b}
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-row {width:fit-content;max-width:100%;margin:28px auto;grid-template-columns:104px minmax(0,180px);gap:20px}
- .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-row:lang(cs) {column-gap:clamp(8px,100vw - 312px,20px)}
+ .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-row {column-gap:clamp(8px,100vw - 312px,20px)}
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-illustration {width:104px}
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-controls button {min-height:44px;padding:10px 0;font-size:1.25rem;font-weight:600;color:#ca795b;white-space:nowrap}
  .tm-mobile[data-mobile-version][data-preview="v3"] .m-between .m-cycle-controls button:nth-child(2) {padding-left:18px}

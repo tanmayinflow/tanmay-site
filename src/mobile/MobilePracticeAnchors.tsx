@@ -22,7 +22,10 @@ export function PracticePresence({text}: {text: string}) {
 }
 
 export function PracticeAnchorText({text}: {text: string}) {
-  const extraPhrases = ['Ať jsi kdekoliv, máš se k čemu vrátit.', 'Po tomhle mostě se chodí oběma směry.', 'A co uvidíš, když se zklidníš ty?'];
+  const extraPhrases = [
+    'Ať jsi kdekoliv, máš se k čemu vrátit.', 'Po tomhle mostě se chodí oběma směry.', 'A co uvidíš, když se zklidníš ty?',
+    'Wherever you are, you have something to come back to.', 'You can cross this bridge both ways.', 'What do you see when you grow still?',
+  ];
   return <>{text.split('\n\n').map((paragraph, index) => (
     <p key={paragraph} style={index > 0 ? {marginTop:'0.75em'} : undefined}>
       {emphasizeCopy(paragraph, {extraPhrases})}

@@ -2286,16 +2286,16 @@ function ClientStrip({ lang }: any) {
       <div className="wrap">
         <div className="in">
           <div>
-            <h2 className="rv">{L(p.clientStripCs.title, "Already working with me?")}</h2>
+            <h2 className="rv">{L(p.clientStripCs.title, p.clientStripEn.title)}</h2>
             <p className="rv d1" style={{ marginTop: 10 }}>
               {L(
                 p.clientStripCs.text,
-                "Your plan, sessions, notes and practice sources are in one place. You receive access from me when we begin working together."
+                p.clientStripEn.text
               )}
             </p>
           </div>
           <p className="act rv d1">
-            <ClientEntry label={L(p.clientStripCs.action, "Client login")} />
+            <ClientEntry label={L(p.clientStripCs.action, p.clientStripEn.action)} />
           </p>
         </div>
       </div>
@@ -2344,7 +2344,7 @@ function TopBar({ loc, menuOpen, onMenu, preview=false }: any) {
             <a className="icon-link head-social" href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <IconInstagram />
             </a>
-            {preview&&<a className="centry" href={loc.routeId==="home-preview"?"#rezervace":"#kontakt"}>{L("20 minut zdarma","Free 20 minutes")}</a>}<ClientEntry />
+            {preview&&<a className="centry" href={loc.routeId==="home-preview"?"#rezervace":"#kontakt"}>{L("20 minut zdarma","Free 20-minute call")}</a>}<ClientEntry />
             <button
               type="button"
               className="burger"
@@ -2853,9 +2853,9 @@ function PagePraxe({ lang }: any) {
         <div className="practice-rock-copy">
           <DesktopPracticeHeroArt />
           <p className="label">{E("Praxe","Practice")}</p>
-          <h1 className="h-display h1">{L("Praxe, co tě podrží.","A practice that supports you.")}</h1>
+          <h1 className="h-display h1">{L(...approved.PagePraxe[1])}</h1>
           <p className="lead">{E(...approved.PagePraxe[2])}</p>
-          <p className="hero-dominant">{E("Forma se mění. Směr zůstává.","The form changes. The direction remains.")}</p>
+          <p className="hero-dominant">{E(...approved.PagePraxe[3])}</p>
         </div>
         <PracticeLsitPhoto lang={lang}/>
       </div>
@@ -2868,10 +2868,6 @@ function PagePraxe({ lang }: any) {
           <h2 className="h-display h2 rv">{L(...approved.PagePraxe[5])}</h2>
           <PracticeDefinition lang={lang}/>
         </div>
-        {lang==='en' && (<div className="definition-pair rv d1">
-          <article><strong>{L("Trénink","Training")}</strong><p>{E("konkrétní práce v konkrétním čase","specific work at a specific time")}</p></article>
-          <article><strong>{L("Praxe","Practice")}</strong><p>{E("to, co jednotlivé tréninky propojuje","what connects individual training sessions")}</p></article>
-        </div>)}
       </div>
     </section>
 
@@ -2908,7 +2904,7 @@ function PagePraxe({ lang }: any) {
       <div className="wrap reflection-block">
         <h2 id="reflection-heading" className="h-display h2 reflection-heading rv">{L("Reflexe","Reflection")}</h2>
         <div className="reflection-columns reflection-columns-v918">
-        <p className="reflection-lead rv d1" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{L(...approved.PagePraxe[22])}</p>
+        <p className="reflection-lead rv d1" style={{textWrap:'balance'}}>{L(...approved.PagePraxe[22])}</p>
         <div className="body-txt reflection-body rv d2"><PracticeReflectionBody lang={lang}/></div>
         </div>
         <ReflectionStatement text={L("Praxe nezačíná v jiném životě. Začíná v tomhle.","Practice does not begin in another life. It begins in this one.")} />
@@ -2921,7 +2917,7 @@ function PagePraxe({ lang }: any) {
         <div className="rv"><TanmayCalligraphy /><div className="etymology"><strong className="etymology-term">tad</strong> · {L("„to“","“that”")}<br/><strong className="etymology-term">-maya</strong> · {L("„z toho utvořený, tím prostoupený“","“made of that, permeated by that”")}<br/>→ <strong className="etymology-term">tanmaya</strong></div></div>
         <div className="meaning-copy">
           <p className="label rv">{E(...approved.PagePraxe[27])}</p>
-          <h2 className="h-display h2 rv d1" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{L(...approved.PagePraxe[28])}</h2>
+          <h2 className="h-display h2 rv d1" style={{textWrap:'balance'}}>{L(...approved.PagePraxe[28])}</h2>
           <p className="body-txt rv d1">{E(...approved.PagePraxe[29])}</p>
           <DesktopMeaningMore lang={lang}><PracticeMeaningDetails lang={lang}/></DesktopMeaningMore>
           <p className="meaning-path rv d3">{E(...approved.PagePraxe[32])}</p>
@@ -2987,16 +2983,7 @@ function AboutNaturePhoto() {
 
 function PagePribeh({ lang }: any) {
   const storyNote = L(...approved.PagePribeh[20]);
-  const roots=[
-    ["01","Parkour a kalistenika","Parkour proměnil celé město v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě.","Parkour and calisthenics","Parkour taught me to find a way through. Calisthenics taught me to build strength and skill patiently from the foundations."],
-    ["02","Jóga, meditace a buddhismus","Hodně jsem se naučil pohybem. Překvapivě dost i ve chvílích, kdy jsem se ani nehnul. Naučily mě pracovat s rovnováhou, dechem a pozorností. Vnímat, kdy tělo potřebuje úsilí a kdy prostor.","Yoga, meditation and Buddhism","They taught me to work with balance, breath and attention, and to notice when the body needs effort and when it needs space."],
-    ["03","Divoká příroda","Vrací mě k tomu, co se nedá urychlit ani plně kontrolovat. Tělo i praxe mají svůj rytmus a reagují na skutečné podmínky.","Wild nature","It returns me to what cannot be hurried or fully controlled. The body and practice have their own rhythm and respond to real conditions."],
-  ];
-  const approach=[
-    ["01","Kdy se z „aspoň“ stalo „jen“?","Až mi řekneš, že dáš jen jeden shyb, připomenu ti, jak moc sis přála udělat aspoň jeden klik.","Performance is not the whole picture","I care not only about what a person can do, but under what conditions, with how much effort, and how the body responds."],
-    ["02","Jak se máš?","Klidně přeskoč to zdvořilé „dobře“. Podle tvé odpovědi totiž občas přepíšu půlku tréninku.","A plan has to meet the real day","I do not see a plan as a fixed prescription. It should give direction while responding to what is actually happening."],
-    ["03","Těším se, až mi do toho začneš mluvit.","Třeba až mi uprostřed tréninku navrhneš, že bys jeden cvik vyměnila za jiný. A rovnou mi vysvětlíš proč.","Practice should become your own","I do not want someone to simply follow my instructions. I want them to understand their training and be able to hold their practice themselves."],
-  ];
+  const { roots, approach } = approvedLists.PagePribeh;
   return <div className="site-page" data-secondary-v6="" data-secondary-v8="" data-secondary-home-edges="">
     <header className="site-linen page-hero about-hero-v912b hero-unified">
       <div className="about-hero-scene"><AboutHeroMineral /><div className="wrap">
@@ -3019,7 +3006,7 @@ function PagePribeh({ lang }: any) {
     <section className="site-linen page-section"><div className="wrap"><div className="section-head section-head--split about-section-head-v918" data-about-heading="roots">
           <p className="label rv">{L("Kořeny","Roots")}</p>
           <h2 className="h-display h2 rv d1">{L("Co mě formovalo","What shaped me")}</h2>
-          <p className="page-intro rv d1">{E("Co mají společného stojka, meditace a chůze po padlém kmeni? Při všech třech se hodí mít hlavu tam, kde máš tělo.","My work does not come from a single method. It formed between movement, attention and time spent outdoors.")}</p>
+          <p className="page-intro rv d1">{E(...approved.PagePribeh[10])}</p>
         </div><div className="editorial-list">{roots.map((x:any)=><article className="editorial-row rv" key={x[0]}><span className="num">{x[0]}</span><h3>{L(x[1],x[3])}</h3><p>{E(x[2],x[4])}</p></article>)}</div></div></section>
 
     <section className="site-ink page-section story-return"><SecondaryHomeInkEdge side="top" /><div className="wrap"><div className="section-head"><p className="label rv">{E("Pád · sestup · návrat","Fall · descent · return")}</p><h2 className="h-display h2 rv d1">{L(...approved.PagePribeh[12])}</h2>
@@ -3039,7 +3026,7 @@ function PagePribeh({ lang }: any) {
     </div></section>
 
     <section id="vzdelani" className="site-linen page-section about-education-v919"><div className="wrap"><div className="section-head section-head--split about-section-head-v918" data-about-heading="education">
-          <p className="label rv">{L("Odborné zázemí","Professional background")}</p>
+          <p className="label rv">{L(...approved.PagePribeh[22])}</p>
           <h2 className="h-display h2 rv d1">{L(...approved.PagePribeh[23])}</h2>
           <p className="page-intro rv d1">{E(...approved.PagePribeh[24])}</p>
         </div><EducationList lang={lang}/></div></section>
@@ -3070,7 +3057,7 @@ function PageSpoluprace({ lang }: any) {
     ["03","Kde jsi a co dál","Jedno setkání může stát samo o sobě. Odneseš si jasnější obraz o tom, co už funguje, co má prioritu a jak pokračovat. Pokud navážeme, domluvíme rytmus, plán a průběžnou úpravu.","Where you are and what comes next","One session can stand on its own. You leave with a clearer picture of what already works, what has priority and how to continue. If we carry on, we agree the rhythm, plan and ongoing adjustments."],
   ];
   const whatsappText=encodeURIComponent(L("Ahoj Kryštofe, chci si domluvit 20 minut zdarma.\n\nCo chci zvládnout:\n\nKde chci trénovat (Praha / online):\n\nKdy se mi to hodí:","Hi Kryštof, I’d like to book the free 20 minutes.\n\nWhat I want to achieve:\n\nWhere I want to train (Prague / online):\n\nWhen suits me:"));
-  const mailSubject=encodeURIComponent(L("20 minut zdarma","Free 20 minutes"));
+  const mailSubject=encodeURIComponent(L("20 minut zdarma","Free 20-minute call"));
   const mailBody=encodeURIComponent(L("Ahoj Kryštofe, chci si domluvit 20 minut zdarma.\n\nCo chci zvládnout:\n\nKde chci trénovat (Praha / online):\n\nKdy se mi to hodí:","Hi Kryštof, I’d like to book the free 20 minutes.\n\nWhat I want to achieve:\n\nWhere I want to train (Prague / online):\n\nWhen suits me:"));
   return <div className="site-page" data-secondary-v6="" data-secondary-v8="" data-collaboration-v99="">
     <header className="site-linen page-hero collaboration-hero-v8 hero-unified">
@@ -3316,9 +3303,9 @@ function OpeningPreview({ lang, work=false }: any) {
           <h1 className="h-display h1 rv d1">
             {work ? L('Spolupráce','Work with me') : 'Kryštof Švec'}
           </h1>
-          <p className="kicker label rv" style={work && lang === "cs" ? { whiteSpace: "pre-line" } : undefined}>{c(work?p.workTitle:p.homeKicker)}</p>
+          <p className="kicker label rv" style={work ? { whiteSpace: "pre-line" } : undefined}>{c(work?p.workTitle:p.homeKicker)}</p>
           {!work && <p className="responsive-opening-statement rv d2">{c(p.homeTitle).split('\n').map(line=><span key={line}>{line}</span>)}</p>}
-          {work && <p className="responsive-opening-values rv d2"><span>{L('Jistota v těle','Confidence in the body')}</span><span>{L('Radost v srdci','Joy in the heart')}</span><span>{L('Pohyb v životě','Movement in life')}</span></p>}
+          {work && <p className="responsive-opening-values rv d2"><span>{L('Jistota v těle','Confidence in your body')}</span><span>{L('Radost v srdci','Joy in your heart')}</span><span>{L('Pohyb v životě','Movement in your life')}</span></p>}
           <p className="body-txt rv d2">{c(work?p.workLead:p.homeLead)}</p>
           <p className="small rv d3">{c(work ? p.workKicker : p.micro)}</p>
           <div className="opening-actions rv d3" style={!work && c(p.homeCtaNote) ? {width:"fit-content", flexDirection:"column"} : undefined}>
@@ -3363,7 +3350,7 @@ function HomeAudiencePreview({ lang }: any) {
  <div className="wrap grid"><div className="prose"><h2 className="h-display h2 rv" id="h-audience">{c(p.audienceTitle)}</h2>
  <div className="rv d1" style={{marginTop:18}}><PreviewWants lang={lang}/><h3 className="responsive-audience-missing">{c(p.audienceCloseTitle)}</h3><p className="body-txt">{c(p.audienceClose)}</p>
  <div className="responsive-audience-action" style={c(p.homeCtaNote) ? {width:"fit-content", textAlign:"center"} : undefined}>
-   <Go href="#rezervace" cs={p.homeCta[0]} en="I want a plan made for me"/>
+   <Go href="#rezervace" cs={p.homeCta[0]} en={p.homeCta[1]}/>
    {c(p.homeCtaNote) && <small style={{display:"block", marginTop:6}}>{c(p.homeCtaNote)}</small>}
  </div></div></div><SaltoField/></div></section>;
 }

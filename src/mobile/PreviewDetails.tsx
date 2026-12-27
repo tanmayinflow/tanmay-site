@@ -3,46 +3,35 @@ import { useRef } from 'react';
 import { useProcessConnectors } from './PreviewMotion';
 import { PreviewProcessRoad } from './PreviewProcessRoad';
 
-// Owner's latest mobile wording; the desktop proposal keeps its reviewed copy.
+// Shared wording and actions for both layouts.
 export const mobilePreviewCopy={...previewCopy,
  clientStripCs: {
    title: 'Už spolu trénujeme?',
    text: 'Tvůj plán, termíny a pokroky na jednom místě.',
    action: 'Vstoupit do aplikace',
  },
- oldTitle:['Jak se může změnit tvůj vztah k pohybu?','The old way, or a new practice?'],
- bio:previewCopy.bio.map(text=>text.replace(' a jasná priorita','').replace(' and a clear priority','')),
- cheer:previewCopy.cheer.map(text=>text.replace('roztleskávač a rovnocenný přítel','roztleskávač, průvodce a rovnocenný přítel').replace('cheerleader and a friend on equal terms','cheerleader, guide and a friend on equal terms').replace('hecuju tě','povzbuzuju').replace('push you on','encourage you')),
- destination:[previewCopy.destination[0],'A stronger, lighter body you like. Energy for the whole day. Confidence and calm in your own body. Movement you look forward to.'],
- needsClose:[previewCopy.needsClose[0],'We will overcome the gap together.\nStep by step.'],
- forItems:previewCopy.forItems.map(([cs,en])=>{
-   const sentence=en.replace('many strong years ahead,','many strong, pain-free years ahead.').replace(/[,.;]$/,'.');
-   return [cs,sentence.charAt(0).toUpperCase()+sentence.slice(1)];
- }),
+ clientStripEn: {
+   title: 'Already training with me?',
+   text: 'Your plan, bookings and progress, all in one place.',
+   action: 'Open the app',
+ },
+ oldTitle:['Jak se může změnit tvůj vztah k pohybu?',previewCopy.oldTitle[1]],
  notFor:['Není to pro tebe, když hledáš rychlé zázraky za týden.','This is not for you if you are looking for quick miracles in a week.'],
- qualification:['Můj příběh a vzdělání','My full accredited education and personal story'],
- workClosingLead:['Třeba první muscle-up. Nebo se na cvičení zase těšit. Na první hodině v Praze nebo online společně zjistíme, kde začít.',previewCopy.closingLead[1]],
- firstCta:['Chci první trénink','I want my first session'],
- closingCallCta:['Hovor zdarma · 20 min',previewCopy.cta[1]],
- closingEmailCta:['Napiš e-mail','Send an email'],
+ qualification:['Můj příběh a vzdělání',previewCopy.qualification[1]],
+ workClosingLead:['Třeba první muscle-up. Nebo se na cvičení zase těšit. Na první hodině v Praze nebo online společně zjistíme, kde začít.','Maybe it’s your first muscle-up. Or maybe you’d just like to look forward to training again. Let’s spend an hour together in Prague or online and find out where to start.'],
+ firstCta:['Chci první trénink',previewCopy.firstCta[1]],
+ closingCallCta:['Hovor zdarma · 20 min','Free 20-minute call'],
+ closingEmailCta:['Napiš e-mail','Email me'],
 };
 
 export function StartReason({ lang }: { lang: string }) {
   const reason = previewCopy.why[lang === 'en' ? 1 : 0];
-  if (typeof reason === 'string') return <>{reason}</>;
   return <><strong>{reason.question}</strong><br/>{reason.answer}</>;
 }
 
 export function TrainingWeek({ lang }: { lang: string }) {
   const title = previewText(previewCopy.weekTitle, lang);
   const week = previewCopy.week[lang === 'en' ? 1 : 0];
-  if (typeof week === 'string') {
-    return <>
-      <h3>{title.split(/(\([^)]*\))/).map((part, index) => part.startsWith('(')
-        ? <span className="preview-week-example" key={index}>{part}</span> : part)}</h3>
-      <p>{week}</p>
-    </>;
-  }
   return <>
     <h3 style={{ marginBottom: '0.35em', textWrap: 'balance' }}>{title}</h3>
     <p style={{ textWrap: 'balance' }}><strong>{week.summary}</strong></p>
@@ -66,19 +55,15 @@ export function StartPrice({ lang, mobile = false }: { lang: string; mobile?: bo
   const c = (pair: readonly string[]) => previewText(pair, lang);
   const call = previewWhatsApp(lang);
   return <div className={mobile ? 'preview-work-price' : 'responsive-work-price'}>
-    <p><strong className={en ? undefined : 'start-total'}>{c(previewCopy.price)}</strong></p>
-    <p className="small">{c(previewCopy.priceSmall)}{en ? ' ' : <br/>}
+    <p><strong className="start-total">{c(previewCopy.price)}</strong></p>
+    <p className="small">{c(previewCopy.priceSmall)}<br/>
       <a className="price-jump" href="#cenik">{en ? 'Full price list' : 'Celý ceník'}</a>
     </p>
     <a className={mobile ? 'preview-work-button' : 'responsive-work-button'} href={previewWhatsApp(lang, true)} target="_blank" rel="noopener noreferrer">{c(mobilePreviewCopy.firstCta)}</a>
-    {en ? (
-      <a className={mobile ? 'm-text-link release-consultation' : 'release-consultation'} href={call} target="_blank" rel="noopener noreferrer">Still unsure? Book 20 free minutes.</a>
-    ) : <>
-      <p className="small start-message">Stačí mi napsat na WhatsApp.</p>
-      <p className="small start-call">Nebo si nejdřív zavoláme.<br/>
-        <a href={call} target="_blank" rel="noopener noreferrer">20 minut zdarma a nezávazně.</a>
-      </p>
-    </>}
+    <p className="small start-message">{en ? "Just send me a message on WhatsApp." : "Stačí mi napsat na WhatsApp."}</p>
+    <p className="small start-call">{en ? "Prefer a quick chat first?" : "Nebo si nejdřív zavoláme."}<br/>
+      <a href={call} target="_blank" rel="noopener noreferrer">{en ? "20 minutes, free. No obligation." : "20 minut zdarma a nezávazně."}</a>
+    </p>
   </div>;
 }
 

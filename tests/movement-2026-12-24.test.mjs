@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readCzechRelease } from './english-copy-2026-12-27.mjs';
+// Historical assertions below describe the bilingual site just before localisation.
+// The current tree and Czech parity are tested in english-copy-2026-12-27.test.mjs.
 import { createHash } from 'node:crypto';
 import { homeOnly, movementDelta, reviewedFiles, restoreMovementIfCurrent } from './movement-2026-12-24.mjs';
 
@@ -18,7 +20,7 @@ test('movement copy restores only the approved changes to the navigation baselin
   ]);
   const hash = bytes => createHash('sha256').update(bytes).digest('hex');
   for (const file of reviewedFiles) {
-    const current = readFileSync(new URL('../' + file.path, import.meta.url));
+    const current = readCzechRelease(new URL('../' + file.path, import.meta.url));
     const edit = homeOnly.find(entry => entry.path === file.path);
     assert.equal(hash(current), edit?.sha ?? file.beforeSha256, file.path);
     assert.equal(hash(restoreMovementIfCurrent(file.path, current)), file.beforeSha256, file.path);
@@ -40,7 +42,7 @@ test('home opening keeps the approved lines, scoped call invitation and original
     'src/components/collaboration-pricing.css', 'src/mobile/MobileAbout.tsx',
     'src/mobile/MobileStoryTimeline.tsx', 'src/mobile/MobilePractice.tsx', 'src/mobile/MobilePracticeAnchors.tsx',
   ]);
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const title = JSON.parse(copy.match(/"homeTitle":\s*(\[[^\]]+\])/)[1]);
   assert.deepEqual(title, [
     'Stůj při svém těle.\nPro radost z pohybu, rovnováhu a zdraví.',
@@ -60,7 +62,7 @@ test('home opening keeps the approved lines, scoped call invitation and original
 });
 
 test('the comparison has three approved pairs and the selected Czech closing line', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const pairs = JSON.parse(copy.split('"oldWays":')[1].split('"oldClose":')[0].trim().replace(/,$/, ''));
   assert.deepEqual(pairs.map(([from, to]) => [from[0], to[0]]), [
     ['Znám spoustu cviků, ale nevím, které si vybrat.', 'Vím, co cvičím, proč a jak mi to pomáhá.'],
@@ -72,7 +74,7 @@ test('the comparison has three approved pairs and the selected Czech closing lin
 });
 
 test('home benefits open with the selected Czech question, five cards and closing line, preserving English', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"benefitsTitle":'), copy.indexOf('"howTitle":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.benefitsTitle, ['Jak poznáš, že trénink funguje?', 'What will you get?']);
   assert.equal(section.benefits.length, 5);
@@ -103,7 +105,7 @@ test('home benefits open with the selected Czech question, five cards and closin
 });
 
 test('home keeps the process heading and the selected Czech first two steps without changing English', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"howTitle":'), copy.indexOf('"workSteps":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.howTitle, ['Jak to funguje?', 'How does it work?']);
   assert.equal(section.steps.length, 3);
@@ -118,14 +120,14 @@ test('home keeps the process heading and the selected Czech first two steps with
 });
 
 test('Czech reviews use the selected heading without a lead and keep both English strings', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"reviewTitle":'), copy.indexOf('"aboutTitle":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.reviewTitle, ['Jaké to je trénovat se mnou?', 'What do clients say about me?']);
   assert.deepEqual(section.reviewLead, ['', 'Most often: wanting to come back, and more energy.']);
 });
 
 test('the coach introduction keeps the chosen Czech line and original English', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"cheer":'), copy.indexOf('"live":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.cheer, [
     'Někdy tě hecnu, jindy tě přibrzdím. A když se ti něco povede poprvé, těžko říct, kdo z nás má větší radost.',
@@ -134,7 +136,7 @@ test('the coach introduction keeps the chosen Czech line and original English', 
 });
 
 test('the coach bio preserves the three Czech paragraphs and the original English', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"bio":'), copy.indexOf('"cheer":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.bio[0].split('\n\n'), [
     'Znám i radost, když se ti něco povede znovu.',
@@ -145,12 +147,12 @@ test('the coach bio preserves the three Czech paragraphs and the original Englis
 });
 
 test('the coach story link uses the short Czech label and retains English', () => {
-  const details = readFileSync(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
+  const details = readCzechRelease(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
   assert.ok(details.includes("qualification:['Můj příběh a vzdělání','My full accredited education and personal story']"));
 });
 
 test('the first-step invitation keeps both approved Czech lines and the existing English', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"closingTitle":'), copy.indexOf('"closingMicro":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.closingTitle, ['A co chceš zvládnout ty?', 'Want to start before you say “from Monday” again?']);
   assert.deepEqual(section.closingLead, [
@@ -160,19 +162,19 @@ test('the first-step invitation keeps both approved Czech lines and the existing
 });
 
 test('closing actions use dedicated call and email labels on both layouts', () => {
-  const details = readFileSync(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
+  const details = readCzechRelease(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
   assert.ok(details.includes("workClosingLead:['Třeba první muscle-up. Nebo se na cvičení zase těšit. Na první hodině v Praze nebo online společně zjistíme, kde začít.',previewCopy.closingLead[1]]"));
   assert.ok(details.includes("firstCta:['Chci první trénink','I want my first session']"));
   assert.ok(details.includes("closingCallCta:['Hovor zdarma · 20 min',previewCopy.cta[1]]"));
   assert.ok(details.includes("closingEmailCta:['Napiš e-mail','Send an email']"));
   for (const file of ['App.tsx', 'mobile/MobileShared.tsx']) {
-    const source = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+    const source = readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
     for (const key of ['collaboration ? p.workClosingLead : p.closingLead', 'p.closingCallCta', 'p.closingEmailCta']) assert.equal(source.split(key).length, 2);
   }
 });
 
 test('the first session WhatsApp draft is ready to send in Czech and unchanged in English', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"firstMessage":'), copy.indexOf('} as const;')) + '}');
   assert.deepEqual(section.firstMessage, [
     'Ahoj Kryštofe, chci si s tebou domluvit první trénink. Kdy máš volno?',
@@ -181,7 +183,7 @@ test('the first session WhatsApp draft is ready to send in Czech and unchanged i
 });
 
 test('the Czech inquiry email opens with just a greeting and leaves the WhatsApp call separate', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"emailMessage":'), copy.indexOf('} as const;')) + '}');
   assert.equal(section.callMessage[0], 'Ahoj Kryštofe, zajímá mě, jak by mohla vypadat naše spolupráce. Kdy si můžeme na 20 minut zavolat?');
   assert.equal(section.callMessage[1], "Hi Kryštof, I’d like to book the free 20 minutes.\n\nWhat I want to achieve:\n\nWhere I want to train (Prague / online):\n\nWhen suits me:");
@@ -193,19 +195,19 @@ test('the Czech inquiry email opens with just a greeting and leaves the WhatsApp
 });
 
 test('the client strip shares the short Czech wording without renaming the navigation link', () => {
-  const details = readFileSync(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
+  const details = readCzechRelease(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
   for (const line of ['Už spolu trénujeme?', 'Tvůj plán, termíny a pokroky na jednom místě.', 'Vstoupit do aplikace']) {
     assert.ok(details.includes(line));
   }
-  const desktop = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const desktop = readCzechRelease(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(desktop.includes('label = L("Vstup pro klienty", "Client login")'));
   assert.ok(desktop.includes('<ClientEntry label={L(p.clientStripCs.action, "Client login")} />'));
-  const mobile = readFileSync(new URL('../src/mobile/MobileShared.tsx', import.meta.url), 'utf8');
+  const mobile = readCzechRelease(new URL('../src/mobile/MobileShared.tsx', import.meta.url), 'utf8');
   assert.ok(mobile.includes("lang==='cs'?p.clientStripCs:undefined"));
 });
 
 test('the Collaboration opening keeps the Czech slogan on two lines and preserves the English offer', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"workKicker":'), copy.indexOf('"needsTitle":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.workTitle, [
     "Stůj při svém těle.\nJá budu stát při tobě.",
@@ -222,20 +224,20 @@ test('the Collaboration opening keeps the Czech slogan on two lines and preserve
 });
 
 test('the Collaboration journey uses the two approved first-person answers on both layouts', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"needsTitle":'), copy.indexOf('"barriersTitle":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.nowTitle, ['Kde jsem teď', 'Now']);
   assert.deepEqual(section.destinationTitle, ['Kam chci dojít', 'Where you want to be']);
   assert.equal(section.now[0], 'Vím, že mi pohyb dělá dobře. Přesto je to často první věc, kterou ve svém životě odsunu, když toho mám moc.');
   assert.equal(section.destination[0], 'Chci mít víc síly, cítit se dobře ve svém těle a mít z pohybu takovou radost, že si na něj čas přirozeně najdu.');
   for (const file of ['mobile/MobileCollaborationPreview.tsx', 'desktop/ResponsiveWork.tsx']) {
-    const view = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+    const view = readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
     for (const key of ['now', 'destination']) assert.ok(view.includes('<h3>{c(p.' + key + 'Title)}</h3><p>{c(p.' + key + ')}</p>'));
   }
 });
 
 test('the Collaboration cards and closing use the approved Czech exchanges on both layouts', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"barriersTitle":'), copy.indexOf('"forTitle":')).trim().slice(0, -1) + '}');
   assert.equal(section.barriersTitle[0], 'Co mezi tím stojí?');
   assert.deepEqual(section.barriers.map(card => card.map(pair => pair[0].replace(/\s+/gu, ' '))), [
@@ -253,12 +255,12 @@ test('the Collaboration cards and closing use the approved Czech exchanges on bo
     ],
   ]);
   assert.equal(section.needsClose[0], 'Beru tvoje cíle vážně.\nSám sebe o něco míň.');
-  const details = readFileSync(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
+  const details = readCzechRelease(new URL('../src/mobile/PreviewDetails.tsx', import.meta.url), 'utf8');
   assert.ok(details.includes('needsClose:[previewCopy.needsClose[0],'));
 });
 
 test('the Czech Collaboration invitation keeps six statements, the coach’s reply and the bold closing', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"forTitle":'), copy.indexOf('"notFor":')).trim().slice(0, -1) + '}');
   const lines = [section.forTitle, ...section.forItems, section.forReply, section.forClose];
   assert.deepEqual(lines.map(([cs]) => cs.replace(/\s+/gu, ' ')), [
@@ -275,13 +277,13 @@ test('the Czech Collaboration invitation keeps six statements, the coach’s rep
   assert.equal(section.forReply[1], '');
   assert.equal(section.forClose[1], 'Do at least two fit you? Keep reading.');
   for (const file of ['mobile/MobileCollaborationPreview.tsx', 'desktop/ResponsiveWork.tsx']) {
-    const view = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+    const view = readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
     assert.match(view, /<\/ul>\s*\{c\(p\.forReply\) && <p>\{c\(p\.forReply\)\}<\/p>\}\s*<p><strong>\{c\(p\.forClose\)\}<\/strong><\/p>/);
   }
 });
 
 test('the Collaboration offer introduces the four hours and the plan in the coach’s app', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"startLabel":'), copy.indexOf('"startItems":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.startLabel, ['Start 4 týdny', '4-Week Start']);
   assert.equal(section.startTitle[0].replace(/\s+/gu, ' '), 'Čtyři hodinové tréninky se mnou a plán na míru v mé vlastní aplikaci. I když cvičíš sám, víš přesně, co dělat a proč.');
@@ -289,7 +291,7 @@ test('the Collaboration offer introduces the four hours and the plan in the coac
 });
 
 test('the first Czech Start item invites the reader to complete the sentence', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"startItems":'), copy.indexOf('"weekTitle":')).trim().slice(0, -1) + '}');
   assert.equal(section.startItems.length, 4);
   assert.deepEqual(section.startItems[0].map(([cs, en]) => [cs.replace(/\s+/gu, ' '), en]), [
@@ -299,7 +301,7 @@ test('the first Czech Start item invites the reader to complete the sentence', (
 });
 
 test('the second Start item keeps the session count and duration with the approved Czech line', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"startItems":'), copy.indexOf('"weekTitle":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.startItems[1].map(([cs, en]) => [cs.replace(/\s+/gu, ' '), en]), [
     ['4 osobní tréninky po 60 minutách', '4 one-to-one 60-minute sessions'],
@@ -308,7 +310,7 @@ test('the second Start item keeps the session count and duration with the approv
 });
 
 test('the third Start item describes the client’s space in the coach’s app', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"startItems":'), copy.indexOf('"weekTitle":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.startItems[2].map(([cs, en]) => [cs.replace(/\s+/gu, ' '), en]), [
     ['Moje aplikace, tvůj prostor', 'Your own client app'],
@@ -317,7 +319,7 @@ test('the third Start item describes the client’s space in the coach’s app',
 });
 
 test('the fourth Start item uses the owner’s wording for plan adjustments', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"startItems":'), copy.indexOf('"weekTitle":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.startItems[3].map(([cs, en]) => [cs.replace(/\s+/gu, ' '), en]), [
     ['Život má občas vlastní plány', 'Adjusted to your week'],
@@ -326,7 +328,7 @@ test('the fourth Start item uses the owner’s wording for plan adjustments', ()
 });
 
 test('the example week has a question, a summary and three labelled paragraphs on both layouts', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"weekTitle":'), copy.indexOf('"why":')).trim().slice(0, -1) + '}');
   const [cs, en] = section.week;
   const normalize = text => text.replace(/\s+/gu, ' ');
@@ -339,13 +341,13 @@ test('the example week has a question, a summary and three labelled paragraphs o
   ]);
   assert.equal(en, 'Tuesday morning · 60 minutes with me. You know exactly what you’re doing and why. · Thursday and Saturday · 30 minutes from your app plan, at home, outdoors or while travelling. · Throughout the week · you log how it went. I adjust next week from that.');
   for (const file of ['mobile/MobileCollaborationPreview.tsx', 'desktop/ResponsiveWork.tsx']) {
-    const view = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+    const view = readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
     assert.ok(view.includes('<TrainingWeek lang={lang}/>'));
   }
 });
 
 test('the three collaboration controls pair the approved Czech labels and answers with the existing English text', () => {
-  const src = readFileSync(new URL('../src/mobile/approved-content.ts', import.meta.url), 'utf8');
+  const src = readCzechRelease(new URL('../src/mobile/approved-content.ts', import.meta.url), 'utf8');
   const copy = JSON.parse(src.slice(src.indexOf('{'), src.indexOf('} as const;') + 1));
   assert.deepEqual(copy.PageSpoluprace.slice(29, 35).map(([cs, en]) => [cs.replace(/\s+/gu, ' '), en]), [
     ['Já navrhnu', 'A clear plan'],
@@ -358,20 +360,20 @@ test('the three collaboration controls pair the approved Czech labels and answer
 });
 
 test('the Start offer explains four weeks with the chosen question and answer in both Czech layouts', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"why":'), copy.indexOf('"price":', copy.indexOf('"why":'))).trim().slice(0, -1) + '}');
   const [cs, en] = section.why;
   assert.equal(cs.question.replace(/\s+/gu, ' '), 'Proč 4 týdny?');
   assert.equal(cs.answer.replace(/\s+/gu, ' '), 'Na prvním tréninku poznáš, jestli ti sedím já. Za měsíc i to, jestli ti sedí náš plán.');
   assert.equal(en, 'Why 4 weeks? You will start enjoying it and see that the plan holds up even during a difficult week.');
   for (const file of ['mobile/MobileCollaborationPreview.tsx', 'desktop/ResponsiveWork.tsx']) {
-    const view = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+    const view = readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
     assert.ok(view.includes('<StartReason lang={lang}/>'));
   }
 });
 
 test('the Start price and both WhatsApp actions are shared across layouts', () => {
-  const read = path => readFileSync(new URL('../src/' + path, import.meta.url), 'utf8').replace(/\u00a0/g, ' ');
+  const read = path => readCzechRelease(new URL('../src/' + path, import.meta.url), 'utf8').replace(/\u00a0/g, ' ');
   const copy = read('preview-copy.ts');
   const prices = JSON.parse('{' + copy.slice(copy.indexOf('"price":'), copy.indexOf('"direct":', copy.indexOf('"price":'))).trim().slice(0, -1) + '}');
   assert.equal(prices.price[0], '4 týdny spolu za 3 200 Kč');
@@ -386,14 +388,14 @@ test('the Start price and both WhatsApp actions are shared across layouts', () =
 
 test('both languages use 20 minutes across headers, quick contact, FAQ, messages and metadata', () => {
   for (const path of ['App.tsx', 'site.js', 'preview-copy.ts', 'mobile/MobileShared.tsx', 'mobile/MobileSite.tsx', 'mobile/PreviewDetails.tsx']) {
-    const source = readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
+    const source = readCzechRelease(new URL('../src/' + path, import.meta.url), 'utf8');
     assert.doesNotMatch(source, /\b15[\s-]+(?:free )?min/i, path);
     assert.match(source, /\b20[\s-]+(?:free )?min/i, path);
   }
 });
 
 test('the three Czech collaboration steps use the approved text and retain their English versions', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"workSteps":'), copy.indexOf('"reviewTitle":', copy.indexOf('"workSteps":'))).trim().slice(0, -1) + '}');
   assert.deepEqual(section.workSteps[0].map(([cs, en]) => [cs.replace(/\s+/gu, ' '), en]), [
     ['Napiš mi na WhatsApp.', 'Message me on WhatsApp.'],
@@ -410,7 +412,7 @@ test('the three Czech collaboration steps use the approved text and retain their
 });
 
 test('the first Czech FAQ offers one session via the first training action', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const section = JSON.parse('{' + copy.slice(copy.indexOf('"faqTitle":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   assert.deepEqual(section.faqTitle, ['Co tě ještě zajímá?', 'How, when and why?']);
   const [first, ...others] = section.faq;
@@ -424,7 +426,7 @@ test('the first Czech FAQ offers one session via the first training action', () 
 });
 
 test('the Czech beginner FAQ keeps the free call and its existing English counterpart', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const beginner = faq.find(row => row.question[0] === 'Skoro necvičím. Zvládnu to?');
   assert.equal(beginner.answer[0].replace(/\s+/gu, ' '), 'Napadlo tě, že by ses měl nejdřív trochu dostat do formy, než ke mně přijdeš? Tuhle část už můžeme zvládnout spolu. Obtížnost nastavíme přesně pro tebe.');
@@ -434,7 +436,7 @@ test('the Czech beginner FAQ keeps the free call and its existing English counte
 });
 
 test('the Czech weight loss FAQ covers food and daily movement and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const habits = faq.find(row => row.question[0] === 'Chci zhubnout. Pomůžeš mi?');
   assert.equal(habits.answer[0].replace(/\s+/gu, ' '), 'Ano. Vedle silového tréninku se společně podíváme na tvoje stravovací návyky a pohyb během dne. Najdeme změny, které dokážeš dlouhodobě udržet. Žádné drastické diety.');
@@ -443,7 +445,7 @@ test('the Czech weight loss FAQ covers food and daily movement and keeps the cal
 });
 
 test('the Czech fitness FAQ uses the selected wording and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const fitness = faq.find(row => row.question[0] === 'Je to fitness, nebo něco jiného?');
   assert.equal(fitness.answer[0].replace(/\s+/gu, ' '), 'Fitness je součástí toho, co dělám. Chci, abys měl silné tělo, uměl ho používat a s chutí objevoval, co všechno ještě dokáže.');
@@ -452,7 +454,7 @@ test('the Czech fitness FAQ uses the selected wording and keeps the call link', 
 });
 
 test('the Czech progress FAQ uses the selected wording and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const progress = faq.find(row => row.question[0] === 'Kdy uvidím rozdíl?');
   assert.equal(progress.answer[0].replace(/\s+/gu, ' '), 'Záleží, kam se díváš. V zrcadle to může chvíli trvat. Ale už za pár týdnů si možná při tréninku řekneš „Počkej, tohle mi minule přišlo těžké?“');
@@ -461,7 +463,7 @@ test('the Czech progress FAQ uses the selected wording and keeps the call link',
 });
 
 test('the Czech family FAQ uses the selected wording and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const family = faq.find(row => row.question[0] === 'Mám děti a práci. Kdy na to najdu čas?');
   assert.equal(family.answer[0].replace(/\s+/gu, ' '), 'Vozíš děti na trénink? Co kdybys měl v tu dobu svůj? Třeba v parku vedle hřiště. V aplikaci budeš mít všechno připravené.');
@@ -470,7 +472,7 @@ test('the Czech family FAQ uses the selected wording and keeps the call link', (
 });
 
 test('the Czech pain FAQ uses the selected wording and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const pain = faq.find(row => row.question[0] === 'Bolí mě záda nebo kolena. Můžu trénovat?');
   assert.equal(pain.answer[0].replace(/\s+/gu, ' '), 'Často ano. A když mi řekneš „Tady už to bolí“, nemusíš dodávat „ale já to vydržím“. Zastavíme se a najdeme jinou cestu.');
@@ -479,7 +481,7 @@ test('the Czech pain FAQ uses the selected wording and keeps the call link', () 
 });
 
 test('the Czech workout planning FAQ keeps the chosen question, answer and first session link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const plan = faq.find(row => row.question[0].replace(/\s+/gu, ' ') === 'Naučíš mě sestavit si vlastní trénink?');
   assert.equal(plan.answer[0].replace(/\s+/gu, ' '), 'Jo. Už na první hodině spolu sestavíme tvůj plán. A já budu přemýšlet nahlas. Proč zrovna tenhle cvik? Proč hned na začátku? A co klidně vynechat, když máš jen dvacet minut?');
@@ -488,7 +490,7 @@ test('the Czech workout planning FAQ keeps the chosen question, answer and first
 });
 
 test('the Czech FAQ about returning to training uses the chosen wording and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const rhythm = faq.find(row => row.question[0] === 'Co když vypadnu z rytmu?');
   assert.equal(rhythm.answer[0].replace(/\s+/gu, ' '), 'Vynechané tréninky mi nedlužíš. A jestli už třetí den přemýšlíš, co mi napsat za „Promiň, že…“, klidně to celé smaž. Stačí „Kdy se uvidíme?“');
@@ -497,7 +499,7 @@ test('the Czech FAQ about returning to training uses the chosen wording and keep
 });
 
 test('the Czech FAQ about location and bodyweight training uses the chosen wording and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const location = faq.find(row => row.question[0] === 'Kde trénujeme? Potřebuju posilovnu?');
   assert.equal(location.answer[0].replace(/\s+/gu, ' '), 'V Praze trénujeme uvnitř i venku. Místo si domluvíme předem. Online se můžeme potkat klidně u tebe v obýváku. Cvičíme hlavně s vlastní vahou, takže posilovnu nepotřebuješ. Možná jen trochu posuneš stolek.');
@@ -506,7 +508,7 @@ test('the Czech FAQ about location and bodyweight training uses the chosen wordi
 });
 
 test('the Czech FAQ about hiring a trainer uses the chosen wording and keeps the call link', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const coach = faq.find(row => row.question[0] === 'Proč si vůbec brát trenéra?');
   assert.equal(coach.answer[0].replace(/\s+/gu, ' '), 'Video ti ukáže, jak se dělá dřep. Já se podívám, jak ho děláš ty. A zatímco video si můžeš pustit „někdy“, já na tebe čekám v úterý v osm.');
@@ -515,7 +517,7 @@ test('the Czech FAQ about hiring a trainer uses the chosen wording and keeps the
 });
 
 test('the last Czech FAQ explains the four sessions and links to the full price list', () => {
-  const copy = readFileSync(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
+  const copy = readCzechRelease(new URL('../src/preview-copy.ts', import.meta.url), 'utf8');
   const { faq } = JSON.parse('{' + copy.slice(copy.indexOf('"faq":'), copy.indexOf('"terms":')).trim().slice(0, -1) + '}');
   const prices = faq.at(-1);
   assert.equal(prices.question[0].replace(/\s+/gu, ' '), 'Kolik to stojí a co je v ceně?');
@@ -525,7 +527,7 @@ test('the last Czech FAQ explains the four sessions and links to the full price 
 });
 
 test('Czech pricing keeps the approved terms, offer and free call together', () => {
-  const source = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const source = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const copy = source('preview-copy.ts');
   const { cs } = JSON.parse(copy.slice(copy.indexOf('"terms":') + 8, copy.indexOf('"emailMessage":')).trim().slice(0, -1));
   assert.equal(cs.title.replace(/\s+/gu, ' '), 'Start 4 týdny');
@@ -539,7 +541,7 @@ test('Czech pricing keeps the approved terms, offer and free call together', () 
 });
 
 test('Czech About opens with the same handstand story on desktop and mobile', () => {
-  const source = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const source = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const story = source('components/PreviewReading.tsx');
   assert.ok(story.includes('>Baví mě stát na rukou. Po roce na vozíku si ale o to víc vážím toho, že můžu stát na vlastních nohou.</strong>'));
   assert.ok(story.includes('Jsem osobní trenér v Praze a rád ti pomůžu objevit, co všechno tvoje tělo a mysl dokážou.'));
@@ -550,7 +552,7 @@ test('Czech About opens with the same handstand story on desktop and mobile', ()
 
 test('Czech About keeps separate introductions for the roots and meditation on both layouts', () => {
   for (const file of ['App.tsx', 'mobile/approved-content.ts']) {
-    const source = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+    const source = readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
     assert.ok(source.includes('"Co mají společného stojka, meditace a chůze po padlém kmeni? Při všech třech se hodí mít hlavu tam, kde máš tělo."'));
     const parkour = source.split('"Parkour a kalistenika"')[1].trimStart();
     assert.ok(parkour.slice(1).trimStart().startsWith('"Parkour proměnil celé město v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě."'));
@@ -566,7 +568,7 @@ test('Czech About keeps the approved training examples together on both layouts'
     ['Těším se, až mi do toho začneš mluvit.', 'Třeba až mi uprostřed tréninku navrhneš, že bys jeden cvik vyměnila za jiný. A rovnou mi vysvětlíš proč.'],
   ];
   for (const file of ['App.tsx', 'mobile/approved-content.ts']) {
-    const source = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+    const source = readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
     for (const [title, text] of points) {
       const row = source.split(JSON.stringify(title));
       assert.equal(row.length, 2, file);
@@ -576,7 +578,7 @@ test('Czech About keeps the approved training examples together on both layouts'
 });
 
 test('Czech story has two opening paragraphs without shifting the three chapters', () => {
-  const source = readFileSync(new URL('../src/mobile/approved-content.ts', import.meta.url), 'utf8');
+  const source = readCzechRelease(new URL('../src/mobile/approved-content.ts', import.meta.url), 'utf8');
   const story = JSON.parse(source.slice(source.indexOf('"PagePribeh": [') + '"PagePribeh": '.length).split('\n  ]')[0] + ']');
   assert.equal(story[12][0], 'Jak jsem se učil stát při svém těle');
   assert.deepEqual(story[13][0].replaceAll('\u00a0', ' ').split('\n\n'), [
@@ -611,7 +613,7 @@ test('Czech story has two opening paragraphs without shifting the three chapters
 });
 
 test('The Czech Practice opening uses the handstand and rest copy on both layouts', () => {
-  const src = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const src = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const data = src('mobile/approved-content.ts');
   const practice = JSON.parse(data.slice(data.indexOf('"PagePraxe": [') + '"PagePraxe": '.length).split('\n  ]')[0] + ']');
   assert.deepEqual(practice.slice(1, 4).map(([cs]) => cs), [
@@ -624,7 +626,7 @@ test('The Czech Practice opening uses the handstand and rest copy on both layout
 });
 
 test('The Czech definition ends on returning to practice and is shared by both layouts', () => {
-  const src = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const src = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const data = src('mobile/approved-content.ts');
   const practice = JSON.parse(data.slice(data.indexOf('"PagePraxe": [') + '"PagePraxe": '.length).split('\n  ]')[0] + ']');
   assert.equal(practice[5][0], 'Co tady znamená praxe?');
@@ -660,7 +662,7 @@ test('The Czech definition ends on returning to practice and is shared by both l
 });
 
 test('All three anchors share their approved Czech paragraphs and closing emphasis across layouts', () => {
-  const src = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const src = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const data = src('mobile/approved-content.ts');
   const anchors = JSON.parse(data.split('"anchors": ')[1].split(',\n    "session"')[0]);
   assert.deepEqual(anchors[0][3].split('\n\n'), [
@@ -687,7 +689,7 @@ test('All three anchors share their approved Czech paragraphs and closing emphas
 });
 
 test('Both Practice layouts share all four Czech session topics and the closing note', () => {
-  const src = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const src = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const data = src('mobile/approved-content.ts');
   const session = JSON.parse(data.split('"session": ')[1].split('\n  },')[0]);
   assert.equal(session.length, 4);
@@ -721,7 +723,7 @@ test('Both Practice layouts share all four Czech session topics and the closing 
 });
 
 test('Czech Practice reflection connects the weight question to three paragraphs on both layouts', () => {
-  const src = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const src = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const data = src('mobile/approved-content.ts');
   const practice = JSON.parse(data.slice(data.indexOf('"PagePraxe": [') + '"PagePraxe": '.length).split('\n  ]')[0] + ']');
   assert.deepEqual(practice.slice(22, 25).flatMap(([cs]) => cs.split('\n\n')), [
@@ -739,7 +741,7 @@ test('Czech Practice reflection connects the weight question to three paragraphs
 });
 
 test('Practice pairs the dance opening with the shared arrow and breath story on both layouts', () => {
-  const src = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const src = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const data = src('mobile/approved-content.ts');
   const practice = JSON.parse(data.slice(data.indexOf('"PagePraxe": [') + '"PagePraxe": '.length).split('\n  ]')[0] + ']');
   assert.deepEqual(practice.slice(28, 34).flatMap(([cs]) => cs.split('\n\n')), [
@@ -762,7 +764,7 @@ test('Practice pairs the dance opening with the shared arrow and breath story on
 });
 
 test('Practice closes with the three Czech paragraphs and the collaboration link in both layouts', () => {
-  const src = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  const src = file => readCzechRelease(new URL('../src/' + file, import.meta.url), 'utf8');
   const data = src('mobile/approved-content.ts');
   const practice = JSON.parse(data.slice(data.indexOf('"PagePraxe": [') + '"PagePraxe": '.length).split('\n  ]')[0] + ']');
   assert.deepEqual(practice.slice(34, 37).flatMap(([cs]) => cs.split('\n\n')), [

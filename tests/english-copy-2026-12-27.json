@@ -1,0 +1,1362 @@
+{
+  "baseline": "ef40a690920c090ee7d891c6ec5324cf8e34e983",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "before": "8285113556663917e421249d1b757ae878034903425fd0a62e401491a9809354",
+      "after": "f6eb081acf289b3adea1328c1541bf99d21c6fae7560478fd95843053040304a",
+      "restore": [
+        [
+          122457,
+          122543,
+          "            <h2 className=\"rv\">{L(p.clientStripCs.title, \"Already working with me?\")}</h2>\n"
+        ],
+        [
+          122659,
+          122696,
+          "                \"Your plan, sessions, notes and practice sources are in one place. You receive access from me when we begin working together.\"\n"
+        ],
+        [
+          122783,
+          122869,
+          "            <ClientEntry label={L(p.clientStripCs.action, \"Client login\")} />\n"
+        ],
+        [
+          124938,
+          125107,
+          "            {preview&&<a className=\"centry\" href={loc.routeId===\"home-preview\"?\"#rezervace\":\"#kontakt\"}>{L(\"20 minut zdarma\",\"Free 20 minutes\")}</a>}<ClientEntry />\n"
+        ],
+        [
+          149183,
+          149257,
+          "          <h1 className=\"h-display h1\">{L(\"Praxe, co tě podrží.\",\"A practice that supports you.\")}</h1>\n"
+        ],
+        [
+          149321,
+          149394,
+          "          <p className=\"hero-dominant\">{E(\"Forma se mění. Směr zůstává.\",\"The form changes. The direction remains.\")}</p>\n"
+        ],
+        [
+          149861,
+          149861,
+          "        {lang==='en' && (<div className=\"definition-pair rv d1\">\n          <article><strong>{L(\"Trénink\",\"Training\")}</strong><p>{E(\"konkrétní práce v konkrétním čase\",\"specific work at a specific time\")}</p></article>\n          <article><strong>{L(\"Praxe\",\"Practice\")}</strong><p>{E(\"to, co jednotlivé tréninky propojuje\",\"what connects individual training sessions\")}</p></article>\n        </div>)}\n"
+        ],
+        [
+          152997,
+          153106,
+          "        <p className=\"reflection-lead rv d1\" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{L(...approved.PagePraxe[22])}</p>\n"
+        ],
+        [
+          154032,
+          154142,
+          "          <h2 className=\"h-display h2 rv d1\" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{L(...approved.PagePraxe[28])}</h2>\n"
+        ],
+        [
+          157508,
+          157564,
+          "  const roots=[\n    [\"01\",\"Parkour a kalistenika\",\"Parkour proměnil celé město v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě.\",\"Parkour and calisthenics\",\"Parkour taught me to find a way through. Calisthenics taught me to build strength and skill patiently from the foundations.\"],\n    [\"02\",\"Jóga, meditace a buddhismus\",\"Hodně jsem se naučil pohybem. Překvapivě dost i ve chvílích, kdy jsem se ani nehnul. Naučily mě pracovat s rovnováhou, dechem a pozorností. Vnímat, kdy tělo potřebuje úsilí a kdy prostor.\",\"Yoga, meditation and Buddhism\",\"They taught me to work with balance, breath and attention, and to notice when the body needs effort and when it needs space.\"],\n    [\"03\",\"Divoká příroda\",\"Vrací mě k tomu, co se nedá urychlit ani plně kontrolovat. Tělo i praxe mají svůj rytmus a reagují na skutečné podmínky.\",\"Wild nature\",\"It returns me to what cannot be hurried or fully controlled. The body and practice have their own rhythm and respond to real conditions.\"],\n  ];\n  const approach=[\n    [\"01\",\"Kdy se z „aspoň“ stalo „jen“?\",\"Až mi řekneš, že dáš jen jeden shyb, připomenu ti, jak moc sis přála udělat aspoň jeden klik.\",\"Performance is not the whole picture\",\"I care not only about what a person can do, but under what conditions, with how much effort, and how the body responds.\"],\n    [\"02\",\"Jak se máš?\",\"Klidně přeskoč to zdvořilé „dobře“. Podle tvé odpovědi totiž občas přepíšu půlku tréninku.\",\"A plan has to meet the real day\",\"I do not see a plan as a fixed prescription. It should give direction while responding to what is actually happening.\"],\n    [\"03\",\"Těším se, až mi do toho začneš mluvit.\",\"Třeba až mi uprostřed tréninku navrhneš, že bys jeden cvik vyměnila za jiný. A rovnou mi vysvětlíš proč.\",\"Practice should become your own\",\"I do not want someone to simply follow my instructions. I want them to understand their training and be able to hold their practice themselves.\"],\n  ];\n"
+        ],
+        [
+          159654,
+          159732,
+          "          <p className=\"page-intro rv d1\">{E(\"Co mají společného stojka, meditace a chůze po padlém kmeni? Při všech třech se hodí mít hlavu tam, kde máš tělo.\",\"My work does not come from a single method. It formed between movement, attention and time spent outdoors.\")}</p>\n"
+        ],
+        [
+          162148,
+          162218,
+          "          <p className=\"label rv\">{L(\"Odborné zázemí\",\"Professional background\")}</p>\n"
+        ],
+        [
+          166910,
+          166994,
+          "  const mailSubject=encodeURIComponent(L(\"20 minut zdarma\",\"Free 20 minutes\"));\n"
+        ],
+        [
+          190822,
+          190956,
+          "          <p className=\"kicker label rv\" style={work && lang === \"cs\" ? { whiteSpace: \"pre-line\" } : undefined}>{c(work?p.workTitle:p.homeKicker)}</p>\n"
+        ],
+        [
+          191102,
+          191349,
+          "          {work && <p className=\"responsive-opening-values rv d2\"><span>{L('Jistota v těle','Confidence in the body')}</span><span>{L('Radost v srdci','Joy in the heart')}</span><span>{L('Pohyb v životě','Movement in life')}</span></p>}\n"
+        ],
+        [
+          193935,
+          193998,
+          "   <Go href=\"#rezervace\" cs={p.homeCta[0]} en=\"I want a plan made for me\"/>\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/components/CollaborationPricing.tsx",
+      "before": "2cea7226116bab2967ad79315a198ca127c928a278673b4727b4d96a9e3208f0",
+      "after": "0457ab12587c57ae43a73bb07bb698a45d7232f461c017383c5b88263030b117",
+      "restore": [
+        [
+          660,
+          712,
+          "  const offer = preview && language === \"cs\" ? p.terms.cs : null;\n"
+        ],
+        [
+          1424,
+          1503,
+          "              <th scope=\"col\" role=\"columnheader\">{text(\"Cena\", \"Price per session\")}</th>\n"
+        ],
+        [
+          1848,
+          2081,
+          "                  {item.regular && <small>{text(\"Při předplacení alespoň \" + REGULAR_TRAINING.minPrepaidSessions + \"\\u00a0tréninků\", \"When prepaid\")}</small>}\n"
+        ],
+        [
+          3451,
+          3452,
+          "              {preview ? p.terms.en : <>\n"
+        ],
+        [
+          4141,
+          4142,
+          "              </>}\n"
+        ],
+        [
+          4159,
+          4325,
+          "            <a className=\"pricing-contact go\" href=\"#kontakt\">{preview ? previewText(p.cta,lang) : text(\"Domluvit trénink\", \"Arrange a session\")}<span className=\"arw\" aria-hidden=\"true\">→</span></a>\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/components/PreviewReading.tsx",
+      "before": "16736089724c5fe87eaee602569d9b494e29a9d09dc21873285c5901d46c8ba1",
+      "after": "b20b10c7e57155e47f79e710aa63d99b915533ec901317b04968d377184f254f",
+      "restore": [
+        [
+          108,
+          164,
+          "import { Photo } from '../mobile/MobileElements';\n"
+        ],
+        [
+          467,
+          849,
+          "export function StoryIntroText({lang,mobile=false}:{lang:string;mobile?:boolean}) {\n  if (lang === 'en') return <>{!mobile && 'I am a personal trainer in Prague. '}Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can <strong>sustain on their own</strong>.</>;\n"
+        ],
+        [
+          861,
+          1004,
+          "    <strong style={{fontFamily:'var(--ff-body)'}}>Baví mě stát na rukou. Po roce na vozíku si ale o to víc vážím toho, že můžu stát na vlastních nohou.</strong>\n    <span style={{display:'block',marginTop:'0.8em'}}>Jsem osobní trenér v Praze a rád ti pomůžu objevit, co všechno tvoje tělo a mysl dokážou.</span>\n"
+        ],
+        [
+          2657,
+          2905,
+          " return <ul className=\"preview-wants\" ref={root}>{[...p.wants,['Cítit klid a jistotu ve svém těle.','Feel calm and confidence in my own body.']].map((x,i)=><li key={x[0]}><span aria-hidden=\"true\">0{i+1}</span><p>{previewText(x,lang)}</p></li>)}</ul>;\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/components/collaboration-pricing.data.ts",
+      "before": "702647c0bf74292da3e0d91f78b74003606593c1a50dd548b770a67659e45e23",
+      "after": "fb44b8afea7fb049af38ca65b67729e2dc3bd24fe156ce5089c9a7b28d7315d5",
+      "restore": [
+        [
+          359,
+          964,
+          "  { id: \"individual-single\", label: { cs: \"Individuální jednorázový\", en: \"One-to-one, single session\" }, minutes: 60, priceCzk: 1000, perPerson: false },\n  { id: \"individual-regular\", label: { cs: \"Individuální pravidelný\", en: \"One-to-one, regular training\" }, minutes: 60, priceCzk: 800, perPerson: false, regular: true },\n  { id: \"pair\", label: { cs: \"Ve dvojici\", en: \"Training for two\" }, minutes: 60, priceCzk: 600, perPerson: true },\n  { id: \"small-group\", label: { cs: \"V malé skupině (3–6 lidí)\", en: \"Small group, 3 to 6 people\" }, minutes: 75, priceCzk: 500, perPerson: true },\n"
+        ],
+        [
+          1147,
+          1248,
+          "  const value = String(amount).replace(/\\B(?=(\\d{3})+(?!\\d))/g, \"\\u00a0\");\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/MobileAbout.tsx",
+      "before": "0e13230ad082dd4358dbd06350a6bcbcbdf8ef6a2736ba8627472d3bab114985",
+      "after": "0755d8a4f88fc34628de8878053b1f83de656483e02cf8352d3f95755b6f588a",
+      "restore": [
+        [
+          715,
+          995,
+          "    <div id=\"mobilni-obsah\" className=\"m-about-intro-copy\"><div className=\"m-inner\"><p><StoryIntroText lang={lang} mobile/></p><a className=\"m-text-link preview-story-cta\" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></div></div>\r\n"
+        ],
+        [
+          1999,
+          2082,
+          "    <Chapter title={c(23)} eyebrow={lang==='en'?'Professional education':c(22)} className=\"m-education\" id=\"vzdelani\">\r\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/MobileHomePreview.tsx",
+      "before": "ebccd973457236fa6ee00d982decf500f466f5b9dce491d8ee5ab58f2111d001",
+      "after": "7a1a96fa05d526b46dc78064b7a1e8fc04f690f34123d956c6b753a5ae8a7c74",
+      "restore": [
+        [
+          2256,
+          2315,
+          "    <TextLink href=\"#rezervace\">{lang==='en'?'I want a plan made for me':c(p.homeCta)}</TextLink>\r\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/MobilePractice.tsx",
+      "before": "0b900b7aead7f9cd54bc01ad20528755eadd0e2757c1745c331417fef7b11341",
+      "after": "217091a3be189f94214b9d40685de5322adbaac1fa60af8535b74493bea81c26",
+      "restore": [
+        [
+          889,
+          967,
+          "      style={{margin:mobile ? undefined : '18px auto 0',textWrap:lang==='cs' ? 'balance' : undefined}}>\n"
+        ],
+        [
+          1287,
+          1405,
+          "  const extraPhrases = ['A kde končí trénink a začíná život?'];\n"
+        ],
+        [
+          1439,
+          1537,
+          "    <p key={text} className={mobile ? undefined : 'body-txt rv d2'} style={lang==='cs' ? {textWrap:'balance'} : undefined}>\n"
+        ],
+        [
+          1743,
+          1871,
+          "    <p key={paragraph} style={lang==='cs' ? {textWrap:'balance',marginTop:index ? '0.75em' : undefined} : undefined}><RichText>{paragraph}</RichText></p>\n"
+        ],
+        [
+          1945,
+          2300,
+          "  if (lang !== 'cs') return null;\n"
+        ],
+        [
+          2412,
+          2511,
+          "    <strong className=\"copy-emphasis\" style={{display:'block'}}>Tři čistá opakování pro mě mají mnohem větší cenu než tři sta odbytých.</strong>{' '}\n    Méně je někdy víc. V silovém tréninku obzvlášť.\n"
+        ],
+        [
+          3130,
+          3322,
+          "  const extraPhrases = ['Naštěstí se dá trénovat obojí.', 'I návraty chtějí praxi.'];\n"
+        ],
+        [
+          3772,
+          3883,
+          "    <Chapter title={lang==='cs'?c(5):c(1)} id=\"mobilni-obsah\" className=\"m-practice-intro m-definition m7-practice-definition\">\n"
+        ],
+        [
+          3930,
+          3930,
+          "      {lang==='en' && (<div className=\"m-definition-pair\">{[8,10].map(i=><div key={i}><h3>{c(i)}</h3>{' '}<span aria-hidden=\"true\">—</span>{' '}<p><RichText>{c(i+1)}</RichText></p></div>)}</div>)}\n"
+        ],
+        [
+          4798,
+          4967,
+          "      <p className=\"m-statement m7-reflection-subtitle\" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{c(22)}</p><PracticeReflectionBody lang={lang}/><ReflectionStatement text={c(24)}/>\n"
+        ],
+        [
+          5568,
+          5732,
+          "      <p className=\"m-meaning-path\"><RichText>{c(32)}</RichText></p><p className=\"m-meaning-closing\" style={lang==='cs' ? {textWrap:'balance'} : undefined}><RichText>{c(33)}</RichText></p>\r\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/MobilePracticeAnchors.tsx",
+      "before": "6044ba3cd934e6f397d0fd3cd0441f9dac7edd55d5360b337419766ab0c643f3",
+      "after": "bd70b84762ac4ac4cecba5cb3d1fe3eb7d4518dec652942320e302278dae5bb3",
+      "restore": [
+        [
+          1266,
+          1579,
+          "  const extraPhrases = ['Ať jsi kdekoliv, máš se k čemu vrátit.', 'Po tomhle mostě se chodí oběma směry.', 'A co uvidíš, když se zklidníš ty?'];\r\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/MobileShared.tsx",
+      "before": "c759f2bda9d6a4a6973a2cf29c1a53a36d691f7565004a2baef9eee2ae54637a",
+      "after": "d19e3a1a1ea2767c315dbf4db176f22dcd31213e33909b78f50ff02c9d692630",
+      "restore": [
+        [
+          2226,
+          2355,
+          "  const czechPractice=page==='practice'&&lang==='cs';\n  const topic=czechPractice?copy('PagePraxe',1,lang):t(page,lang);\r\n  const czechAbout=page==='about'&&lang==='cs';\n"
+        ],
+        [
+          3213,
+          3942,
+          "    <div className=\"m-hero-identity\">{page==='practice'&&<MobileVajraBell/>}<h1 style={czechPractice ? {fontSize:'clamp(1.875rem,9.5vw,2.875rem)',maxWidth:'min(62%, 5.8em)',marginLeft:'auto',textWrap:'balance'} : czechAbout ? {gridColumn:'1 / -1'} : undefined}>{page==='home'||czechAbout?'Kryštof Švec':page==='about'?'Kryštof':topic}</h1>{!czechAbout&&!czechPractice&&<p className=\"m-hero-service\" style={preview && page === 'collaboration' && lang === 'cs' ? { whiteSpace: 'pre-line' } : undefined}>{page==='about'?<><span>A trainer</span><span>who spent a year in a wheelchair</span></>:subtitle}</p>}{page==='collaboration'&&!preview&&<p className=\"m-hero-intro m-hero-benefits\">{benefits.map(benefit=><span key={benefit}>{benefit}</span>)}</p>}{intro&&<p className=\"m-hero-intro\"><RichText>{intro}</RichText></p>}{czechPractice&&<p className=\"m-hero-service\">{subtitle}</p>}</div>\r\n"
+        ],
+        [
+          5947,
+          6217,
+          "  const cs=lang==='cs'?p.clientStripCs:undefined;\n  const text=cs?.text??copy('ClientStrip',2,lang);\r\n  const phrase=lang==='en'?'client app':'klientské aplikaci';\r\n  const at=text.replace(/\\u00a0/g,' ').indexOf(phrase);\r\n  const body=at>=0?<>{text.slice(0,at)}<strong className=\"copy-emphasis\">{text.slice(at,at+phrase.length)}</strong>{text.slice(at+phrase.length)}</>:<>{lang==='en'?<>In the <strong className=\"copy-emphasis\">client app</strong>, </>:null}{lang==='en'?text.charAt(0).toLowerCase()+text.slice(1):text}</>;\r\n  return <div className=\"m-client-access\"><h3>{cs?.title??copy('ClientStrip',1,lang)}</h3><p>{body}</p><a className=\"m-client-entry\" href={CLIENT_APP_URL} target=\"_blank\" rel=\"noopener noreferrer\">{cs?.action??t('clients',lang)}</a></div>;\r\n"
+        ],
+        [
+          6405,
+          6685,
+          "  const c=(i:number)=> preview ? previewText([p.callMessage,[\"20 minut zdarma\",\"Free 20 minutes\"],p.callMessage,[\"První krok\",\"First step\"],p.closingTitle,collaboration ? p.workClosingLead : p.closingLead,p.firstCta,p.closingEmailCta][i],lang) : copy('HomeBooking',i,lang);\r\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/MobileSite.tsx",
+      "before": "b360be0e31e41f2ea3451bc2a9089ff7d0f81281fe7e237eeda6b10ad43afb25",
+      "after": "9d9e0de790c25596236a5fcd8a8df97fb5db80f58a151afdd37217db8fe130a3",
+      "restore": [
+        [
+          11452,
+          11857,
+          "    <div ref={dock} className=\"m-dock\" hidden={blocked||keyboard} aria-label={lang==='en'?'Quick contact':'Rychlý kontakt'}><a className=\"m-dock-primary\" href={contactHref} onClick={toContact}>{lang==='en'?'Free 20 minutes':'20 minut zdarma'}</a><a className=\"m-dock-message\" href={previewWhatsApp(lang)} target=\"_blank\" rel=\"noopener noreferrer\" aria-label={t('wa',lang)}><MessageIcon /></a></div>\r\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/PreviewDetails.tsx",
+      "before": "b2a2c7e60ee5fc105284e096da5c8114635623a302371f115f48b6e5856a279e",
+      "after": "83a37e902a28fa16db1ae5b950a7038d0f9e23e2d58102c3e8dc17d90b49536b",
+      "restore": [
+        [
+          225,
+          273,
+          "// Owner's latest mobile wording; the desktop proposal keeps its reviewed copy.\n"
+        ],
+        [
+          476,
+          711,
+          " oldTitle:['Jak se může změnit tvůj vztah k pohybu?','The old way, or a new practice?'],\n bio:previewCopy.bio.map(text=>text.replace(' a jasná priorita','').replace(' and a clear priority','')),\n cheer:previewCopy.cheer.map(text=>text.replace('roztleskávač a rovnocenný přítel','roztleskávač, průvodce a rovnocenný přítel').replace('cheerleader and a friend on equal terms','cheerleader, guide and a friend on equal terms').replace('hecuju tě','povzbuzuju').replace('push you on','encourage you')),\n destination:[previewCopy.destination[0],'A stronger, lighter body you like. Energy for the whole day. Confidence and calm in your own body. Movement you look forward to.'],\n needsClose:[previewCopy.needsClose[0],'We will overcome the gap together.\\nStep by step.'],\n forItems:previewCopy.forItems.map(([cs,en])=>{\n   const sentence=en.replace('many strong years ahead,','many strong, pain-free years ahead.').replace(/[,.;]$/,'.');\n   return [cs,sentence.charAt(0).toUpperCase()+sentence.slice(1)];\n }),\n"
+        ],
+        [
+          857,
+          1442,
+          " qualification:['Můj příběh a vzdělání','My full accredited education and personal story'],\n workClosingLead:['Třeba první muscle-up. Nebo se na cvičení zase těšit. Na první hodině v Praze nebo online společně zjistíme, kde začít.',previewCopy.closingLead[1]],\n firstCta:['Chci první trénink','I want my first session'],\n closingCallCta:['Hovor zdarma · 20 min',previewCopy.cta[1]],\n closingEmailCta:['Napiš e-mail','Send an email'],\n"
+        ],
+        [
+          1561,
+          1561,
+          "  if (typeof reason === 'string') return <>{reason}</>;\n"
+        ],
+        [
+          1807,
+          1807,
+          "  if (typeof week === 'string') {\n    return <>\n      <h3>{title.split(/(\\([^)]*\\))/).map((part, index) => part.startsWith('(')\n        ? <span className=\"preview-week-example\" key={index}>{part}</span> : part)}</h3>\n      <p>{week}</p>\n    </>;\n  }\n"
+        ],
+        [
+          2760,
+          2893,
+          "    <p><strong className={en ? undefined : 'start-total'}>{c(previewCopy.price)}</strong></p>\n    <p className=\"small\">{c(previewCopy.priceSmall)}{en ? ' ' : <br/>}\n"
+        ],
+        [
+          3184,
+          3573,
+          "    {en ? (\n      <a className={mobile ? 'm-text-link release-consultation' : 'release-consultation'} href={call} target=\"_blank\" rel=\"noopener noreferrer\">Still unsure? Book 20 free minutes.</a>\n    ) : <>\n      <p className=\"small start-message\">Stačí mi napsat na WhatsApp.</p>\n      <p className=\"small start-call\">Nebo si nejdřív zavoláme.<br/>\n        <a href={call} target=\"_blank\" rel=\"noopener noreferrer\">20 minut zdarma a nezávazně.</a>\n      </p>\n    </>}\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/PreviewMotion.tsx",
+      "before": "d602565961b4bee009f64abda04211b3eafc57faf1d2186cedc19a01d9e5172e",
+      "after": "8a80fa17f8956eb7360487f33bc59e9a95cd4ca1786238b23eba73b4f357ae7f",
+      "restore": [
+        [
+          245,
+          361,
+          " const wants=[...previewCopy.wants,['Cítit klid a jistotu ve svém těle.','Feel calm and confidence in my own body.']];\n"
+        ],
+        [
+          2224,
+          2360,
+          "     if(list.closest('#jak-to-funguje:lang(cs)')){\n      // The Czech Home arrows have different rotations and offsets. Keep both in the existing gap.\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/mobile/approved-content.ts",
+      "before": "964d2c6e1cb9d6abf9a8167c6c1be30d775d5ca30cf56eec7962ed980eca0254",
+      "after": "21354617877c7f5e98b6c81f76f0071a961563de93c4812b913e2edd447bc52b",
+      "restore": [
+        [
+          7161,
+          7198,
+          "      \"A practice that supports you.\"\n"
+        ],
+        [
+          7340,
+          7482,
+          "      \"It is not a perfect routine or a plan that only works on good days. Practice gives movement direction while changing shape to reflect current reality.\"\n"
+        ],
+        [
+          7539,
+          7595,
+          "      \"The form changes. The direction remains.\"\n"
+        ],
+        [
+          7767,
+          7803,
+          "      \"What practice means here\"\n"
+        ],
+        [
+          8000,
+          8206,
+          "      \"Training is specific work at a specific time. Practice is what connects individual sessions: intention, repetition, a record, and the ability to adjust the next step.\"\n"
+        ],
+        [
+          8438,
+          8645,
+          "      \"The aim is not to complete everything at any cost. It is to know how to return to practice when time, energy or conditions change. Consistency is key.\"\n"
+        ],
+        [
+          9290,
+          9480,
+          "      \"They are not three separate areas. The body shows what is actually happening, practice gives it direction, and wild nature reminds us that not everything can be controlled.\"\n"
+        ],
+        [
+          9612,
+          9709,
+          "      \"Presence is not a fourth anchor. It emerges when the three are held together.\"\n"
+        ],
+        [
+          9820,
+          9854,
+          "      \"What a session may include\"\n"
+        ],
+        [
+          10058,
+          10312,
+          "      \"Most of the time we move. Not everything belongs in every session. We choose only what serves the current goal.\"\n"
+        ],
+        [
+          10772,
+          10847,
+          "      \"Not everything that shows up in training begins in training.\"\n"
+        ],
+        [
+          11097,
+          11376,
+          "      \"Sleep, work, relationships, stress and the reason a person trains all affect what the body can carry and how they return to practice. Reflection helps make those connections visible and choose the next step accordingly.\"\n"
+        ],
+        [
+          11831,
+          11887,
+          "      \"It is not only about the practice you do.\"\n"
+        ],
+        [
+          12070,
+          12216,
+          "      \"Tanmay comes from the Sanskrit tad, “that”, and the suffix -maya, “made of that” or “permeated by that”. It describes a state of being so fully absorbed in something that it becomes part of who you are.\"\n"
+        ],
+        [
+          12389,
+          12559,
+          "      \"In the tradition I personally draw from, the path is not sought outside the body or outside the conditions of life. The body is not only a tool of practice. It is part of the path itself. What appears does not have to stand outside it. It can become part of the path.\"\n"
+        ],
+        [
+          12810,
+          13049,
+          "      \"I am drawn to the image of an arrow that, once it strikes, does not remain beside the target but becomes one with it. What you give your body, attention and time to gradually shapes how you move, perceive and live. That is why tanmay practice is not just a collection of training sessions, but a path from understanding to lived experience and from shared sessions to a practice you can hold yourself.\"\n"
+        ],
+        [
+          13236,
+          13310,
+          "      \"It is about the practice that shapes you.\"\n"
+        ],
+        [
+          13364,
+          13403,
+          "      \"Practice begins with a concrete step.\"\n"
+        ],
+        [
+          13688,
+          13960,
+          "      \"It can be one session or longer-term guidance, in person in Prague or online.\"\n"
+        ],
+        [
+          14008,
+          14042,
+          "      \"Ways to work together\"\n"
+        ],
+        [
+          14369,
+          14591,
+          "      \"I am a personal trainer in Prague. Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can sustain on their own.\"\n"
+        ],
+        [
+          15397,
+          15543,
+          "      \"My work does not come from a single method. It formed between movement, attention and time spent outdoors.\"\n"
+        ],
+        [
+          15688,
+          15735,
+          "      \"When body and life stopped being something I could take for granted\"\n"
+        ],
+        [
+          16021,
+          16300,
+          "      \"Returning did not mean continuing where I had left off. It meant learning again what my body could carry, what I could trust, and what remained to lean on when performance and certainty were gone.\"\n"
+        ],
+        [
+          16528,
+          16701,
+          "      \"Movement, physical capacity and discipline were what I relied on for a long time. A serious accident and the coma that followed interrupted that life in a single moment.\"\n"
+        ],
+        [
+          17024,
+          17244,
+          "      \"The return took two years. After the accident I lost control of my own body, spent a year in a wheelchair and long months recovering from operations. What changed was not only what my body could do, but also how I saw myself. I had to learn again what was possible, what was too much, and what remained when performance disappeared.\"\n"
+        ],
+        [
+          17555,
+          17794,
+          "      \"I did not return to the same body or the same view of training. I became more attentive to capacity, conditions and small steps that can actually be repeated. The body changed from a tool of performance into a teacher.\"\n"
+        ],
+        [
+          17817,
+          17826,
+          "      \"The accident is not my qualification. It explains why I take this work seriously.\"\n"
+        ],
+        [
+          17878,
+          17920,
+          "      \"What I carry from it into my work\"\n"
+        ],
+        [
+          18065,
+          18164,
+          "      \"Personal experience matters. On its own, it is not enough.\"\n"
+        ],
+        [
+          18317,
+          18453,
+          "      \"That is why I also ground my work in professional qualifications and further education in training, yoga and psychology.\"\n"
+        ],
+        [
+          19499,
+          19546,
+          "      \"What I offer today\"\n"
+        ],
+        [
+          19670,
+          19786,
+          "      \"Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week.\"\n"
+        ],
+        [
+          19837,
+          19871,
+          "      \"Ways to work together\"\n"
+        ],
+        [
+          23979,
+          24001,
+          "      \"A clear plan\"\n"
+        ],
+        [
+          24068,
+          24135,
+          "      \"You know what matters now and what to keep hold of.\"\n"
+        ],
+        [
+          24173,
+          24196,
+          "      \"A real record\"\n"
+        ],
+        [
+          24290,
+          24358,
+          "      \"You record what you actually did and how your body responded.\"\n"
+        ],
+        [
+          24401,
+          24425,
+          "      \"Ongoing adjustment\"\n"
+        ],
+        [
+          24498,
+          24580,
+          "      \"The next step comes from what actually happened, not from how the week was supposed to look.\"\n"
+        ],
+        [
+          25907,
+          26147,
+          "        \"The body is the first place where practice becomes real. It shows what is possible today, how much capacity you have and how you respond to the work.\"\n"
+        ],
+        [
+          26511,
+          26757,
+          "        \"Practice connects intention with repetition, and individual training sessions with ordinary life. It gives each step continuity.\"\n"
+        ],
+        [
+          27263,
+          27617,
+          "        \"Wild nature is not a backdrop. Weather, terrain and the rhythm of the day do not adapt to your plan, and return you to what is actually in front of you.\"\n"
+        ],
+        [
+          27896,
+          28055,
+          "        \"We break a handstand, pull-up, ring work or another movement into parts that can actually be trained. We begin with a variation you can perform cleanly.\"\n"
+        ],
+        [
+          28286,
+          28446,
+          "        \"We build strength through the range and intensity the goal requires. Bodyweight, rings, weights and other tools are means, not the goal.\"\n"
+        ],
+        [
+          28646,
+          28757,
+          "        \"We work where movement loses confidence, range or control. The aim is not the greatest possible range, but the range you can genuinely control.\"\n"
+        ],
+        [
+          28988,
+          29144,
+          "        \"They are not a separate ritual. They help you notice tension, effort, fatigue and the moment when it makes sense to add or take away.\"\n"
+        ],
+        [
+          29435,
+          29592,
+          "        \"Parkour taught me to find a way through. Calisthenics taught me to build strength and skill patiently from the foundations.\"\n"
+        ],
+        [
+          29918,
+          30156,
+          "        \"They taught me to work with balance, breath and attention, and to notice when the body needs effort and when it needs space.\"\n"
+        ],
+        [
+          30382,
+          30578,
+          "        \"It returns me to what cannot be hurried or fully controlled. The body and practice have their own rhythm and respond to real conditions.\"\n"
+        ],
+        [
+          30799,
+          30975,
+          "        \"Performance is not the whole picture\",\n        \"I care not only about what a person can do, but under what conditions, with how much effort, and how the body responds.\"\n"
+        ],
+        [
+          31152,
+          31292,
+          "        \"A plan has to meet the real day\",\n        \"I do not see a plan as a fixed prescription. It should give direction while responding to what is actually happening.\"\n"
+        ],
+        [
+          31507,
+          31705,
+          "        \"Practice should become your own\",\n        \"I do not want someone to simply follow my instructions. I want them to understand their training and be able to hold their practice themselves.\"\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/preview-copy.ts",
+      "before": "8abd47f54a597bedc5535cdcc59d0ccf941efcae549cfbeb79c91bb40f54eb65",
+      "after": "f02309cf825878e0bee962e5c7ab10fff3c9b551d0b0164f0701723075f64d1f",
+      "restore": [
+        [
+          204,
+          238,
+          "    \"Book your free 20 minutes\"\r\n"
+        ],
+        [
+          450,
+          545,
+          "    \"We find 3 reasons it hasn’t worked yet, and your first step.\"\r\n"
+        ],
+        [
+          607,
+          631,
+          "    \"Book your free 20 minutes\"\r\n"
+        ],
+        [
+          637,
+          715,
+          "  \"homeCtaNote\": [\"20 minut · Nezávazně\", \"\"],\r\n"
+        ],
+        [
+          1163,
+          1298,
+          "    \"Bodyweight strength and a plan that survives a hard week. You just show up, I lead the rest.\"\r\n"
+        ],
+        [
+          1371,
+          1416,
+          "    \"What do you really want from your body?\"\r\n"
+        ],
+        [
+          1464,
+          1482,
+          "      \"To like what you see, and be liked.\"\r\n"
+        ],
+        [
+          1542,
+          1586,
+          "      \"Strength and energy for the whole day.\"\r\n"
+        ],
+        [
+          1644,
+          1688,
+          "      \"To move easily at seventy.\"\r\n"
+        ],
+        [
+          1746,
+          1793,
+          "      \"To stop starting over on Monday.\"\r\n"
+        ],
+        [
+          1806,
+          1908,
+          "  \"audienceCloseTitle\": [\"Co když ti nechybí vůle?\", \"What’s missing\"],\r\n"
+        ],
+        [
+          2065,
+          2188,
+          "    \"All of this is possible. You don’t lack willpower. You lack a plan made for you and someone to lead you.\"\r\n"
+        ],
+        [
+          2245,
+          2285,
+          "    \"The old way, or practice?\"\r\n"
+        ],
+        [
+          2291,
+          2422,
+          "  \"comparisonFrom\": [\"Co možná znáš\", \"Old way\"],\r\n  \"comparisonTo\": [\"Kam spolu míříme\", \"New practice\"],\r\n"
+        ],
+        [
+          2518,
+          2594,
+          "        \"Random workouts from the internet and guesswork\"\r\n"
+        ],
+        [
+          2672,
+          2745,
+          "        \"A plan made for you and a coach who knows your needs\"\r\n"
+        ],
+        [
+          2839,
+          2912,
+          "        \"The same exercises that bring no results\"\r\n"
+        ],
+        [
+          3001,
+          3082,
+          "        \"A body that looks good and, above all, carries you into old age\"\r\n"
+        ],
+        [
+          3165,
+          3222,
+          "        \"Training you have to force yourself into\"\r\n"
+        ],
+        [
+          3309,
+          3364,
+          "        \"A system that carries you through a hard week and gives you energy\"\r\n"
+        ],
+        [
+          3503,
+          3604,
+          "    \"A plan that only works on good days wastes your energy and time.\"\r\n"
+        ],
+        [
+          3676,
+          3715,
+          "    \"What will you get?\"\r\n"
+        ],
+        [
+          3805,
+          3865,
+          "        \"You’ll lose fat and firm up.\"\r\n"
+        ],
+        [
+          3956,
+          4019,
+          "        \"In the mirror you’ll finally see the body of your dreams.\"\r\n"
+        ],
+        [
+          4099,
+          4135,
+          "        \"A strong, reliable body that doesn’t hurt.\"\r\n"
+        ],
+        [
+          4290,
+          4444,
+          "        \"You’ll catch the bus. Shopping bags, a child in your arms, five flights of stairs, all without gasping.\"\r\n"
+        ],
+        [
+          4516,
+          4554,
+          "        \"More energy.\"\r\n"
+        ],
+        [
+          4659,
+          4767,
+          "        \"You wake up fresh and still have strength in the evening for your people and yourself.\"\r\n"
+        ],
+        [
+          4847,
+          4890,
+          "        \"You’ll move easily at seventy.\"\r\n"
+        ],
+        [
+          5027,
+          5127,
+          "        \"All-round training and strength are your insurance for a long life.\"\r\n"
+        ],
+        [
+          5210,
+          5249,
+          "        \"Confidence and vitality.\"\r\n"
+        ],
+        [
+          5385,
+          5486,
+          "        \"You stop worrying about what others think and find your own worth.\"\r\n"
+        ],
+        [
+          5626,
+          5722,
+          "    \"You’ll start for the body. You’ll stay because you’ll fall in love with your body and with movement.\"\r\n"
+        ],
+        [
+          5865,
+          5889,
+          "        \"Free 20 minutes.\"\r\n"
+        ],
+        [
+          6021,
+          6114,
+          "        \"We find 3 reasons it hasn’t worked yet. You leave with a clear decision.\"\r\n"
+        ],
+        [
+          6176,
+          6207,
+          "        \"First session.\"\r\n"
+        ],
+        [
+          6352,
+          6477,
+          "        \"60 minutes. We test where you are, set the goal and you get a training plan made for you.\"\r\n"
+        ],
+        [
+          6580,
+          6620,
+          "        \"Access to your own app and your first training cycle.\"\r\n"
+        ],
+        [
+          6742,
+          6871,
+          "        \"4 sessions in a month and a plan in between in the app. You get stronger and see that it holds.\"\r\n"
+        ],
+        [
+          7172,
+          7341,
+          "        \"We arrange a meeting. We find 3 reasons it hasn’t worked yet. You leave with a clear decision.\"\r\n"
+        ],
+        [
+          7428,
+          7489,
+          "        \"Come to your first session.\"\r\n"
+        ],
+        [
+          7635,
+          7756,
+          "        \"60 minutes. We test where you are, set the goal and you get a training plan made for you.\"\r\n"
+        ],
+        [
+          7833,
+          7882,
+          "        \"Access to your own app and your first training cycle.\"\r\n"
+        ],
+        [
+          8060,
+          8214,
+          "        \"4 sessions in a month and a plan in between in the app. After a month we review results and agree the next step.\"\r\n"
+        ],
+        [
+          8295,
+          8337,
+          "    \"What do clients say about me?\"\r\n"
+        ],
+        [
+          8371,
+          8379,
+          "    \"Most often: wanting to come back, and more energy.\"\r\n"
+        ],
+        [
+          8428,
+          8457,
+          "    \"Who will lead you?\"\r\n"
+        ],
+        [
+          8842,
+          9274,
+          "    \"I’m Kryštof. Movement was what I always relied on. Then came a serious accident. I spent a year in a wheelchair, and my recovery took two years. Only after that did I become a full-time trainer. Now I understand why health and this body are the most precious things and a clear priority. I ran a studio for a year as head trainer. In total I have trained more than 100 people. The accident isn’t my qualification. It explains why I take this work seriously.\"\r\n"
+        ],
+        [
+          9427,
+          9607,
+          "    \"In training I’m your personal cheerleader and a friend on equal terms. I root for you, push you on and celebrate every bit of your progress.\"\r\n"
+        ],
+        [
+          9797,
+          9832,
+          "    \"Qualified personal trainer · Yoga instructor · full education →\"\r\n"
+        ],
+        [
+          9894,
+          9939,
+          "    \"Want to start before you say “from Monday” again?\"\r\n"
+        ],
+        [
+          10087,
+          10227,
+          "    \"Book your first session in Prague or online. In 60 minutes you know where you are, and you have a goal and a plan made for you.\"\r\n"
+        ],
+        [
+          10426,
+          10488,
+          "    \"4-Week Start · personal training Prague and online\"\r\n"
+        ],
+        [
+          10572,
+          10626,
+          "    \"In 4 weeks you’ll be stronger, firmer and done with starting over on Monday.\"\r\n"
+        ],
+        [
+          10793,
+          10941,
+          "    \"No hours in the gym, no crash diets. You just show up, I lead the rest.\"\r\n"
+        ],
+        [
+          11001,
+          11059,
+          "    \"Where are you now, and where do you want to be?\"\r\n"
+        ],
+        [
+          11104,
+          11126,
+          "    \"Now\"\r\n"
+        ],
+        [
+          11275,
+          11399,
+          "    \"You start on Monday. It works for a few weeks. Then work, fatigue or pain hits and you’re back at the start.\"\r\n"
+        ],
+        [
+          11454,
+          11480,
+          "    \"Where you want to be\"\r\n"
+        ],
+        [
+          11642,
+          11763,
+          "    \"A stronger, lighter body you like. Energy all day. Movement you look forward to.\"\r\n"
+        ],
+        [
+          11820,
+          11849,
+          "    \"What stands in between?\"\r\n"
+        ],
+        [
+          11970,
+          12065,
+          "        \"You don’t know where to start.\"\r\n"
+        ],
+        [
+          12224,
+          12337,
+          "        \"You get a plan made for you and guidance step by step. You know what to practise, how and why.\"\r\n"
+        ],
+        [
+          12443,
+          12521,
+          "        \"Your motivation doesn’t last.\"\r\n"
+        ],
+        [
+          12658,
+          12768,
+          "        \"Regular appointments help you stay consistent. Together we find joy, play and meaning in movement, so you look forward to training.\"\r\n"
+        ],
+        [
+          12868,
+          12921,
+          "        \"You get bored or something hurts.\"\r\n"
+        ],
+        [
+          13081,
+          13204,
+          "        \"Every session is different. If something hurts, we find movement that helps us work through it.\"\r\n"
+        ],
+        [
+          13308,
+          13371,
+          "    \"We’ll bridge that gap together. Step by step.\"\r\n"
+        ],
+        [
+          13442,
+          13489,
+          "    \"It’s for you if…\"\r\n"
+        ],
+        [
+          13565,
+          13620,
+          "      \"you value your body and want many strong years ahead,\"\r\n"
+        ],
+        [
+          13696,
+          13742,
+          "      \"you want to lose fat, firm up and like what you see, and be liked,\"\r\n"
+        ],
+        [
+          13805,
+          13873,
+          "      \"you’ve had a lot of fresh starts,\"\r\n"
+        ],
+        [
+          13971,
+          14044,
+          "      \"you don’t want to figure out what and how to train,\"\r\n"
+        ],
+        [
+          14119,
+          14178,
+          "      \"you’re short on time because of work and family,\"\r\n"
+        ],
+        [
+          14257,
+          14348,
+          "      \"your back or knees bother you and you want to know how to adapt exercise to what you can manage.\"\r\n"
+        ],
+        [
+          14476,
+          14569,
+          "    \"\"\r\n"
+        ],
+        [
+          14717,
+          14833,
+          "    \"Do at least two fit you? Keep reading.\"\r\n"
+        ],
+        [
+          14915,
+          14986,
+          "    \"It’s not for you if you want a miracle in a week.\"\r\n"
+        ],
+        [
+          15233,
+          15382,
+          "    \"Access to your own app and your first training cycle\"\r\n"
+        ],
+        [
+          15474,
+          15525,
+          "        \"Entry test and goal\"\r\n"
+        ],
+        [
+          15618,
+          15707,
+          "        \"You know where you are and where you’ll be in 4 weeks.\"\r\n"
+        ],
+        [
+          15788,
+          15838,
+          "        \"4 one-to-one 60-minute sessions\"\r\n"
+        ],
+        [
+          15919,
+          16001,
+          "        \"Strength, technique, shape. You leave each session with energy.\"\r\n"
+        ],
+        [
+          16076,
+          16106,
+          "        \"Your own client app\"\r\n"
+        ],
+        [
+          16224,
+          16303,
+          "        \"Plan, sessions, records and practice resources in one place. You know what to do even without me.\"\r\n"
+        ],
+        [
+          16383,
+          16430,
+          "        \"Adjusted to your week\"\r\n"
+        ],
+        [
+          16507,
+          16559,
+          "        \"When the week falls apart, the plan adapts. No guilt.\"\r\n"
+        ],
+        [
+          16641,
+          16680,
+          "    \"What your week looks like (example):\"\r\n"
+        ],
+        [
+          17147,
+          17623,
+          "    \"Tuesday morning · 60 minutes with me. You know exactly what you’re doing and why. · Thursday and Saturday · 30 minutes from your app plan, at home, outdoors or while travelling. · Throughout the week · you log how it went. I adjust next week from that.\"\r\n"
+        ],
+        [
+          17818,
+          18000,
+          "    \"Why 4 weeks? You will start enjoying it and see that the plan holds up even during a difficult week.\"\r\n"
+        ],
+        [
+          18060,
+          18099,
+          "    \"4 single sessions would cost CZK 4,000. In the 4-Week Start you pay CZK 3,200.\"\r\n"
+        ],
+        [
+          18235,
+          18353,
+          "    \"CZK 800 per session.\"\r\n"
+        ],
+        [
+          18448,
+          18505,
+          "    \"Know you want to start? Book your first session now →\"\r\n"
+        ],
+        [
+          18561,
+          18602,
+          "    \"How, when and why?\"\r\n"
+        ],
+        [
+          18679,
+          18784,
+          "        \"Můžu si nejdřív vyzkoušet jeden trénink?\"\r\n"
+        ],
+        [
+          18813,
+          19108,
+          "        \"Jasně. Za 1 000 Kč máme hodinu pro sebe. Vyzkoušíš si, jak spolu trénujeme, a uvidíš, jestli ti to se mnou sedí.\"\r\n"
+        ],
+        [
+          19136,
+          19212,
+          "        \"Chci první trénink →\"\r\n"
+        ],
+        [
+          19351,
+          19399,
+          "        \"I want to lose weight. Will you help?\"\r\n"
+        ],
+        [
+          19629,
+          19820,
+          "        \"Yes. Strength training firms your body and helps you lose fat. On the call we agree what else to change in your week so results come faster. No crash diets.\"\r\n"
+        ],
+        [
+          20291,
+          20428,
+          "        \"It’s personal training: strength, movement and skills. You also learn to read your body and keep your practice through a hard week. That’s why it lasts.\"\r\n"
+        ],
+        [
+          20498,
+          20540,
+          "        \"Book your free 20 minutes →\"\r\n"
+        ],
+        [
+          20925,
+          21105,
+          "        \"You’ll feel stronger within the first weeks. Visible change comes with consistency. That’s why we start with the 4-Week Start.\"\r\n"
+        ],
+        [
+          21175,
+          21217,
+          "        \"Book your free 20 minutes →\"\r\n"
+        ],
+        [
+          21356,
+          21406,
+          "        \"I barely exercise. Can I do this?\"\r\n"
+        ],
+        [
+          21622,
+          21770,
+          "        \"Yes. We start exactly where you are. The first session sets the level just for you.\"\r\n"
+        ],
+        [
+          21840,
+          21882,
+          "        \"Book your free 20 minutes →\"\r\n"
+        ],
+        [
+          22033,
+          22098,
+          "        \"I have kids and a job. When will I find the time?\"\r\n"
+        ],
+        [
+          22280,
+          22473,
+          "        \"One session a week with me and twice 30 minutes from the plan is enough to start. We fit the sessions to your week.\"\r\n"
+        ],
+        [
+          22533,
+          22574,
+          "        \"Let’s find your time →\"\r\n"
+        ],
+        [
+          22729,
+          22782,
+          "        \"My back or knees hurt. Can I train?\"\r\n"
+        ],
+        [
+          22967,
+          23121,
+          "        \"Yes. I build the training so it doesn’t hurt and we strengthen what holds you. If the pain is sharp or getting worse, we get it checked first.\"\r\n"
+        ],
+        [
+          23191,
+          23233,
+          "        \"Book your free 20 minutes →\"\r\n"
+        ],
+        [
+          23387,
+          23448,
+          "        \"I want to know how to build a good workout.\"\r\n"
+        ],
+        [
+          23684,
+          23884,
+          "        \"In your first session I build it with you and show you why. You leave with a training plan made for you.\"\r\n"
+        ],
+        [
+          24130,
+          24173,
+          "        \"What if I fall off track?\"\r\n"
+        ],
+        [
+          24390,
+          24594,
+          "        \"We pick up where you are. The plan adapts and we keep going. No guilt.\"\r\n"
+        ],
+        [
+          24651,
+          24687,
+          "        \"I want to start →\"\r\n"
+        ],
+        [
+          25152,
+          25396,
+          "        \"In Prague, indoors or outdoors depending on what we are working on. We agree the exact place before the first session. Or online from anywhere. Between sessions you don’t need a gym: the base is bodyweight.\"\r\n"
+        ],
+        [
+          25466,
+          25508,
+          "        \"Book your free 20 minutes →\"\r\n"
+        ],
+        [
+          25649,
+          25695,
+          "        \"Why get a coach at all?\"\r\n"
+        ],
+        [
+          25904,
+          26058,
+          "        \"When you want results faster and without injury. · When you’ve had a few attempts that didn’t last. · When you don’t want to figure it out yourself. · When you want someone waiting for you.\"\r\n"
+        ],
+        [
+          26144,
+          26202,
+          "        \"Sound like you? Book your free 20 minutes →\"\r\n"
+        ],
+        [
+          26346,
+          26402,
+          "        \"How much is it?\"\r\n"
+        ],
+        [
+          26646,
+          26850,
+          "        \"The 4-Week Start is CZK 3,200. Full prices right below.\"\r\n"
+        ],
+        [
+          26916,
+          26946,
+          "        \"See prices ↓\"\r\n"
+        ],
+        [
+          27517,
+          28027,
+          "    \"en\": \"4-Week Start: 4 one-to-one sessions for one month from the first session for CZK 3,200 (CZK 800 per session). I recommend starting here. Online guidance: we agree the price on the call. We agree dates and times in advance. The first call (20 minutes) is free.\"\r\n"
+        ],
+        [
+          28086,
+          28114,
+          "    \"Hi Kryštof, I’d like to book the free 20 minutes.\\n\\nWhat I want to achieve:\\n\\nWhere I want to train (Prague / online):\\n\\nWhen suits me:\"\r\n"
+        ],
+        [
+          28255,
+          28372,
+          "    \"Hi Kryštof, I’d like to book the free 20 minutes.\\n\\nWhat I want to achieve:\\n\\nWhere I want to train (Prague / online):\\n\\nWhen suits me:\"\r\n"
+        ],
+        [
+          28482,
+          28567,
+          "    \"Hi Kryštof, I’d like to book my first session (60 minutes).\\n\\nWhat I want to achieve:\\n\\nWhere I want to train (Prague / online):\\n\\nWhen suits me:\"\r\n"
+        ],
+        [
+          28684,
+          28770,
+          "const czechFaqPriority: Record<string, number> = { \"preview-single\": 2, \"preview-4\": 1 };\r\n"
+        ],
+        [
+          28900,
+          28985,
+          "  if (lang === \"en\") return items;\r\n  return items.sort((a, b) => (czechFaqPriority[b.id] ?? 0) - (czechFaqPriority[a.id] ?? 0));\r\n"
+        ],
+        [
+          29171,
+          29396,
+          "export const previewMail = (lang:string) => \"mailto:\"+MAIL+\"?subject=\"+encodeURIComponent(lang === \"en\" ? \"Free 20 minutes\" : \"Dotaz ke spolupráci\")+\"&body=\"+encodeURIComponent(previewText(previewCopy.emailMessage,lang));\r\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/preview-v3.css",
+      "before": "3f2bcd22cab8133c506986ec5bfc32c969ecbadc48fb2cfae1e6fe002536c4c0",
+      "after": "51302b6891e5b49469623141dd6e0998271feced8ff7f586ce5a2df678c3ff91",
+      "restore": [
+        [
+          49542,
+          49661,
+          " .tm-mobile[data-mobile-version][data-preview=\"v3\"] .m-between .m-cycle-row:lang(cs) {column-gap:clamp(8px,100vw - 312px,20px)}\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/site.js",
+      "before": "193e397623466eeb732eb56162d7c11b848c4e1b815f5939f8bdfb970ab3a25a",
+      "after": "f390728860cca9c8f3dd7cedb553ecf46f51e3867a0a4fa9308ab35a2ead2562",
+      "restore": [
+        [
+          1774,
+          1850,
+          "      en: \"tanmay · movement and practice coaching · Prague\",\n"
+        ],
+        [
+          2044,
+          2214,
+          "      en: \"I help people rebuild a reliable relationship with the body and build a practice that holds in ordinary life. Personal work in Prague. Movement, meditation and direct contact with wild nature.\",\n"
+        ],
+        [
+          2620,
+          2783,
+          "      en: \"A practice you can return to. Body, practice and wild nature, working together, reflection and the meaning of the name tanmay.\",\n"
+        ],
+        [
+          3245,
+          3433,
+          "      en: \"Kryštof Švec, personal trainer in Prague. Ten years of personal movement practice, experience with 100+ clients, and professional grounding in training, yoga and psychology.\",\n"
+        ],
+        [
+          3970,
+          4139,
+          "      en: \"A single session or longer-term guidance one-to-one, in a small group or online. Strength, skill, freedom in movement and a practice you can sustain.\",\n"
+        ],
+        [
+          5911,
+          6513,
+          "    description: original === 'home' ? {cs:'Zesílíš, zhubneš a tentokrát vydržíš. Síla s vlastní vahou a plán, který unese i těžký týden. Prvních 20 minut zdarma.',en:'You’ll get stronger, lose fat and this time it’ll last. Bodyweight strength and a plan that survives a hard week. First 20 minutes free.'} : {cs:'Za 4 týdny zesílíš, zpevníš se a přestaneš začínat od pondělí. Bez hodin v posilovně a bez drastických diet. 3 200 Kč. Začni 20 minutami zdarma.',en:'In 4 weeks you’ll be stronger, firmer and done with starting over on Monday. No hours in the gym, no crash diets. CZK 3,200. Start with a free 20 minutes.'},\n"
+        ]
+      ]
+    }
+  ]
+}

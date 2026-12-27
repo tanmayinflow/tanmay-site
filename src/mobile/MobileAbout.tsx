@@ -14,7 +14,7 @@ export default function MobileAbout({lang}:{lang:string}) {
   const storyNote = c(20);
   return <>
     <MobileHero page="about" lang={lang}/>
-    <div id="mobilni-obsah" className="m-about-intro-copy"><div className="m-inner"><p><StoryIntroText lang={lang} mobile/></p><a className="m-text-link preview-story-cta" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></div></div>
+    <div id="mobilni-obsah" className="m-about-intro-copy"><div className="m-inner"><p><StoryIntroText lang={lang}/></p><a className="m-text-link preview-story-cta" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></div></div>
     <Chapter title={c(9)} eyebrow={c(8)} className="m-roots"><p><RichText>{c(10)}</RichText></p><Rail title={c(9)} items={approvedLists.PagePribeh.roots} lang={lang}/></Chapter>
     <Chapter title={c(12)} eyebrow={c(11)} className="m-return m-dark">
       {c(13).split("\n\n").map(paragraph => (
@@ -24,7 +24,7 @@ export default function MobileAbout({lang}:{lang:string}) {
       {storyNote && <p className="m-return-note"><RichText>{storyNote}</RichText></p>}
     </Chapter>
     <Chapter title={c(21)} className="m-about-practice"><Photo asset="forest" alt={t('forestAlt',lang)} className="m-forest"/><div className="m-about-vajra-frame"><MobileVajra className="m-about-vajra"/></div><div className="m-editorial-stack">{approvedLists.PagePribeh.approach.map(r=><article key={r[0]}><h3><span className="m-approach-number">{r[0]}</span>{r[lang==='en'?3:1]}</h3><p><RichText>{r[lang==='en'?4:2]}</RichText></p></article>)}</div></Chapter>
-    <Chapter title={c(23)} eyebrow={lang==='en'?'Professional education':c(22)} className="m-education" id="vzdelani">
+    <Chapter title={c(23)} eyebrow={c(22)} className="m-education" id="vzdelani">
       <p><RichText>{c(24)}</RichText></p>
       <EducationColumns lang={lang}/>
     </Chapter>
