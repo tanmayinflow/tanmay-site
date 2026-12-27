@@ -9,9 +9,9 @@ import { routePath } from '../site.js';
 import { approved } from './preview-approved-content';
 import { Arrow, Chapter, Photo, TextLink } from './MobileElements';
 import { MobileHero, MobileProof, MobileContact } from './MobileShared';
-import { PriceNote, mobilePreviewCopy as p, PreviewSteps, PreviewCurveArrow } from './PreviewDetails';
+import { CoachBio, StartPrice, StartReason, TrainingWeek, mobilePreviewCopy as p, PreviewSteps, PreviewCurveArrow } from './PreviewDetails';
 import { usePreviewPageScroll } from './preview-mobile-scroll';
-import { previewText, previewWhatsApp } from '../preview-copy';
+import { previewText } from '../preview-copy';
 
 export default function MobileCollaborationPreview({lang}:{lang:string}) {
  usePreviewPageScroll(lang);
@@ -30,15 +30,16 @@ export default function MobileCollaborationPreview({lang}:{lang:string}) {
 
    <Chapter title={c(p.needsTitle)} id="mobilni-obsah" className="preview-work-needs">
     <div className="preview-work-journey">
-     <div><h3>{lang==='en'?'Now':'Teď'}</h3><p>{c(p.now)}</p></div>
+     <div><h3>{c(p.nowTitle)}</h3><p>{c(p.now)}</p></div>
      <PreviewCurveArrow/>
-     <div className="preview-work-destination"><h3>{lang==='en'?'Where you want to be':'Kam chceš'}</h3><p>{c(p.destination)}</p></div>
+     <div className="preview-work-destination"><h3>{c(p.destinationTitle)}</h3><p>{c(p.destination)}</p></div>
     </div>
     <PreviewBenefits lang={lang} kind="barriers" close={c(p.needsClose)}/>
    </Chapter>
 
    <Chapter title={c(p.forTitle)} className="m-boundaries preview-work-fit">
     <ul>{p.forItems.map(x=><li key={x[0]}>{c(x)}</li>)}</ul>
+    {c(p.forReply) && <p>{c(p.forReply)}</p>}
     <p><strong>{c(p.forClose)}</strong></p>
    </Chapter>
 
@@ -47,9 +48,9 @@ export default function MobileCollaborationPreview({lang}:{lang:string}) {
     <Chapter title={c(p.startLabel)} id="co-dostanes" className="m-between preview-work-start">
      <p className="preview-work-start-lead">{c(p.startTitle)}</p>
      <PreviewSteps lang={lang} included/>
-     <div className="preview-work-week"><h3>{c(p.weekTitle).split(/(\([^)]*\))/).map((part,i)=>part.startsWith('(')?<span className="preview-week-example" key={i}>{part}</span>:part)}</h3><p>{c(p.week)}</p><MobileCycle lang={lang}/></div>
-     <p className="preview-work-reason">{c(p.why)}</p>
-     <div className="preview-work-price"><p><strong>{c(p.price)}</strong></p><PriceNote lang={lang}/><a className="preview-work-button" href={previewWhatsApp(lang,true)} target="_blank" rel="noopener noreferrer">{c(p.firstCta)}</a><a className="m-text-link release-consultation" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{lang==='en'?'Still unsure? Book 15 free minutes.':'Ještě váháš? Domluv si 15 minut zdarma.'}</a></div>
+     <div className="preview-work-week"><TrainingWeek lang={lang}/><MobileCycle lang={lang}/></div>
+     <p className="preview-work-reason"><StartReason lang={lang}/></p>
+     <StartPrice lang={lang} mobile/>
     </Chapter>
    </div>
 
@@ -63,7 +64,7 @@ export default function MobileCollaborationPreview({lang}:{lang:string}) {
 
    <Chapter title={c(p.aboutTitle)} id="kdo-te-povede" className="m-boundaries preview-work-about">
     <div className="preview-work-person"><Photo asset="prague" className="m-prague" alt={lang==='en'?'Kryštof Švec overlooking Prague.':'Kryštof Švec s výhledem na Prahu.'}/><div><h3>Kryštof Švec</h3><p>{c(p.cheer)}</p><MobileVajra className="preview-coach-vajra"/></div></div>
-    <p className="preview-work-bio">{c(p.bio)}</p>
+    <CoachBio lang={lang} className="preview-work-bio"/>
     <a className="m-text-link preview-education-link" href={routePath('pribeh',lang)}>{c(p.qualification)}</a>
     <div className="preview-work-proof"><MobileProof lang={lang} preview educationLink={false}/></div>
    </Chapter>

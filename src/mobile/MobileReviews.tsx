@@ -19,12 +19,13 @@ function ReviewText({review,lang}:{review:typeof CLIENT_REVIEWS[number];lang:str
 
 export default function MobileReviews({lang,preview=false}:{lang:string;preview?:boolean}) {
   const reviews=preview ? ['gledis-kmonickova','lucie-kanska','mariana-stojkovova','zuzana-hofman'].map(id=>CLIENT_REVIEWS.find(r=>r.id===id)!) : MOBILE_REVIEWS;
+  const lead=preview?previewText(p.reviewLead,lang):'';
   const rail=useCircularRail(reviews.length);
   useEffect(()=>{if(!preview)return;let active=true;document.fonts.ready.then(()=>{if(active)rail.goTo(0);});return()=>{active=false;};},[preview,rail.goTo]);
   const title=preview?previewText(p.reviewTitle,lang):lang==='en'?'What people say about the work':'Co říkají klienti';
   const activate=(index:number)=>{rail.goTo(index);rail.ref.current?.querySelector<HTMLButtonElement>(`.m-review-original-card--${index}>.m-story-trigger`)?.click();};
   return <Chapter title={title} className="m-reviews m-reviews-m4">
-    {preview&&<p className="preview-review-lead"><em>{previewText(p.reviewLead,lang)}</em></p>}
+    {lead&&<p className="preview-review-lead"><em>{lead}</em></p>}
     <div className="m-review-rail" role="region" aria-label={title}>
       <div className="m-review-viewport m-circular-viewport" ref={rail.ref} id={rail.id} tabIndex={0} aria-label={lang==='en'?'Client reviews. Swipe or use arrow keys.':'Zkušenosti klientů. Posouvej tahem nebo šipkami na klávesnici.'} {...rail.viewportProps}>
         {rail.slots.map(({physical,index,clone})=>{

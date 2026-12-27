@@ -33,7 +33,13 @@ export function useProcessConnectors(root:RefObject<HTMLOListElement>,key:string
      const lines=Array.from(range.getClientRects()).filter(b=>b.width>0),last=lines[lines.length-1];if(!last)return;
      const box=item.getBoundingClientRect(),left=i%2===0?box.width-width-16:16;
      const intersects=last.right>box.left+left+10&&last.left<box.left+left+width;
-     const top=intersects?last.bottom-box.top+6:last.top+last.height*.55-box.top-8;
+     let top=intersects?last.bottom-box.top+6:last.top+last.height*.55-box.top-8;
+     if(list.closest('#jak-to-funguje:lang(cs)')){
+      // The Czech Home arrows have different rotations and offsets. Keep both in the existing gap.
+      const gapTop=box.height-height;
+      if(i===0&&intersects)top=Math.min(top,gapTop-14);
+      if(i===1)top=gapTop-13;
+     }
      arrow.style.left=left+'px';arrow.style.top=top+'px';
     }
     if(arrow.style.getPropertyPriority('width')!=='important')arrow.style.width=width+'px';

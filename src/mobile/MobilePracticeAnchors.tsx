@@ -3,6 +3,7 @@ import { ThreeAnchorsArtwork } from '../components/FinalArtwork';
 import { approvedLists } from './approved-content';
 import { DisclosureMark, useFigureDisclosure } from './MobileFigureDisclosure';
 import { RichText } from './MobileRichText';
+import { emphasizeCopy } from '../components/content-emphasis';
 import { MobileAnchorIcon } from './MobileAnchorIcons';
 
 // Each half starts at the shared centre and travels in the opposite direction.
@@ -14,10 +15,25 @@ const outlineHalves = [
   ['M625 704 C335 1004 758 1274 1085 1022','M625 704 C990 406 1325 820 1085 1022'],
 ];
 
+export function PracticePresence({text}: {text: string}) {
+  const [lead, closing] = text.split('\n');
+  if (!closing) return <RichText>{text}</RichText>;
+  return <>{lead}{' '}<strong style={{display:'block',fontFamily:'var(--ff-body)',fontWeight:700}}>{closing}</strong></>;
+}
+
+export function PracticeAnchorText({text}: {text: string}) {
+  const extraPhrases = ['Ať jsi kdekoliv, máš se k čemu vrátit.', 'Po tomhle mostě se chodí oběma směry.', 'A co uvidíš, když se zklidníš ty?'];
+  return <>{text.split('\n\n').map((paragraph, index) => (
+    <p key={paragraph} style={index > 0 ? {marginTop:'0.75em'} : undefined}>
+      {emphasizeCopy(paragraph, {extraPhrases})}
+    </p>
+  ))}</>;
+}
+
 export default function MobilePracticeAnchors({lang,stance}:{lang:string;stance:string}) {
   const en=lang==='en',rows=approvedLists.PagePraxe.anchors;
   const mask=useId();
-  const description=(i:number)=><div className="m7-anchor-description"><MobileAnchorIcon kind={i}/><div><h3>{rows[i][en?5:2]}</h3><p><RichText>{rows[i][en?6:3]}</RichText></p></div></div>;
+  const description=(i:number)=><div className="m7-anchor-description"><MobileAnchorIcon kind={i}/><div><h3>{rows[i][en?5:2]}</h3><PracticeAnchorText text={rows[i][en?6:3]}/></div></div>;
   const items:{title:string;text:ReactNode}[]=rows.map((row,i)=>({title:row[en?5:2],text:description(i)}));
   items.push({title:en?'Three anchors together':'Tři kotvy společně',text:<div className="m7-anchor-descriptions">{rows.map((_,i)=><div key={i}>{description(i)}</div>)}</div>});
   const view=useFigureDisclosure(items);
@@ -29,6 +45,6 @@ export default function MobilePracticeAnchors({lang,stance}:{lang:string;stance:
       <div className="m-anchor-controls">{rows.map((row,i)=><button {...view.buttonProps(i)} key={i} className={'m-anchor-button m-anchor-button--'+i}><strong>{i===2?<>{en?'Wild':'Divoká'}<br/>{en?'nature':'příroda'}</>:row[en?5:2]}<DisclosureMark/></strong><small>{row[en?4:1]}</small></button>)}<button {...view.buttonProps(3)} className="m7-anchor-centre" aria-label={en?'Explore all three anchors together':'Prozkoumat všechny tři kotvy společně'}><span aria-hidden="true"/></button></div>
     </div>
     {view.description}
-    <p className="m-anchor-stance m7-anchor-stance"><RichText>{stance}</RichText></p>
+    <p className="m-anchor-stance m7-anchor-stance"><PracticePresence text={stance}/></p>
   </div>;
 }

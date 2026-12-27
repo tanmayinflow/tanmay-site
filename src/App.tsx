@@ -3,7 +3,7 @@ import PracticeLsitPhoto from './components/PracticeLsitPhoto';
 import { mobilePreviewCopy as p } from './mobile/PreviewDetails';
 import { EducationDetail } from './components/EducationDetails';
 import { EducationList } from './mobile/PreviewEducation';
-import { PreviewComparison, PreviewBenefits, PreviewWants } from './components/PreviewReading';
+import { PreviewComparison, PreviewBenefits, PreviewWants, StoryIntroText } from './components/PreviewReading';
 import { previewText, previewWhatsApp, previewMail } from "./preview-copy";
 import "./preview-v3.css";
 import './desktop/responsive-hero.css';
@@ -40,8 +40,10 @@ import MobileHomePreview from "./mobile/MobileHomePreview";
 import MobileCollaborationPreview from "./mobile/MobileCollaborationPreview";
 import MobileHome from "./mobile/MobileHome";
 import MobileCollaboration from "./mobile/MobileCollaboration";
-import MobilePractice from "./mobile/MobilePractice";
+import MobilePractice, { PracticeDefinition, PracticeInvitation, PracticeMeaningDetails, PracticeReflectionBody, PracticeSessionClosing, PracticeSessionIntro, PracticeSessionText } from "./mobile/MobilePractice";
 import MobileAbout from "./mobile/MobileAbout";
+import { approved, approvedLists } from "./mobile/approved-content";
+import { PracticeAnchorText, PracticePresence } from "./mobile/MobilePracticeAnchors";
 import { BrandWordmark, ThreeAnchorsArtwork, TanmayCalligraphy } from "./components/FinalArtwork";
 import FINAL_VISUAL_CSS from "./visual-v9-13";
 import REFINEMENT_CSS from "./visual-v9-22";
@@ -2177,9 +2179,9 @@ const Go = ({ href, cs, en, external = false, quiet = false }: any) => (
 );
 
 /** Vstup pro klienty. Jedna komponenta, jedna adresa, čtyři místa. */
-const ClientEntry = ({ className = "centry" }: any) => (
+const ClientEntry = ({ className = "centry", label = L("Vstup pro klienty", "Client login") } = {}) => (
   <a className={className} href={CLIENT_APP_URL} target="_blank" rel="noopener noreferrer">
-    {L("Vstup pro klienty", "Client login")}
+    {label}
   </a>
 );
 
@@ -2284,16 +2286,16 @@ function ClientStrip({ lang }: any) {
       <div className="wrap">
         <div className="in">
           <div>
-            <h2 className="rv">{L("Už se mnou pracuješ?", "Already working with me?")}</h2>
+            <h2 className="rv">{L(p.clientStripCs.title, "Already working with me?")}</h2>
             <p className="rv d1" style={{ marginTop: 10 }}>
               {L(
-                "V klientské aplikaci máš na jednom místě svůj plán, termíny, záznamy a zdroje k praxi. Přístup je součástí spolupráce.",
+                p.clientStripCs.text,
                 "Your plan, sessions, notes and practice sources are in one place. You receive access from me when we begin working together."
               )}
             </p>
           </div>
           <p className="act rv d1">
-            <ClientEntry />
+            <ClientEntry label={L(p.clientStripCs.action, "Client login")} />
           </p>
         </div>
       </div>
@@ -2342,7 +2344,7 @@ function TopBar({ loc, menuOpen, onMenu, preview=false }: any) {
             <a className="icon-link head-social" href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <IconInstagram />
             </a>
-            {preview&&<a className="centry" href={loc.routeId==="home-preview"?"#rezervace":"#kontakt"}>{L("15 minut zdarma","Free 15 minutes")}</a>}<ClientEntry />
+            {preview&&<a className="centry" href={loc.routeId==="home-preview"?"#rezervace":"#kontakt"}>{L("20 minut zdarma","Free 20 minutes")}</a>}<ClientEntry />
             <button
               type="button"
               className="burger"
@@ -2843,17 +2845,8 @@ function PracticeRockPhoto({ alt }: {alt:string}) {
 }
 
 function PagePraxe({ lang }: any) {
-  const anchors = [
-    ["01", "Brána", "Tělo", "Tělo je první místo, kde se praxe stává skutečnou. Ukazuje, co je dnes možné, jakou máš kapacitu a jak na práci reaguješ.", "Gateway", "Body", "The body is the first place where practice becomes real. It shows what is possible today, how much capacity you have and how you respond to the work."],
-    ["02", "Most", "Praxe", "Praxe propojuje záměr s opakováním a jednotlivé tréninky s běžným životem. Dává jednotlivým krokům návaznost.", "Bridge", "Practice", "Practice connects intention with repetition, and individual training sessions with ordinary life. It gives each step continuity."],
-    ["03", "Zrcadlo", "Divoká příroda", "Divoká příroda není kulisa. Počasí, terén a rytmus dne se nepřizpůsobí tvému plánu a vracejí tě k tomu, co je právě před tebou.", "Mirror", "Wild nature", "Wild nature is not a backdrop. Weather, terrain and the rhythm of the day do not adapt to your plan, and return you to what is actually in front of you."],
-  ];
-  const session = [
-    ["01", "Dovednost a technika", "Stojku, shyb, práci na kruzích nebo jiný pohyb rozdělíme na části, se kterými se dá skutečně pracovat. Začínáme u varianty, kterou dokážeš provést čistě.", "Skill and technique", "We break a handstand, pull-up, ring work or another movement into parts that can actually be trained. We begin with a variation you can perform cleanly."],
-    ["02", "Síla pro konkrétní cíl", "Budujeme sílu v rozsahu a intenzitě, které daný cíl potřebuje. Vlastní váha, kruhy, činky a další pomůcky jsou prostředky, ne cíl.", "Strength for a specific goal", "We build strength through the range and intensity the goal requires. Bodyweight, rings, weights and other tools are means, not the goal."],
-    ["03", "Rozsah a kontrola", "Pracujeme tam, kde pohyb ztrácí jistotu, rozsah nebo kontrolu. Nejde o co největší rozsah, ale o ten, který dokážeš skutečně ovládat.", "Range and control", "We work where movement loses confidence, range or control. The aim is not the greatest possible range, but the range you can genuinely control."],
-    ["04", "Dech a pozornost", "Nejsou odděleným rituálem. Pomáhají vnímat napětí, úsilí, únavu a chvíli, kdy má smysl přidat nebo ubrat.", "Breath and attention", "They are not a separate ritual. They help you notice tension, effort, fatigue and the moment when it makes sense to add or take away."],
-  ];
+  const anchors = approvedLists.PagePraxe.anchors;
+  const session = approvedLists.PagePraxe.session;
   return <div className="site-page" data-secondary-v6="" data-secondary-v8="" data-secondary-home-edges="">
     <header className="site-linen page-hero practice-hero practice-rock-v963 hero-unified practice-lsit-hero">
       <div className="practice-rock-layout">
@@ -2861,7 +2854,7 @@ function PagePraxe({ lang }: any) {
           <DesktopPracticeHeroArt />
           <p className="label">{E("Praxe","Practice")}</p>
           <h1 className="h-display h1">{L("Praxe, co tě podrží.","A practice that supports you.")}</h1>
-          <p className="lead">{E("Nejde o dokonalou rutinu ani plán, který funguje jen v dobrých dnech. Praxe dává pohybu směr, ale umí měnit podobu podle aktuální reality.","It is not a perfect routine or a plan that only works on good days. Practice gives movement direction while changing shape to reflect current reality.")}</p>
+          <p className="lead">{E(...approved.PagePraxe[2])}</p>
           <p className="hero-dominant">{E("Forma se mění. Směr zůstává.","The form changes. The direction remains.")}</p>
         </div>
         <PracticeLsitPhoto lang={lang}/>
@@ -2872,13 +2865,13 @@ function PagePraxe({ lang }: any) {
     <section className="site-linen page-section--tight">
       <div className="wrap">
         <div className="section-head section-head--split">
-          <h2 className="h-display h2 rv">{L("Co tady znamená praxe","What practice means here")}</h2>
-          <div className="page-intro rv d1"><p>{E("Trénink je konkrétní práce v konkrétním čase. Praxe je to, co jednotlivé tréninky propojuje: záměr, opakování, záznam a schopnost upravit další krok.","Training is specific work at a specific time. Practice is what connects individual sessions: intention, repetition, a record, and the ability to adjust the next step.")}</p><p style={{marginTop:"1em"}}>{E("Nejde o to splnit všechno za každou cenu. Jde o to umět se k praxi vrátit, když se změní čas, energie nebo podmínky. Konzistence je klíčová.","The aim is not to complete everything at any cost. It is to know how to return to practice when time, energy or conditions change. Consistency is key.")}</p></div>
+          <h2 className="h-display h2 rv">{L(...approved.PagePraxe[5])}</h2>
+          <PracticeDefinition lang={lang}/>
         </div>
-        <div className="definition-pair rv d1">
+        {lang==='en' && (<div className="definition-pair rv d1">
           <article><strong>{L("Trénink","Training")}</strong><p>{E("konkrétní práce v konkrétním čase","specific work at a specific time")}</p></article>
           <article><strong>{L("Praxe","Practice")}</strong><p>{E("to, co jednotlivé tréninky propojuje","what connects individual training sessions")}</p></article>
-        </div>
+        </div>)}
       </div>
     </section>
 
@@ -2886,22 +2879,23 @@ function PagePraxe({ lang }: any) {
       <div className="wrap">
         <div className="section-head section-head--split">
           <div><p className="label rv">{E("Tři kotvy","Three anchors")}</p><h2 id="p-anchors" className="h-display h2 rv d1" style={{marginTop:12}}>{L("Tělo, praxe a divoká příroda","Body, practice and wild nature")}</h2></div>
-          <p className="page-intro rv d1">{E("Nejsou to tři oddělené oblasti. Tělo ukazuje, co se skutečně děje, praxe tomu dává směr a divoká příroda připomíná, že ne všechno lze řídit.","They are not three separate areas. The body shows what is actually happening, practice gives it direction, and wild nature reminds us that not everything can be controlled.")}</p>
+          <p className="page-intro rv d1">{E(...approved.PagePraxe[14])}</p>
         </div>
         <div className="practice-anchors-layout"><DesktopPracticeCopy lang={lang}>
-          {anchors.map((a:any)=><article className="anchor-light rv" key={a[0]}><div className="meta"><span className="num">{a[0]}</span><span className="role">{L(a[1],a[4])}</span><h3>{L(a[2],a[5])}</h3></div><p>{E(a[3],a[6])}</p></article>)}
+          {anchors.map(a=><article className="anchor-light rv" key={a[0]}><div className="meta"><span className="num">{a[0]}</span><span className="role">{L(a[1],a[4])}</span><h3>{L(a[2],a[5])}</h3></div><PracticeAnchorText text={L(a[3],a[6])}/></article>)}
         </DesktopPracticeCopy>
         <DesktopPracticeDiagram lang={lang} /></div>
-        <p className="stance-line rv" style={{margin:"clamp(28px,4vw,44px) auto 0",textAlign:"center"}}>{E("Přítomnost není čtvrtá kotva. Vzniká, když se ty tři drží pohromadě.","Presence is not a fourth anchor. It emerges when the three are held together.")}</p>
+        <p className="stance-line rv" style={{margin:"clamp(28px,4vw,44px) auto 0",textAlign:"center"}}><PracticePresence text={L(...approved.PagePraxe[15])}/></p>
       </div>
     </section>
 
     <section className="site-linen page-section practice-work-v8"><SecondaryHomeInkEdge side="bottom" />
       <div className="wrap practice-work-layout">
         <div>
-          <div className="section-head"><div><p className="label rv">{E("Společná práce","Working together")}</p><h2 className="h-display h2 rv d1" style={{marginTop:12}}>{L("Co může setkání obsahovat","What a session may include")}</h2></div><p className="page-intro rv d1">{E("Většinu času se hýbeme. Ne všechno ale patří do každého setkání. Vybíráme jen to, co slouží aktuálnímu cíli.","Most of the time we move. Not everything belongs in every session. We choose only what serves the current goal.")}</p></div>
+          <div className="section-head"><div><p className="label rv">{E("Společná práce","Working together")}</p><h2 className="h-display h2 rv d1" style={{marginTop:12}}>{L(...approved.PagePraxe[17])}</h2></div><p className="page-intro rv d1"><PracticeSessionIntro lang={lang}/></p></div>
           <p className="scan-line rv">{E("DOVEDNOST · SÍLA · ROZSAH · POZORNOST","SKILL · STRENGTH · RANGE · ATTENTION")}</p>
-          <div className="editorial-list" style={{marginTop:22}}>{session.map((x:any)=><article className="editorial-row rv" key={x[0]}><span className="num">{x[0]}</span><h3>{L(x[1],x[3])}</h3><p>{E(x[2],x[4])}</p></article>)}</div>
+          <div className="editorial-list" style={{marginTop:22}}>{session.map(x=><article className="editorial-row rv" key={x[0]}><span className="num">{x[0]}</span><h3>{L(x[1],x[3])}</h3><p><PracticeSessionText text={L(x[2],x[4])}/></p></article>)}</div>
+          <PracticeSessionClosing lang={lang}/>
         </div>
         <SecondaryIllustration src="/media/final-v9-13/pine-rings-720.webp"
           srcSet="/media/final-v9-13/pine-rings-360.webp 360w, /media/final-v9-13/pine-rings-540.webp 540w, /media/final-v9-13/pine-rings-720.webp 720w, /media/final-v9-13/pine-rings-998.webp 998w"
@@ -2914,8 +2908,8 @@ function PagePraxe({ lang }: any) {
       <div className="wrap reflection-block">
         <h2 id="reflection-heading" className="h-display h2 reflection-heading rv">{L("Reflexe","Reflection")}</h2>
         <div className="reflection-columns reflection-columns-v918">
-        <p className="reflection-lead rv d1">{L("Ne všechno, co se projeví v tréninku, vzniká v tréninku.","Not everything that shows up in training begins in training.")}</p>
-        <p className="body-txt reflection-body rv d2">{E("Spánek, práce, vztahy, stres i důvod, proč člověk trénuje, se promítají do toho, co tělo unese a jak se k praxi vrací. Reflexe pomáhá tyto souvislosti vidět a podle nich zvolit další krok.","Sleep, work, relationships, stress and the reason a person trains all affect what the body can carry and how they return to practice. Reflection helps make those connections visible and choose the next step accordingly.")}</p>
+        <p className="reflection-lead rv d1" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{L(...approved.PagePraxe[22])}</p>
+        <div className="body-txt reflection-body rv d2"><PracticeReflectionBody lang={lang}/></div>
         </div>
         <ReflectionStatement text={L("Praxe nezačíná v jiném životě. Začíná v tomhle.","Practice does not begin in another life. It begins in this one.")} />
       </div>
@@ -2925,12 +2919,27 @@ function PagePraxe({ lang }: any) {
       <SecondaryHomeInkEdge side="top" />
       <div className="wrap meaning-grid">
         <div className="rv"><TanmayCalligraphy /><div className="etymology"><strong className="etymology-term">tad</strong> · {L("„to“","“that”")}<br/><strong className="etymology-term">-maya</strong> · {L("„z toho utvořený, tím prostoupený“","“made of that, permeated by that”")}<br/>→ <strong className="etymology-term">tanmaya</strong></div></div>
-        <div className="meaning-copy"><p className="label rv">{E("Význam jména","The meaning of the name")}</p><h2 className="h-display h2 rv d1">{L("Nejde jen o praxi, kterou děláš.","It is not only about the practice you do.")}</h2><p className="body-txt rv d1">{E("Tanmay vychází ze sanskrtského tad, „to“, a přípony -maya, „z toho utvořený“ nebo „tím prostoupený“. Označuje stav, kdy je člověk v něčem zcela pohroužený, až se to stává součástí toho, kým je.","Tanmay comes from the Sanskrit tad, “that”, and the suffix -maya, “made of that” or “permeated by that”. It describes a state of being so fully absorbed in something that it becomes part of who you are.")}</p><DesktopMeaningMore lang={lang}><p className="body-txt rv d2">{E("V tradici, ze které osobně čerpám, se cesta nehledá mimo tělo ani mimo podmínky života. Tělo není jen nástroj praxe. Je součástí cesty samotné. To, co se objeví, nemusí stát mimo ni. Může se stát její součástí.","In the tradition I personally draw from, the path is not sought outside the body or outside the conditions of life. The body is not only a tool of practice. It is part of the path itself. What appears does not have to stand outside it. It can become part of the path.")}</p><p className="body-txt rv d2">{E("Je mi blízký obraz šípu, který po zásahu nezůstává vedle cíle, ale splyne s ním. To, čemu dáváš tělo, pozornost a čas, začne postupně utvářet, jak se hýbeš, vnímáš a žiješ. Proto tanmay practice není jen soubor tréninků, ale cesta od poznání k vlastní zkušenosti a od společného setkání k praxi, kterou dokážeš držet sám.","I am drawn to the image of an arrow that, once it strikes, does not remain beside the target but becomes one with it. What you give your body, attention and time to gradually shapes how you move, perceive and live. That is why tanmay practice is not just a collection of training sessions, but a path from understanding to lived experience and from shared sessions to a practice you can hold yourself.")}</p></DesktopMeaningMore><p className="meaning-path rv d3">{E("poznat → praktikovat → žít","understand → practise → live")}</p></div>
-        <p className="meaning-closing rv d2">{E("Jde o praxi, která utváří tebe.","It is about the practice that shapes you.")}</p>
+        <div className="meaning-copy">
+          <p className="label rv">{E(...approved.PagePraxe[27])}</p>
+          <h2 className="h-display h2 rv d1" style={lang==='cs' ? {textWrap:'balance'} : undefined}>{L(...approved.PagePraxe[28])}</h2>
+          <p className="body-txt rv d1">{E(...approved.PagePraxe[29])}</p>
+          <DesktopMeaningMore lang={lang}><PracticeMeaningDetails lang={lang}/></DesktopMeaningMore>
+          <p className="meaning-path rv d3">{E(...approved.PagePraxe[32])}</p>
+        </div>
+        <p className="meaning-closing rv d2">{E(...approved.PagePraxe[33])}</p>
       </div>
     </section>
 
-    <section className="site-earth contact-coda"><SecondaryHomeInkEdge side="bottom" /><div className="wrap"><h2 className="h-display h2 rv">{L("Praxe začíná konkrétním krokem.","Practice begins with a concrete step.")}</h2><p className="body-txt rv d1" style={{margin:"18px auto 0"}}>{E("Může jít o jedno setkání nebo delší vedení, osobně v Praze nebo online.","It can be one session or longer-term guidance, in person in Prague or online.")}</p><p className="rv d2" style={{marginTop:28}}><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div></section>
+    <section className="site-earth contact-coda">
+      <SecondaryHomeInkEdge side="bottom" />
+      <div className="wrap">
+        <h2 className="h-display h2 rv">{L(...approved.PagePraxe[34])}</h2>
+        <PracticeInvitation lang={lang}/>
+        <p className="rv d2" style={{marginTop:28}}>
+          <Go href={routePath("spoluprace",lang)} cs={approved.PagePraxe[36][0]} en={approved.PagePraxe[36][1]} />
+        </p>
+      </div>
+    </section>
   </div>;
 }
 
@@ -2976,23 +2985,23 @@ function AboutNaturePhoto() {
   </figure>;
 }
 
-function StoryIntroText({text}:{text:string}) {return <>{text.split(/(držet sám|sustain on their own)/).map((part,i)=>/^(držet sám|sustain on their own)$/.test(part)?<strong key={i}>{part}</strong>:part)}</>;}
 function PagePribeh({ lang }: any) {
+  const storyNote = L(...approved.PagePribeh[20]);
   const roots=[
-    ["01","Parkour a kalistenika","Parkour mě naučil hledat cestu. Kalistenika trpělivě stavět sílu a dovednost od základů.","Parkour and calisthenics","Parkour taught me to find a way through. Calisthenics taught me to build strength and skill patiently from the foundations."],
-    ["02","Jóga, meditace a buddhismus","Naučily mě pracovat s rovnováhou, dechem a pozorností. Vnímat, kdy tělo potřebuje úsilí a kdy prostor.","Yoga, meditation and Buddhism","They taught me to work with balance, breath and attention, and to notice when the body needs effort and when it needs space."],
+    ["01","Parkour a kalistenika","Parkour proměnil celé město v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě.","Parkour and calisthenics","Parkour taught me to find a way through. Calisthenics taught me to build strength and skill patiently from the foundations."],
+    ["02","Jóga, meditace a buddhismus","Hodně jsem se naučil pohybem. Překvapivě dost i ve chvílích, kdy jsem se ani nehnul. Naučily mě pracovat s rovnováhou, dechem a pozorností. Vnímat, kdy tělo potřebuje úsilí a kdy prostor.","Yoga, meditation and Buddhism","They taught me to work with balance, breath and attention, and to notice when the body needs effort and when it needs space."],
     ["03","Divoká příroda","Vrací mě k tomu, co se nedá urychlit ani plně kontrolovat. Tělo i praxe mají svůj rytmus a reagují na skutečné podmínky.","Wild nature","It returns me to what cannot be hurried or fully controlled. The body and practice have their own rhythm and respond to real conditions."],
   ];
   const approach=[
-    ["01","Výkon není celý obraz","Zajímá mě nejen to, co člověk zvládne, ale také za jakých podmínek, s jakým úsilím a jak na to tělo reaguje.","Performance is not the whole picture","I care not only about what a person can do, but under what conditions, with how much effort, and how the body responds."],
-    ["02","Plán musí potkat skutečný den","Plán nevnímám jako neměnný předpis. Má dávat směr a zároveň reagovat na to, co se skutečně děje.","A plan has to meet the real day","I do not see a plan as a fixed prescription. It should give direction while responding to what is actually happening."],
-    ["03","Praxe má být vlastní","Nechci, aby člověk jen plnil moje pokyny. Chci, aby rozuměl svému tréninku a dokázal svou praxi držet sám.","Practice should become your own","I do not want someone to simply follow my instructions. I want them to understand their training and be able to hold their practice themselves."],
+    ["01","Kdy se z „aspoň“ stalo „jen“?","Až mi řekneš, že dáš jen jeden shyb, připomenu ti, jak moc sis přála udělat aspoň jeden klik.","Performance is not the whole picture","I care not only about what a person can do, but under what conditions, with how much effort, and how the body responds."],
+    ["02","Jak se máš?","Klidně přeskoč to zdvořilé „dobře“. Podle tvé odpovědi totiž občas přepíšu půlku tréninku.","A plan has to meet the real day","I do not see a plan as a fixed prescription. It should give direction while responding to what is actually happening."],
+    ["03","Těším se, až mi do toho začneš mluvit.","Třeba až mi uprostřed tréninku navrhneš, že bys jeden cvik vyměnila za jiný. A rovnou mi vysvětlíš proč.","Practice should become your own","I do not want someone to simply follow my instructions. I want them to understand their training and be able to hold their practice themselves."],
   ];
   return <div className="site-page" data-secondary-v6="" data-secondary-v8="" data-secondary-home-edges="">
     <header className="site-linen page-hero about-hero-v912b hero-unified">
       <div className="about-hero-scene"><AboutHeroMineral /><div className="wrap">
         <div className="page-hero-grid">
-          <div className="about-hero-copy"><p className="label rv">{E("O mně","About me")}</p><h1 className="h-display h1 rv d1">Kryštof Švec</h1><p className="lead rv d2"><StoryIntroText text={L("Jsem osobní trenér v Praze. Síla, kalistenika a schopnost dobře ovládat vlastní tělo a mysl tvoří základ mé práce. Nejvíc mě ale zajímá, jak z jednotlivých tréninků vzniká praxe, kterou člověk dokáže držet sám.","I am a personal trainer in Prague. Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can sustain on their own.")}/></p><p className="act rv d3"><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div>
+          <div className="about-hero-copy"><p className="label rv">{E("O mně","About me")}</p><h1 className="h-display h1 rv d1">Kryštof Švec</h1><p className="lead rv d2"><StoryIntroText lang={lang}/></p><p className="act rv d3"><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div>
           <AboutHeroPortrait />
         </div>
       </div><SecondaryMaterialMask src="/media/refine-v9-14/home-paper-top.png" className="about-hero-foreground-v912b" /></div><div className="about-hero-proof-v912b"><div className="wrap">
@@ -3010,22 +3019,32 @@ function PagePribeh({ lang }: any) {
     <section className="site-linen page-section"><div className="wrap"><div className="section-head section-head--split about-section-head-v918" data-about-heading="roots">
           <p className="label rv">{L("Kořeny","Roots")}</p>
           <h2 className="h-display h2 rv d1">{L("Co mě formovalo","What shaped me")}</h2>
-          <p className="page-intro rv d1">{E("Moje práce nevychází z jedné metody. Vznikala mezi pohybem, pozorností a časem stráveným venku.","My work does not come from a single method. It formed between movement, attention and time spent outdoors.")}</p>
+          <p className="page-intro rv d1">{E("Co mají společného stojka, meditace a chůze po padlém kmeni? Při všech třech se hodí mít hlavu tam, kde máš tělo.","My work does not come from a single method. It formed between movement, attention and time spent outdoors.")}</p>
         </div><div className="editorial-list">{roots.map((x:any)=><article className="editorial-row rv" key={x[0]}><span className="num">{x[0]}</span><h3>{L(x[1],x[3])}</h3><p>{E(x[2],x[4])}</p></article>)}</div></div></section>
 
-    <section className="site-ink page-section story-return"><SecondaryHomeInkEdge side="top" /><div className="wrap"><div className="section-head"><p className="label rv">{E("Pád · sestup · návrat","Fall · descent · return")}</p><h2 className="h-display h2 rv d1">{L("Když tělo i život přestaly být samozřejmostí","When body and life stopped being something I could take for granted")}</h2><p className="page-intro rv d1">{E("Návrat neznamenal pokračovat tam, kde jsem skončil. Znamenal znovu se učit, co tělo unese, čemu můžu věřit a o co se dá opřít, když výkon ani jistota nejsou k dispozici.","Returning did not mean continuing where I had left off. It meant learning again what my body could carry, what I could trust, and what remained to lean on when performance and certainty were gone.")}</p></div><DesktopStory lang={lang}><article className="story-beat rv"><SecondaryStoryPoint /><span className="num">01</span><h3>{L("Pád","The fall")}</h3><p>{E("Pohyb, fyzická kapacita a disciplína byly dlouho tím, o co jsem se opíral. Těžká nehoda a následné kóma ten život během jediného okamžiku přerušily.","Movement, physical capacity and discipline were what I relied on for a long time. A serious accident and the coma that followed interrupted that life in a single moment.")}</p></article><article className="story-beat rv d1"><SecondaryStoryPoint /><span className="num">02</span><h3>{L("Sestup","The descent")}</h3><p>{E("Návrat trval dva roky. Po nehodě jsem ztratil kontrolu nad vlastním tělem, rok strávil na vozíku a dlouhé měsíce se zotavoval po operacích. Změnilo se nejen to, co tělo dokázalo, ale i to, jak jsem vnímal sám sebe. Učil jsem se znovu rozpoznat, co je možné, co už je příliš a co zůstává, když výkon zmizí.","The return took two years. After the accident I lost control of my own body, spent a year in a wheelchair and long months recovering from operations. What changed was not only what my body could do, but also how I saw myself. I had to learn again what was possible, what was too much, and what remained when performance disappeared.")}</p></article><article className="story-beat rv d2"><SecondaryStoryPoint /><span className="num">03</span><h3>{L("Návrat","The return")}</h3><p>{E("Nevrátil jsem se do stejného těla ani ke stejnému pohledu na trénink. Začal jsem víc vnímat kapacitu, podmínky a malé kroky, které se dají skutečně opakovat. Tělo se z nástroje výkonu stalo učitelem.","I did not return to the same body or the same view of training. I became more attentive to capacity, conditions and small steps that can actually be repeated. The body changed from a tool of performance into a teacher.")}</p></article></DesktopStory><p className="stance-line rv" style={{marginTop:"clamp(30px,4vw,48px)"}}>{E("Nehoda není moje kvalifikace. Vysvětluje, proč tuhle práci beru vážně.","The accident is not my qualification. It explains why I take this work seriously.")}</p></div></section>
+    <section className="site-ink page-section story-return"><SecondaryHomeInkEdge side="top" /><div className="wrap"><div className="section-head"><p className="label rv">{E("Pád · sestup · návrat","Fall · descent · return")}</p><h2 className="h-display h2 rv d1">{L(...approved.PagePribeh[12])}</h2>
+      {L(...approved.PagePribeh[13]).split("\n\n").map(paragraph => (
+        <p className="page-intro rv d1" key={paragraph}>{emphasizeCopy(paragraph)}</p>
+      ))}
+    </div><DesktopStory lang={lang}><article className="story-beat rv"><SecondaryStoryPoint /><span className="num">01</span><h3>{L("Pád","The fall")}</h3>{L(...approved.PagePribeh[15]).split("\n\n").map(paragraph => (
+        <p key={paragraph}>{emphasizeCopy(paragraph)}</p>
+      ))}</article><article className="story-beat rv d1"><SecondaryStoryPoint /><span className="num">02</span><h3>{L("Sestup","The descent")}</h3>{L(...approved.PagePribeh[17]).split("\n\n").map(paragraph => (
+        <p key={paragraph}>{emphasizeCopy(paragraph)}</p>
+      ))}</article><article className="story-beat rv d2"><SecondaryStoryPoint /><span className="num">03</span><h3>{L("Návrat","The return")}</h3>{L(...approved.PagePribeh[19]).split("\n\n").map(paragraph => (
+        <p key={paragraph}>{emphasizeCopy(paragraph)}</p>
+      ))}</article></DesktopStory>{storyNote && <p className="stance-line rv" style={{marginTop:"clamp(30px,4vw,48px)"}}>{emphasizeCopy(storyNote)}</p>}</div></section>
 
-    <section className="site-linen page-section about-approach-section-v919"><SecondaryHomeInkEdge side="bottom" /><div className="wrap secondary-illustrated about-approach about-approach-v912d"><h2 className="h-display h2 rv">{L("Co si z toho nesu do praxe","What I carry from it into my work")}</h2><div className="editorial-list">{approach.map((x:any)=><article className="editorial-row rv" key={x[0]}><span className="num">{x[0]}</span><h3>{L(x[1],x[3])}</h3><p>{E(x[2],x[4])}</p></article>)}</div>
+    <section className="site-linen page-section about-approach-section-v919"><SecondaryHomeInkEdge side="bottom" /><div className="wrap secondary-illustrated about-approach about-approach-v912d"><h2 className="h-display h2 rv">{L(...approved.PagePribeh[21])}</h2><div className="editorial-list">{approach.map((x:any)=><article className="editorial-row rv" key={x[0]}><span className="num">{x[0]}</span><h3>{L(x[1],x[3])}</h3><p>{E(x[2],x[4])}</p></article>)}</div>
       <AboutNaturePhoto />
     </div></section>
 
     <section id="vzdelani" className="site-linen page-section about-education-v919"><div className="wrap"><div className="section-head section-head--split about-section-head-v918" data-about-heading="education">
           <p className="label rv">{L("Odborné zázemí","Professional background")}</p>
-          <h2 className="h-display h2 rv d1">{L("Vlastní zkušenost je důležitá. Sama ale nestačí.","Personal experience matters. On its own, it is not enough.")}</h2>
-          <p className="page-intro rv d1">{E("Proto svou práci opírám také o profesní kvalifikaci a další vzdělání v tréninku, józe a psychologii.","That is why I also ground my work in professional qualifications and further education in training, yoga and psychology.")}</p>
+          <h2 className="h-display h2 rv d1">{L(...approved.PagePribeh[23])}</h2>
+          <p className="page-intro rv d1">{E(...approved.PagePribeh[24])}</p>
         </div><EducationList lang={lang}/></div></section>
 
-    <section className="site-earth contact-coda"><div className="material-edge material-edge--linen" aria-hidden="true"/><div className="wrap"><h2 className="h-display h2 rv">{L("Co nabízím dnes","What I offer today")}</h2><p className="body-txt rv d1" style={{margin:"18px auto 0"}}>{E("Chceš zesílit, zpevnit se a přestat začínat od pondělí? Začni prvním tréninkem v Praze nebo online. Dostaneš plán na míru a vedení, které se přizpůsobí tvému týdnu.","Want to get stronger, feel firmer and stop starting again every Monday? Start with a session in Prague or online. Get a plan tailored to you and guidance that fits your week.")}</p><p className="rv d2" style={{marginTop:28}}><Go href={routePath("spoluprace",lang)} cs="Možnosti spolupráce" en="Ways to work together" /></p></div></section>
+    <section className="site-earth contact-coda"><div className="material-edge material-edge--linen" aria-hidden="true"/><div className="wrap"><h2 className="h-display h2 rv">{L(...approved.PagePribeh[34])}</h2><p className="body-txt rv d1" style={{margin:"18px auto 0"}}>{E(...approved.PagePribeh[35])}</p><p className="rv d2" style={{marginTop:28}}><Go href={routePath("spoluprace",lang)} cs={approved.PagePribeh[36][0]} en={approved.PagePribeh[36][1]} /></p></div></section>
   </div>;
 }
 
@@ -3297,15 +3316,16 @@ function OpeningPreview({ lang, work=false }: any) {
           <h1 className="h-display h1 rv d1">
             {work ? L('Spolupráce','Work with me') : 'Kryštof Švec'}
           </h1>
-          <p className="kicker label rv">{c(work?p.workTitle:p.homeKicker)}</p>
+          <p className="kicker label rv" style={work && lang === "cs" ? { whiteSpace: "pre-line" } : undefined}>{c(work?p.workTitle:p.homeKicker)}</p>
           {!work && <p className="responsive-opening-statement rv d2">{c(p.homeTitle).split('\n').map(line=><span key={line}>{line}</span>)}</p>}
           {work && <p className="responsive-opening-values rv d2"><span>{L('Jistota v těle','Confidence in the body')}</span><span>{L('Radost v srdci','Joy in the heart')}</span><span>{L('Pohyb v životě','Movement in life')}</span></p>}
           <p className="body-txt rv d2">{c(work?p.workLead:p.homeLead)}</p>
           <p className="small rv d3">{c(work ? p.workKicker : p.micro)}</p>
-          <div className="opening-actions rv d3">
+          <div className="opening-actions rv d3" style={!work && c(p.homeCtaNote) ? {width:"fit-content", flexDirection:"column"} : undefined}>
             <a className="responsive-opening-action" href={work ? "#co-dostanes" : "#rezervace"}>
-              {work ? L("Co dostaneš", "What you get") : c(p.cta)}<span aria-hidden="true">↓</span>
+              {work ? L("Co dostaneš", "What you get") : c(p.homeCta)}<span aria-hidden="true">↓</span>
             </a>
+            {!work && c(p.homeCtaNote) && <small>{c(p.homeCtaNote)}</small>}
             {work && <a className="price-jump" href="#cenik">{L("Ceník", "Prices")}</a>}
           </div>
         </div>
@@ -3341,8 +3361,11 @@ function HomeAudiencePreview({ lang }: any) {
   return <section className="sec sec--edged who" aria-labelledby="h-audience">
  <div className="strata strata--ink strata--hero" aria-hidden="true"/><TerrainCurrent/>
  <div className="wrap grid"><div className="prose"><h2 className="h-display h2 rv" id="h-audience">{c(p.audienceTitle)}</h2>
- <div className="rv d1" style={{marginTop:18}}><PreviewWants lang={lang}/><h3 className="responsive-audience-missing">{L('Co ti chybí','What’s missing')}</h3><p className="body-txt">{c(p.audienceClose)}</p>
- <div className="responsive-audience-action"><Go href="#rezervace" cs="Chci plán přesně pro mě" en="I want a plan made for me"/></div></div></div><SaltoField/></div></section>;
+ <div className="rv d1" style={{marginTop:18}}><PreviewWants lang={lang}/><h3 className="responsive-audience-missing">{c(p.audienceCloseTitle)}</h3><p className="body-txt">{c(p.audienceClose)}</p>
+ <div className="responsive-audience-action" style={c(p.homeCtaNote) ? {width:"fit-content", textAlign:"center"} : undefined}>
+   <Go href="#rezervace" cs={p.homeCta[0]} en="I want a plan made for me"/>
+   {c(p.homeCtaNote) && <small style={{display:"block", marginTop:6}}>{c(p.homeCtaNote)}</small>}
+ </div></div></div><SaltoField/></div></section>;
 }
 
 function HomeWorkPreview({ lang }: any) {
@@ -3357,7 +3380,7 @@ function HomeCollabPreview({ lang }: any) {
 
 function HomeBookingPreview({ lang, collaboration=false }: any) {
   const c=(pair:readonly string[])=>previewText(pair,lang);
-  return <section className={collaboration?"site-linen contact-coda":"home-booking"} id={collaboration?"kontakt":"rezervace"} aria-labelledby="h-booking"><div className="wrap"><div className="booking-inner"><p className="booking-kicker label rv">{L("První krok","First step")}</p><h2 className="h-display h2 rv d1" id="h-booking">{c(p.closingTitle)}</h2><p className="booking-lead rv d2">{c(p.closingLead)}</p><div className="booking-actions rv d3"><div><a className="contact-action contact-action--primary" href={previewWhatsApp(lang,true)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/><span>{c(p.firstCta)}</span></a></div><a className="contact-action" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>{c(p.cta)}</a><a className="contact-action" href={previewMail(lang)}><IconMail/>{L("Napsat e-mail","Send an email")}</a></div>{collaboration&&<a href={IG_URL} target="_blank" rel="noopener noreferrer">Instagram</a>}</div></div></section>;
+  return <section className={collaboration?"site-linen contact-coda":"home-booking"} id={collaboration?"kontakt":"rezervace"} aria-labelledby="h-booking"><div className="wrap"><div className="booking-inner"><p className="booking-kicker label rv">{L("První krok","First step")}</p><h2 className="h-display h2 rv d1" id="h-booking">{c(p.closingTitle)}</h2><p className="booking-lead rv d2">{c(collaboration ? p.workClosingLead : p.closingLead)}</p><div className="booking-actions rv d3"><div><a className="contact-action contact-action--primary" href={previewWhatsApp(lang,true)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/><span>{c(p.firstCta)}</span></a></div><a className="contact-action" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>{c(p.closingCallCta)}</a><a className="contact-action" href={previewMail(lang)}><IconMail/>{c(p.closingEmailCta)}</a></div>{collaboration&&<a href={IG_URL} target="_blank" rel="noopener noreferrer">Instagram</a>}</div></div></section>;
 }
 
 function PageHomePreview({ lang }: any) {

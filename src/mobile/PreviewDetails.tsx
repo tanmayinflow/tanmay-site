@@ -1,27 +1,85 @@
-import { previewCopy, previewText } from '../preview-copy';
+import { previewCopy, previewText, previewWhatsApp } from '../preview-copy';
 import { useRef } from 'react';
 import { useProcessConnectors } from './PreviewMotion';
 import { PreviewProcessRoad } from './PreviewProcessRoad';
 
 // Owner's latest mobile wording; the desktop proposal keeps its reviewed copy.
 export const mobilePreviewCopy={...previewCopy,
- oldTitle:['Stará cesta, nebo nová praxe?','The old way, or a new practice?'],
+ clientStripCs: {
+   title: 'Už spolu trénujeme?',
+   text: 'Tvůj plán, termíny a pokroky na jednom místě.',
+   action: 'Vstoupit do aplikace',
+ },
+ oldTitle:['Jak se může změnit tvůj vztah k pohybu?','The old way, or a new practice?'],
  bio:previewCopy.bio.map(text=>text.replace(' a jasná priorita','').replace(' and a clear priority','')),
  cheer:previewCopy.cheer.map(text=>text.replace('roztleskávač a rovnocenný přítel','roztleskávač, průvodce a rovnocenný přítel').replace('cheerleader and a friend on equal terms','cheerleader, guide and a friend on equal terms').replace('hecuju tě','povzbuzuju').replace('push you on','encourage you')),
- destination:['Silnější a lehčí tělo, které se ti líbí. Energie na celý den. Sebevědomí a klid ve svém těle. Pohyb, na který se těšíš.','A stronger, lighter body you like. Energy for the whole day. Confidence and calm in your own body. Movement you look forward to.'],
- needsClose:['Ten rozdíl překonáme spolu.\nKrok za krokem.','We will overcome the gap together.\nStep by step.'],
- forItems:previewCopy.forItems.map(pair=>pair.map(text=>{const sentence=text.replace('máš málo času, protože práce a rodina,','máš málo času kvůli práci a rodině.').replace('v síle,','v síle a bez bolesti.').replace('many strong years ahead,','many strong, pain-free years ahead.').replace(/[,.;]$/,'.');return sentence.charAt(0).toUpperCase()+sentence.slice(1);})),
+ destination:[previewCopy.destination[0],'A stronger, lighter body you like. Energy for the whole day. Confidence and calm in your own body. Movement you look forward to.'],
+ needsClose:[previewCopy.needsClose[0],'We will overcome the gap together.\nStep by step.'],
+ forItems:previewCopy.forItems.map(([cs,en])=>{
+   const sentence=en.replace('many strong years ahead,','many strong, pain-free years ahead.').replace(/[,.;]$/,'.');
+   return [cs,sentence.charAt(0).toUpperCase()+sentence.slice(1)];
+ }),
  notFor:['Není to pro tebe, když hledáš rychlé zázraky za týden.','This is not for you if you are looking for quick miracles in a week.'],
- qualification:['Moje celé akreditované vzdělání a osobní příběh','My full accredited education and personal story'],
+ qualification:['Můj příběh a vzdělání','My full accredited education and personal story'],
+ workClosingLead:['Třeba první muscle-up. Nebo se na cvičení zase těšit. Na první hodině v Praze nebo online společně zjistíme, kde začít.',previewCopy.closingLead[1]],
  firstCta:['Chci první trénink','I want my first session'],
- week:previewCopy.week.map(text=>text.replace('20 minut','30 minut').replace('20 minutes','30 minutes').replace('Neděle','Průběžně').replace('Sunday','Throughout the week')),
- why:['Proč 4 týdny? Začne tě to bavit a uvidíš, že plán drží i v horším týdnu.','Why 4 weeks? You will start enjoying it and see that the plan holds up even during a difficult week.'],
+ closingCallCta:['Hovor zdarma · 20 min',previewCopy.cta[1]],
+ closingEmailCta:['Napiš e-mail','Send an email'],
 };
 
-export function PriceNote({lang}:{lang:string}) {
- return <p className="small">{previewText(previewCopy.priceSmall,lang)}{' '}
-  <a className="price-jump" href="#cenik">{lang==='en'?'Full price list':'Celý ceník'}</a>
- </p>;
+export function StartReason({ lang }: { lang: string }) {
+  const reason = previewCopy.why[lang === 'en' ? 1 : 0];
+  if (typeof reason === 'string') return <>{reason}</>;
+  return <><strong>{reason.question}</strong><br/>{reason.answer}</>;
+}
+
+export function TrainingWeek({ lang }: { lang: string }) {
+  const title = previewText(previewCopy.weekTitle, lang);
+  const week = previewCopy.week[lang === 'en' ? 1 : 0];
+  if (typeof week === 'string') {
+    return <>
+      <h3>{title.split(/(\([^)]*\))/).map((part, index) => part.startsWith('(')
+        ? <span className="preview-week-example" key={index}>{part}</span> : part)}</h3>
+      <p>{week}</p>
+    </>;
+  }
+  return <>
+    <h3 style={{ marginBottom: '0.35em', textWrap: 'balance' }}>{title}</h3>
+    <p style={{ textWrap: 'balance' }}><strong>{week.summary}</strong></p>
+    {week.paragraphs.map(([day, text]) => (
+      <p key={day} style={{ marginTop: '0.85em' }}><strong>{day}</strong>{' '}{text}</p>
+    ))}
+  </>;
+}
+
+export function CoachBio({ lang, className }: { lang: string; className: string }) {
+  const text = previewText(mobilePreviewCopy.bio, lang);
+  return text.split('\n\n').map((paragraph, index) => (
+    <p key={paragraph} className={className} style={index ? { marginTop: '0.85em' } : undefined}>
+      {paragraph}
+    </p>
+  ));
+}
+
+export function StartPrice({ lang, mobile = false }: { lang: string; mobile?: boolean }) {
+  const en = lang === 'en';
+  const c = (pair: readonly string[]) => previewText(pair, lang);
+  const call = previewWhatsApp(lang);
+  return <div className={mobile ? 'preview-work-price' : 'responsive-work-price'}>
+    <p><strong className={en ? undefined : 'start-total'}>{c(previewCopy.price)}</strong></p>
+    <p className="small">{c(previewCopy.priceSmall)}{en ? ' ' : <br/>}
+      <a className="price-jump" href="#cenik">{en ? 'Full price list' : 'Celý ceník'}</a>
+    </p>
+    <a className={mobile ? 'preview-work-button' : 'responsive-work-button'} href={previewWhatsApp(lang, true)} target="_blank" rel="noopener noreferrer">{c(mobilePreviewCopy.firstCta)}</a>
+    {en ? (
+      <a className={mobile ? 'm-text-link release-consultation' : 'release-consultation'} href={call} target="_blank" rel="noopener noreferrer">Still unsure? Book 20 free minutes.</a>
+    ) : <>
+      <p className="small start-message">Stačí mi napsat na WhatsApp.</p>
+      <p className="small start-call">Nebo si nejdřív zavoláme.<br/>
+        <a href={call} target="_blank" rel="noopener noreferrer">20 minut zdarma a nezávazně.</a>
+      </p>
+    </>}
+  </div>;
 }
 
 export function PreviewCurveArrow({className='',connector=false}:{className?:string;connector?:boolean}) {

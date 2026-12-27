@@ -3,8 +3,8 @@ import { useResponsiveCycleMotion } from './useResponsiveCycleMotion';
 import CollaborationCycle from '../components/CollaborationCycle';
 import { copy } from '../mobile/MobileElements';
 import { RichText } from '../mobile/MobileRichText';
-import { PriceNote, mobilePreviewCopy as p } from '../mobile/PreviewDetails';
-import { previewText, previewWhatsApp } from '../preview-copy';
+import { StartPrice, StartReason, TrainingWeek, mobilePreviewCopy as p } from '../mobile/PreviewDetails';
+import { previewText } from '../preview-copy';
 import './responsive-work-story.css';
 import './responsive-work-flow.css';
 
@@ -23,9 +23,9 @@ export function ResponsiveWorkNeeds({ lang }: { lang: string }) {
     <section className="site-linen responsive-work-needs" id="potreby" aria-labelledby="responsive-work-needs-title"><div className="wrap">
       <h2 className="h-display h2" id="responsive-work-needs-title">{c(p.needsTitle)}</h2>
       <div className="responsive-work-journey">
-        <div><h3>{lang === 'en' ? 'Now' : 'Teď'}</h3><p>{c(p.now)}</p></div>
+        <div><h3>{c(p.nowTitle)}</h3><p>{c(p.now)}</p></div>
         <JourneyArrow/>
-        <div className="responsive-work-destination"><h3>{lang === 'en' ? 'Where you want to be' : 'Kam chceš'}</h3><p>{c(p.destination)}</p></div>
+        <div className="responsive-work-destination"><h3>{c(p.destinationTitle)}</h3><p>{c(p.destination)}</p></div>
       </div>
       <h3 className="responsive-work-barriers-title">{c(p.barriersTitle)}</h3>
       <div className="responsive-work-barriers">{p.barriers.map(([title, body]) => <article key={title[0]}><h3>{c(title)}</h3><p><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.5"/></svg><span>{c(body)}</span></p></article>)}</div>
@@ -33,7 +33,11 @@ export function ResponsiveWorkNeeds({ lang }: { lang: string }) {
     </div></section>
     <section className="site-linen responsive-work-fit" id="zkusenost" aria-labelledby="responsive-work-fit-title"><div className="wrap">
       <h2 className="h-display h2" id="responsive-work-fit-title">{c(p.forTitle)}</h2>
-      <div><ul>{p.forItems.map(item => <li key={item[0]}>{c(item)}</li>)}</ul><p><strong>{c(p.forClose)}</strong></p></div>
+      <div>
+        <ul>{p.forItems.map(item => <li key={item[0]}>{c(item)}</li>)}</ul>
+        {c(p.forReply) && <p>{c(p.forReply)}</p>}
+        <p><strong>{c(p.forClose)}</strong></p>
+      </div>
     </div></section>
   </>;
 }
@@ -56,7 +60,7 @@ export function ResponsiveWorkOffer({ lang }: { lang: string }) {
   return <section className="responsive-work-offer" id="co-dostanes" aria-labelledby="responsive-work-offer-title"><div className="wrap">
     <header className="responsive-work-offer-heading"><h2 className="h-display h2" id="responsive-work-offer-title">{c(p.startLabel)}</h2><p>{c(p.startTitle)}</p></header>
     <div className="responsive-work-inclusions">{p.startItems.map(([title, body], index) => <article key={title[0]}><h3>{c(title)}</h3><p>{c(body)}</p>{index < p.startItems.length - 1 && <Curve className={index % 2 ? 'is-mirrored' : ''}/>}</article>)}</div>
-    <div className="responsive-work-week"><div><h3>{c(p.weekTitle).split(/(\([^)]*\))/).map((part, index) => part.startsWith('(') ? <span className="preview-week-example" key={index}>{part}</span> : part)}</h3><p>{c(p.week)}</p></div><ResponsiveWorkCycle lang={lang}/></div>
-    <div className="responsive-work-decision"><p className="responsive-work-reason">{c(p.why)}</p><div className="responsive-work-price"><p><strong>{c(p.price)}</strong></p><PriceNote lang={lang}/><a className="responsive-work-button" href={previewWhatsApp(lang, true)} target="_blank" rel="noopener noreferrer">{c(p.firstCta)}</a><a className="release-consultation" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{lang === 'en' ? 'Still unsure? Book 15 free minutes.' : 'Ještě váháš? Domluv si 15 minut zdarma.'}</a></div></div>
+    <div className="responsive-work-week"><div><TrainingWeek lang={lang}/></div><ResponsiveWorkCycle lang={lang}/></div>
+    <div className="responsive-work-decision"><p className="responsive-work-reason"><StartReason lang={lang}/></p><StartPrice lang={lang}/></div>
   </div></section>;
 }

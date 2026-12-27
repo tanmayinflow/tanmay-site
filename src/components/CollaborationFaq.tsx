@@ -1,4 +1,4 @@
-import { previewCopy as p, previewText, previewWhatsApp, previewMail } from "../preview-copy";
+import { previewCopy as p, previewText, previewWhatsApp, previewFaq } from "../preview-copy";
 import { TRAINING_PRICES, formatTrainingPrice, type PricingLanguage } from './collaboration-pricing.data';
 import './collaboration-faq.css';
 
@@ -10,7 +10,7 @@ export default function CollaborationFaq({ lang = 'cs', preview = false }: { lan
   const language: PricingLanguage = lang === 'en' ? 'en' : 'cs';
   const t = (cs:string,en:string) => language === 'cs' ? cs : en;
   const single = TRAINING_PRICES.find(x => x.id === 'individual-single')!;
-  const questions = preview ? p.faq.map(q=>[q.id,previewText(q.question,lang),previewText(q.answer,lang)]) : [
+  const questions = preview ? previewFaq(lang).map(q=>[q.id,previewText(q.question,lang),previewText(q.answer,lang)]) : [
     ['experience', t('Potřebuji zkušenosti?','Do I need experience?'), t('Ne. První setkání slouží i k tomu, abychom zjistili, kde právě jsi a co má smysl jako první.','No. The first session also helps us see where you are now and what makes sense as a first step.')],
     ['place', t('Kde probíhají osobní tréninky?','Where do in-person sessions take place?'), t('V Praze, uvnitř nebo venku podle toho, na čem pracujeme. Konkrétní místo domluvíme před prvním setkáním.','In Prague, indoors or outdoors depending on what we are working on. We agree the exact place before the first session.')],
     ['frequency', t('Jak často se budeme vídat?','How often will we meet?'), t('Frekvence není předem daná. U delší spolupráce ji nastavíme podle cíle, tvého týdne a toho, co budeš dělat mezi setkáními.','The frequency is not fixed in advance. In longer-term work we set it according to the goal, your week and what you will do between sessions.')],

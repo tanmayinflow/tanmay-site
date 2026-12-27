@@ -1,6 +1,6 @@
 import { previewText } from '../preview-copy';
 import { routePath } from '../site.js';
-import { mobilePreviewCopy } from '../mobile/PreviewDetails';
+import { CoachBio, mobilePreviewCopy } from '../mobile/PreviewDetails';
 import { MobileVajra } from '../mobile/MobileVajra';
 
 type ResponsiveHomeAboutProps = { lang: string; work?: boolean };
@@ -24,7 +24,7 @@ export function ResponsiveHomeAbout({ lang, work = false }: ResponsiveHomeAboutP
         <h2 className="h-display h2" id={titleId}>{c(mobilePreviewCopy.aboutTitle)}</h2>
         <p className="responsive-home-about__cheer">{c(mobilePreviewCopy.cheer)}</p>
         <MobileVajra className="responsive-coach-vajra"/>
-        <p className="responsive-home-about__bio">{c(mobilePreviewCopy.bio)}</p>
+        <CoachBio lang={lang} className="responsive-home-about__bio"/>
         <a className="responsive-outline-action responsive-home-about__story" href={routePath('pribeh', lang)}>{c(mobilePreviewCopy.qualification)}</a>
       </div>
     </div>

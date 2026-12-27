@@ -6,8 +6,16 @@ import { mobileText } from '../mobile/mobile-copy';
 import { bindPreviewRailSwipe } from '../mobile/preview-rail-swipe';
 import { createScrollLayoutScheduler, railProgress, type RailGestureAnchor } from '../mobile/scroll-layout-scheduler';
 
+export function StoryIntroText({lang,mobile=false}:{lang:string;mobile?:boolean}) {
+  if (lang === 'en') return <>{!mobile && 'I am a personal trainer in Prague. '}Strength, calisthenics and the ability to control your own body and mind form the foundation of my work. What interests me most, though, is how individual training sessions become a practice a person can <strong>sustain on their own</strong>.</>;
+  return <>
+    <strong style={{fontFamily:'var(--ff-body)'}}>Baví mě stát na rukou. Po roce na vozíku si ale o to víc vážím toho, že můžu stát na vlastních nohou.</strong>
+    <span style={{display:'block',marginTop:'0.8em'}}>Jsem osobní trenér v Praze a rád ti pomůžu objevit, co všechno tvoje tělo a mysl dokážou.</span>
+  </>;
+}
+
 export function PreviewComparisonKey({lang}:{lang:string}) {
- return <div className="preview-comparison-key"><span>✕ {lang==='en'?'Old way':'Stará cesta'}</span><strong>✓ {lang==='en'?'New practice':'Nová praxe'}</strong></div>;
+ return <div className="preview-comparison-key"><span>✕ {previewText(p.comparisonFrom,lang)}</span><strong>✓ {previewText(p.comparisonTo,lang)}</strong></div>;
 }
 export function PreviewComparison({lang,showKey=true}:{lang:string;showKey?:boolean}) {
  const c=(v:readonly string[])=>previewText(v,lang);
@@ -96,7 +104,7 @@ export function PreviewHandstand({lang}:{lang:string}) {
  const c=(v:readonly string[])=>previewText(v,lang);
  return <section className="preview-benefits preview-handstand" ref={root} aria-labelledby="preview-handstand-title"><div className="preview-benefits-pin" ref={pin}>
   <h2 id="preview-handstand-title">{c(mobilePreviewCopy.oldTitle)}</h2>
-  <div className="preview-benefits-window"><div className="preview-benefits-track preview-pairs" ref={track}>{p.oldWays.map((x,i)=><article key={i}><p className="preview-pair-old"><span className="preview-pair-label">✕ {lang==='en'?'Old way':'Stará cesta'}</span>{c(x[0])}</p><h3><span className="preview-pair-label">✓ {lang==='en'?'New practice':'Nová praxe'}</span>{c(x[1])}</h3></article>)}</div></div>
+  <div className="preview-benefits-window"><div className="preview-benefits-track preview-pairs" ref={track}>{p.oldWays.map((x,i)=><article key={i}><p className="preview-pair-old"><span className="preview-pair-label">✕ {c(p.comparisonFrom)}</span>{c(x[0])}</p><h3><span className="preview-pair-label">✓ {c(p.comparisonTo)}</span>{c(x[1])}</h3></article>)}</div></div>
   <div className="preview-handstand-photo"><Photo asset="earthField" alt="" className="preview-handstand-earth"/><Photo asset="handstand" alt={mobileText('handstandAlt',lang)} className="preview-handstand-person"/></div>
   <p className="preview-benefits-close">{c(p.oldClose)}</p>
  </div></section>;

@@ -16,6 +16,7 @@ export default function HomeReferences({ lang = "cs", preview = false }: { lang?
   const reviews = preview ? ['gledis-kmonickova','lucie-kanska','mariana-stojkovova','zuzana-hofman'].map(id => CLIENT_REVIEWS.find(r => r.id === id)!) : CLIENT_REVIEWS;
   const language: Lang = lang === "en" ? "en" : "cs";
   const tr = (cs: string, en: string) => language === "cs" ? cs : en;
+  const lead = preview ? previewText(p.reviewLead, lang) : "";
   const rail = useCircularRail(reviews.length);
   const { active, goTo } = rail;
   const [opened, setOpened] = useState<number | null>(null);
@@ -60,7 +61,7 @@ export default function HomeReferences({ lang = "cs", preview = false }: { lang?
         <header className="tmr-head">
           <div>
             <p className="label">{tr("Reference", "Experiences")}</p>
-            <h2 className="h-display h2" id="h-reviews">{preview ? previewText(p.reviewTitle,lang) : tr("Co říkají klienti", "What people say about the work")}</h2>{preview && <p className="body-txt">{previewText(p.reviewLead,lang)}</p>}
+            <h2 className="h-display h2" id="h-reviews">{preview ? previewText(p.reviewTitle,lang) : tr("Co říkají klienti", "What people say about the work")}</h2>{lead && <p className="body-txt">{lead}</p>}
           </div>
           <div className="tmr-controls" role="group" aria-label={tr("Posouvání recenzí", "Review navigation")}>
             <button className="tmr-arrow" type="button" aria-label={tr("Předchozí recenze", "Previous review")}
