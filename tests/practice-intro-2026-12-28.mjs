@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-// Czech Practice introduction and Three Anchors since the English release.
+// Czech Practice introduction, definition and Three Anchors since the English release.
 export const introChanges = {
   "src/mobile/approved-content.ts": {
     "edits": [
@@ -49,9 +49,17 @@ export const introChanges = {
       {
         "before": "<p className=\"m-page-lead\"><RichText>{c(14)}</RichText></p>",
         "after": "<div className=\"m-page-lead\"><PracticeAnchorText text={c(14)}/></div>"
+      },
+      {
+        "before": "const paragraphs = [6, 7].flatMap(index => copy('PagePraxe', index, lang).split('\\n\\n'));",
+        "after": "const blocks = lang === 'en' ? [6, 7] : [6];\n  const paragraphs = blocks.flatMap(index => copy('PagePraxe', index, lang).split('\\n\\n'));"
+      },
+      {
+        "before": "['Naštěstí se dá trénovat obojí.', 'I návraty chtějí praxi.']",
+        "after": "['Naštěstí se dá trénovat obojí.']"
       }
     ],
-    "sha": "c853d725ea2fbdaed10f32f8c9e1d8fd3cbde3d8b152583955e6e96c6f1849d8"
+    "sha": "dfb6d9bcb96727153d1d3ab175cae3df9e86dc1e23d667e096bc5d413c5af0e1"
   },
   "src/mobile/MobilePracticeAnchors.tsx": {
     "edits": [
