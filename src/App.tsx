@@ -2875,7 +2875,7 @@ function PagePraxe({ lang }: any) {
       <div className="wrap">
         <div className="section-head section-head--split">
           <div><p className="label rv">{E("Tři kotvy","Three anchors")}</p><h2 id="p-anchors" className="h-display h2 rv d1" style={{marginTop:12}}>{L("Tělo, praxe a divoká příroda","Body, practice and wild nature")}</h2></div>
-          <p className="page-intro rv d1">{E(...approved.PagePraxe[14])}</p>
+          <div className="page-intro rv d1"><PracticeAnchorText text={L(...approved.PagePraxe[14])}/></div>
         </div>
         <div className="practice-anchors-layout"><DesktopPracticeCopy lang={lang}>
           {anchors.map(a=><article className="anchor-light rv" key={a[0]}><div className="meta"><span className="num">{a[0]}</span><span className="role">{L(a[1],a[4])}</span><h3>{L(a[2],a[5])}</h3></div><PracticeAnchorText text={L(a[3],a[6])}/></article>)}

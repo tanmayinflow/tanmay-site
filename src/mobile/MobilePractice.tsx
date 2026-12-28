@@ -1,6 +1,6 @@
 import { TanmayCalligraphy } from '../components/FinalArtwork';
 import { emphasizeCopy } from '../components/content-emphasis';
-import MobilePracticeAnchors from './MobilePracticeAnchors';
+import MobilePracticeAnchors, { PracticeAnchorText } from './MobilePracticeAnchors';
 import ReflectionStatement from '../components/ReflectionStatement';
 import { routePath } from '../site.js';
 import { approvedLists } from './approved-content';
@@ -82,7 +82,7 @@ export default function MobilePractice({lang}:{lang:string}) {
       <PracticeDefinition lang={lang} mobile/>
     </Chapter>
     <Chapter title={c(13)} eyebrow={c(12)} className="m-anchors m-dark">
-      <p className="m-page-lead"><RichText>{c(14)}</RichText></p><MobilePracticeAnchors lang={lang} stance={c(15)}/>
+      <div className="m-page-lead"><PracticeAnchorText text={c(14)}/></div><MobilePracticeAnchors lang={lang} stance={c(15)}/>
     </Chapter>
     <Chapter title={c(17)} className="m-practice-session">
       <p><PracticeSessionIntro lang={lang}/></p><p className="m-eyebrow m-session-topics">{c(19)}</p>

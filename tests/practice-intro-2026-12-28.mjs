@@ -1,0 +1,81 @@
+import { createHash } from 'node:crypto';
+
+// Czech Practice introduction and Three Anchors since the English release.
+export const introChanges = {
+  "src/mobile/approved-content.ts": {
+    "edits": [
+      {
+        "before": "Tělo mě učí vnímat, co se děje. Praxe mi pomáhá rozhodnout se, co s tím. A divoká příroda mi pravidelně připomíná, že poslední slovo mít nemusím.",
+        "after": "Jak poznám, že v životě jdu svým směrem?\\n\\nVšímám si, jak se mi žije ve vlastním těle. Jak se se mnou žije druhým. A co po mně zůstává na místech, kterými procházím."
+      },
+      {
+        "before": "Schválně, o co se teď opíráš? Ještě před chvílí sis o svém těle četla. Teď ho vnímáš.\\n\\nSvůj dech i teplo vlastního těla máš pořád s sebou. Ať jsi kdekoliv, máš se k čemu vrátit.",
+        "after": "Skrze tělo poznávám svět a skrze svět poznávám sám sebe.\\n\\nUčím se mu důvěřovat a vnímat, co se skutečně děje.\\n\\nSvůj dech i teplo vlastního těla máš pořád s sebou. Ať jsi kdekoliv, máš se k čemu vrátit.\\n\\nNa čem jiném chceš stavět než na tom, co je ti nejblíž?"
+      },
+      {
+        "before": "Mezi „vím, co mi prospívá“ a „dělám to“ bývá někdy pěkný kus cesty.\\n\\nCo se naučíš na tréninku, si odnášíš do života. A co tě naučí život, přinášíš na další trénink.\\n\\nPo tomhle mostě se chodí oběma směry.",
+        "after": "Záměr své duše si můžu snadno splést s představou o tom, kým bych měl být.\\n\\nUčím se naslouchat moudrosti svého těla a vnímat, co je právě potřeba. Všímám si, jak se můj vnitřní svět odráží ve vztazích s druhými lidmi i s přírodou.\\n\\nPrávě tam se setkávám i s tím, co na sobě nevidím. Nebo vidět nechci.\\n\\nPraxe je pro mě vědomé rozhodnutí žít v souladu s tím, co postupně poznávám, a stát tak pevněji ve svém středu.\\n\\nKdybych se podíval na to, jak prožívám své obyčejné dny, poznal bych v nich život, po kterém v hloubi duše toužím?"
+      },
+      {
+        "before": "Tělo, praxe a divoká příroda mají společný střed.\\nPřítomnost. A v ní můžeš najít i ten svůj.",
+        "after": "Tělo, praxe a divoká příroda mají společný střed.\\nPřítomnost. Jedině tam můžeš poznat sám sebe."
+      },
+      {
+        "before": "Divoká příroda je pro mě tím nejstarším a nejčistším zrcadlem. Nic od tebe neočekává. O to jasněji v ní můžeš vidět, co všechno od sebe očekáváš ty.\\n\\nMožná právě proto se tak daleko od všeho dostaneš tak blízko k sobě.\\n\\nKdyž se zklidní hladina horského jezera, uvidíš v ní svou tvář.\\n\\nA co uvidíš, když se zklidníš ty?",
+        "after": "Říkám, že jdu do přírody. Jako bych z ní někdy odešel.\\n\\nKdyž se dívám na strom, ani mě nenapadne, že by ve svém věku měl být už o kus dál. U sebe mě to občas napadá.\\n\\nV divoké přírodě znovu poznávám něco, na co ve vlastním životě snadno zapomínám.\\n\\nŽe všechno má svůj čas. Růst, dozrávání, odpočinek i umírání.\\n\\nŽe nic netrvá věčně a nic nevzniká samo o sobě. I v půdě, ze které ten strom vyrůstá, je kus lesa, který tu byl dávno před ním.\\n\\nA když se takhle podívám sám na sebe, napadá mě…\\n\\nDíky komu a čemu všemu tady jsem? A čemu můžu dnes pomoct růst já?"
+      },
+      {
+        "before": "Naučit se stát na rukou chce praxi. Lehnout si na záda a chvíli odpočívat bez výčitek? Někdy ještě větší.",
+        "after": "Naučit se stát na rukou chce praxi. Občas jen tak odpočívat? Někdy ještě větší."
+      }
+    ],
+    "sha": "00f673b5beb3bc07f845641f7816205c652e5e5fb8f36d1932f89e555bfd5a60"
+  },
+  "src/App.tsx": {
+    "edits": [
+      {
+        "before": "<p className=\"page-intro rv d1\">{E(...approved.PagePraxe[14])}</p>",
+        "after": "<div className=\"page-intro rv d1\"><PracticeAnchorText text={L(...approved.PagePraxe[14])}/></div>"
+      }
+    ],
+    "sha": "0577787b760df43190f908d2c6b97006d930d203aed1cbb68388fc05c2936143"
+  },
+  "src/mobile/MobilePractice.tsx": {
+    "edits": [
+      {
+        "before": "import MobilePracticeAnchors from './MobilePracticeAnchors';",
+        "after": "import MobilePracticeAnchors, { PracticeAnchorText } from './MobilePracticeAnchors';"
+      },
+      {
+        "before": "<p className=\"m-page-lead\"><RichText>{c(14)}</RichText></p>",
+        "after": "<div className=\"m-page-lead\"><PracticeAnchorText text={c(14)}/></div>"
+      }
+    ],
+    "sha": "c853d725ea2fbdaed10f32f8c9e1d8fd3cbde3d8b152583955e6e96c6f1849d8"
+  },
+  "src/mobile/MobilePracticeAnchors.tsx": {
+    "edits": [
+      {
+        "before": "'Ať jsi kdekoliv, máš se k čemu vrátit.', ",
+        "after": "'Ať jsi kdekoliv, máš se k čemu vrátit.', 'Na čem jiném chceš stavět než na tom, co je ti nejblíž?',\r\n    "
+      },
+      {
+        "before": "'Po tomhle mostě se chodí oběma směry.', ",
+        "after": "'Kdybych se podíval na to, jak prožívám své obyčejné dny, poznal bych v nich život, po kterém v hloubi duše toužím?',\r\n    "
+      },
+      {
+        "before": "A co uvidíš, když se zklidníš ty?",
+        "after": "Díky komu a čemu všemu tady jsem? A čemu můžu dnes pomoct růst já?"
+      }
+    ],
+    "sha": "25b18d5660b00284f3c503e40831fec0113c20866d7eb84d6a2a6e1762e398b2"
+  }
+};
+
+export function restoreIntroIfCurrent(path, bytes) {
+  const change = introChanges[path];
+  if (!change || createHash('sha256').update(bytes).digest('hex') !== change.sha) return bytes;
+  let restored = bytes.toString('utf8');
+  for (const { before, after } of change.edits) restored = restored.replace(after, before);
+  return Buffer.from(restored);
+}

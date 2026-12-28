@@ -23,7 +23,9 @@ export function PracticePresence({text}: {text: string}) {
 
 export function PracticeAnchorText({text}: {text: string}) {
   const extraPhrases = [
-    'Ať jsi kdekoliv, máš se k čemu vrátit.', 'Po tomhle mostě se chodí oběma směry.', 'A co uvidíš, když se zklidníš ty?',
+    'Ať jsi kdekoliv, máš se k čemu vrátit.', 'Na čem jiném chceš stavět než na tom, co je ti nejblíž?',
+    'Kdybych se podíval na to, jak prožívám své obyčejné dny, poznal bych v nich život, po kterém v hloubi duše toužím?',
+    'Díky komu a čemu všemu tady jsem? A čemu můžu dnes pomoct růst já?',
     'Wherever you are, you have something to come back to.', 'You can cross this bridge both ways.', 'What do you see when you grow still?',
   ];
   return <>{text.split('\n\n').map((paragraph, index) => (

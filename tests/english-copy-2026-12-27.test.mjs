@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { digest, englishDelta, readCzechRelease, restoreEnglishIfCurrent } from './english-copy-2026-12-27.mjs';
+import { introChanges, restoreIntroIfCurrent } from './practice-intro-2026-12-28.mjs';
 
 const url = file => new URL('../' + file, import.meta.url);
-const source = path => readFileSync(url(path), 'utf8');
+const source = path => restoreIntroIfCurrent(path, readFileSync(url(path))).toString('utf8');
 const previous = path => readCzechRelease(url(path), 'utf8');
 function parseCopy(read) {
   return JSON.parse(read('src/preview-copy.ts').split('export const previewCopy = ')[1].split(' as const;')[0]);
@@ -17,10 +18,20 @@ const data = parseCopy(source);
 const pages = parsePage(source, 'approved');
 const lists = parsePage(source, 'approvedLists');
 
+test('only the reviewed Czech Practice introduction, Three Anchors and their presentation changed after the English release', () => {
+  for (const [path, change] of Object.entries(introChanges)) {
+    const bytes = readFileSync(url(path));
+    assert.equal(digest(bytes), change.sha, path);
+    for (const { after } of change.edits) assert.ok(bytes.includes(after), path);
+    const extra = Buffer.concat([bytes, Buffer.from('!')]);
+    assert.equal(restoreIntroIfCurrent(path, extra), extra);
+  }
+});
+
 test('localisation matches the reviewed changes and reconstructs the December 27 public release exactly', () => {
   assert.equal(englishDelta.baseline, 'ef40a690920c090ee7d891c6ec5324cf8e34e983');
   for (const change of englishDelta.files) {
-    const bytes = readFileSync(url(change.path));
+    const bytes = restoreIntroIfCurrent(change.path, readFileSync(url(change.path)));
     assert.equal(digest(bytes), change.after, change.path);
     assert.equal(digest(restoreEnglishIfCurrent(change.path, bytes)), change.before, change.path);
     const unknown = Buffer.concat([bytes, Buffer.from('!')]);

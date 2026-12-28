@@ -166,7 +166,7 @@ export const approved = {
       "A practice you can count on."
     ],
     [
-      "Naučit se stát na rukou chce praxi. Lehnout si na záda a chvíli odpočívat bez výčitek? Někdy ještě větší.",
+      "Naučit se stát na rukou chce praxi. Občas jen tak odpočívat? Někdy ještě větší.",
       "Learning to stand on your hands takes practice. Lying on your back for a rest without feeling guilty? Sometimes that takes even more."
     ],
     [
@@ -214,11 +214,11 @@ export const approved = {
       "Body, practice and wild nature"
     ],
     [
-      "Tělo mě učí vnímat, co se děje. Praxe mi pomáhá rozhodnout se, co s tím. A divoká příroda mi pravidelně připomíná, že poslední slovo mít nemusím.",
+      "Jak poznám, že v životě jdu svým směrem?\n\nVšímám si, jak se mi žije ve vlastním těle. Jak se se mnou žije druhým. A co po mně zůstává na místech, kterými procházím.",
       "My body teaches me to notice what’s happening. Practice helps me decide what to do about it. And out in the wild, I’m regularly reminded that I don’t always get the last word."
     ],
     [
-      "Tělo, praxe a divoká příroda mají společný střed.\nPřítomnost. A v ní můžeš najít i ten svůj.",
+      "Tělo, praxe a divoká příroda mají společný střed.\nPřítomnost. Jedině tam můžeš poznat sám sebe.",
       "At the centre of all three is presence.\nIt’s where you can find your own centre, too."
     ],
     [
@@ -638,7 +638,7 @@ export const approvedLists = {
         "01",
         "Brána",
         "Tělo",
-        "Schválně, o co se teď opíráš? Ještě před chvílí sis o svém těle četla. Teď ho vnímáš.\n\nSvůj dech i teplo vlastního těla máš pořád s sebou. Ať jsi kdekoliv, máš se k čemu vrátit.",
+        "Skrze tělo poznávám svět a skrze svět poznávám sám sebe.\n\nUčím se mu důvěřovat a vnímat, co se skutečně děje.\n\nSvůj dech i teplo vlastního těla máš pořád s sebou. Ať jsi kdekoliv, máš se k čemu vrátit.\n\nNa čem jiném chceš stavět než na tom, co je ti nejblíž?",
         "Gateway",
         "Body",
         "What’s supporting your weight right now? A moment ago, you were reading about your body. Now you can feel it.\n\nYour breath and the warmth of your body are always with you. Wherever you are, you have something to come back to."
@@ -647,7 +647,7 @@ export const approvedLists = {
         "02",
         "Most",
         "Praxe",
-        "Mezi „vím, co mi prospívá“ a „dělám to“ bývá někdy pěkný kus cesty.\n\nCo se naučíš na tréninku, si odnášíš do života. A co tě naučí život, přinášíš na další trénink.\n\nPo tomhle mostě se chodí oběma směry.",
+        "Záměr své duše si můžu snadno splést s představou o tom, kým bych měl být.\n\nUčím se naslouchat moudrosti svého těla a vnímat, co je právě potřeba. Všímám si, jak se můj vnitřní svět odráží ve vztazích s druhými lidmi i s přírodou.\n\nPrávě tam se setkávám i s tím, co na sobě nevidím. Nebo vidět nechci.\n\nPraxe je pro mě vědomé rozhodnutí žít v souladu s tím, co postupně poznávám, a stát tak pevněji ve svém středu.\n\nKdybych se podíval na to, jak prožívám své obyčejné dny, poznal bych v nich život, po kterém v hloubi duše toužím?",
         "Bridge",
         "Practice",
         "It can be quite a walk from “I know what’s good for me” to “I do it.”\n\nYou take what you learn in training into everyday life. And you bring what life teaches you to our next session.\n\nYou can cross this bridge both ways."
@@ -656,7 +656,7 @@ export const approvedLists = {
         "03",
         "Zrcadlo",
         "Divoká příroda",
-        "Divoká příroda je pro mě tím nejstarším a nejčistším zrcadlem. Nic od tebe neočekává. O to jasněji v ní můžeš vidět, co všechno od sebe očekáváš ty.\n\nMožná právě proto se tak daleko od všeho dostaneš tak blízko k sobě.\n\nKdyž se zklidní hladina horského jezera, uvidíš v ní svou tvář.\n\nA co uvidíš, když se zklidníš ty?",
+        "Říkám, že jdu do přírody. Jako bych z ní někdy odešel.\n\nKdyž se dívám na strom, ani mě nenapadne, že by ve svém věku měl být už o kus dál. U sebe mě to občas napadá.\n\nV divoké přírodě znovu poznávám něco, na co ve vlastním životě snadno zapomínám.\n\nŽe všechno má svůj čas. Růst, dozrávání, odpočinek i umírání.\n\nŽe nic netrvá věčně a nic nevzniká samo o sobě. I v půdě, ze které ten strom vyrůstá, je kus lesa, který tu byl dávno před ním.\n\nA když se takhle podívám sám na sebe, napadá mě…\n\nDíky komu a čemu všemu tady jsem? A čemu můžu dnes pomoct růst já?",
         "Mirror",
         "Wild nature",
         "For me, nature is the oldest, clearest mirror. It expects nothing of you. That makes it easier to see just how much you expect of yourself.\n\nMaybe that’s why you can get so close to yourself when you’re so far from everything else.\n\nWhen a mountain lake grows still, you can see your face in it.\n\nWhat do you see when you grow still?"
