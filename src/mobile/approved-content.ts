@@ -294,11 +294,11 @@ export const approved = {
       "First you shape your practice. In time, your practice shapes you."
     ],
     [
-      "Možná už jsme spolu začali.",
+      "Začněme jedním tréninkem.",
       "Maybe we’ve already started."
     ],
     [
-      "Všimla sis při čtení svého dechu? Zkusila jsi zvednout nohu?\n\nPříště se můžeme potkat v Praze nebo online. Už po prvním tréninku budeš vědět, co cvičit, jak a proč.\n\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém.",
+      "Ukážu ti, co cvičit, jak a proč.\n\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém.",
       "Did you notice your breath as you read? Did you try lifting your leg?\n\nNext time, we can meet in Prague or online. By the end of our first session, you’ll know what to practise, how and why.\n\nThen it’s up to you whether to carry on with me or on your own."
     ],
     [

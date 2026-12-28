@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-// Czech Practice introduction, definition and Three Anchors since the English release.
+// Czech Practice introduction, definition, Three Anchors and closing invitation since the English release.
 export const introChanges = {
   "src/mobile/approved-content.ts": {
     "edits": [
@@ -27,9 +27,17 @@ export const introChanges = {
       {
         "before": "Naučit se stát na rukou chce praxi. Lehnout si na záda a chvíli odpočívat bez výčitek? Někdy ještě větší.",
         "after": "Naučit se stát na rukou chce praxi. Občas jen tak odpočívat? Někdy ještě větší."
+      },
+      {
+        "before": "Možná už jsme spolu začali.",
+        "after": "Začněme jedním tréninkem."
+      },
+      {
+        "before": "Všimla sis při čtení svého dechu? Zkusila jsi zvednout nohu?\\n\\nPříště se můžeme potkat v Praze nebo online. Už po prvním tréninku budeš vědět, co cvičit, jak a proč.\\n\\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém.",
+        "after": "Ukážu ti, co cvičit, jak a proč.\\n\\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém."
       }
     ],
-    "sha": "00f673b5beb3bc07f845641f7816205c652e5e5fb8f36d1932f89e555bfd5a60"
+    "sha": "80b53515c72728d2c06c95c3c6090b9ea8b516e7c1ad13d9a5f1b37b79e12602"
   },
   "src/App.tsx": {
     "edits": [
