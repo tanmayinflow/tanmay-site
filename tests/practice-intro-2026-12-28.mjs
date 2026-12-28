@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-// Czech Practice introduction, definition, Three Anchors and closing invitation since the English release.
+// Exact Czech copy and presentation changes since the English release.
 export const introChanges = {
   "src/mobile/approved-content.ts": {
     "edits": [
@@ -35,9 +35,13 @@ export const introChanges = {
       {
         "before": "Všimla sis při čtení svého dechu? Zkusila jsi zvednout nohu?\\n\\nPříště se můžeme potkat v Praze nebo online. Už po prvním tréninku budeš vědět, co cvičit, jak a proč.\\n\\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém.",
         "after": "Ukážu ti, co cvičit, jak a proč.\\n\\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém."
+      },
+      {
+        "before": "mít hlavu tam, kde máš tělo.",
+        "after": "mít mysl tam, kde máš tělo."
       }
     ],
-    "sha": "80b53515c72728d2c06c95c3c6090b9ea8b516e7c1ad13d9a5f1b37b79e12602"
+    "sha": "000539388ba8e3677bc8a736f0ad2efb7c5c07e9f12ac557c2c831f78f4ff26d"
   },
   "src/App.tsx": {
     "edits": [
@@ -85,6 +89,15 @@ export const introChanges = {
       }
     ],
     "sha": "25b18d5660b00284f3c503e40831fec0113c20866d7eb84d6a2a6e1762e398b2"
+  },
+  "src/preview-copy.ts": {
+    "edits": [
+      {
+        "before": "Přestat začínat od pondělí.",
+        "after": "Mít z pohybu radost."
+      }
+    ],
+    "sha": "51cf05472c8a6e0ab677106dd827c4bf959b0bd5abc250a7e8681831ee2fa9d9"
   }
 };
 

@@ -48,7 +48,7 @@ export const previewCopy = {
       "Still moving with ease at seventy."
     ],
     [
-      "Přestat začínat od pondělí.",
+      "Mít z pohybu radost.",
       "Done with starting over every Monday."
     ]
   ],

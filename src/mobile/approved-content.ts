@@ -348,7 +348,7 @@ export const approved = {
       "What shaped me"
     ],
     [
-      "Co mají společného stojka, meditace a chůze po padlém kmeni? Při všech třech se hodí mít hlavu tam, kde máš tělo.",
+      "Co mají společného stojka, meditace a chůze po padlém kmeni? Při všech třech se hodí mít mysl tam, kde máš tělo.",
       "What do handstands, meditation and walking along a fallen tree have in common? All three are easier when your mind is where your body is."
     ],
     [

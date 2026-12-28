@@ -18,7 +18,7 @@ const data = parseCopy(source);
 const pages = parsePage(source, 'approved');
 const lists = parsePage(source, 'approvedLists');
 
-test('only the reviewed Czech Practice introduction, Three Anchors and their presentation changed after the English release', () => {
+test('only the recorded Czech copy and presentation changes are applied after the English release', () => {
   for (const [path, change] of Object.entries(introChanges)) {
     const bytes = readFileSync(url(path));
     assert.equal(digest(bytes), change.sha, path);
