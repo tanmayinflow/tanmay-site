@@ -106,17 +106,17 @@ export const previewCopy = {
   "benefits": [
     [
       [
-        "Zhubnout, zesílit a líbit se sobě.",
+        "Zhubneš, zesílíš a budeš se líbit sama sobě.",
         "Lose weight, get stronger and like what you see."
       ],
       [
-        "Cítit se dobře ve svém těle. V oblečení i bez něj.",
+        "Cítíš se dobře ve svém těle. V oblečení i bez něj.",
         "Feel good in your body. With or without clothes on."
       ]
     ],
     [
       [
-        "Silné tělo, na které je spoleh.",
+        "Máš silné tělo, na které je spoleh.",
         "A body you can count on."
       ],
       [
@@ -126,7 +126,7 @@ export const previewCopy = {
     ],
     [
       [
-        "Víc energie na celý den.",
+        "Máš víc energie na celý den.",
         "Energy that lasts all day."
       ],
       [
@@ -136,21 +136,21 @@ export const previewCopy = {
     ],
     [
       [
-        "Hýbat se lehce i v sedmdesáti.",
+        "Hýbeš se lehce i v sedmdesáti.",
         "Still moving easily at seventy."
       ],
       [
-        "Chodit po horách, tančit, hrát si s vnoučaty a pořád objevovat, co všechno tvoje tělo dokáže.",
+        "Chodíš po horách, tančíš, hraješ si s vnoučaty a pořád objevuješ, co všechno tvoje tělo dokáže.",
         "Hiking, dancing, playing with the grandkids and still discovering what your body can do."
       ]
     ],
     [
       [
-        "Cítit se svobodně ve svém těle.",
+        "Cítíš se svobodně ve svém těle.",
         "Feel free in your own skin."
       ],
       [
-        "Méně přemýšlet nad tím, jak u pohybu vypadáš, a víc si užívat, jak se při něm cítíš.",
+        "Méně přemýšlíš nad tím, jak u pohybu vypadáš, a víc si užíváš, jak se při něm cítíš.",
         "Spend less time wondering how you look when you move and more time enjoying how it feels."
       ]
     ]

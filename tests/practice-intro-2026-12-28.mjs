@@ -95,9 +95,41 @@ export const introChanges = {
       {
         "before": "Přestat začínat od pondělí.",
         "after": "Mít z pohybu radost."
+      },
+      {
+        "before": "Zhubnout, zesílit a líbit se sobě.",
+        "after": "Zhubneš, zesílíš a budeš se líbit sama sobě."
+      },
+      {
+        "before": "Cítit se dobře ve svém těle. V oblečení i bez něj.",
+        "after": "Cítíš se dobře ve svém těle. V oblečení i bez něj."
+      },
+      {
+        "before": "Silné tělo, na které je spoleh.",
+        "after": "Máš silné tělo, na které je spoleh."
+      },
+      {
+        "before": "Víc energie na celý den.",
+        "after": "Máš víc energie na celý den."
+      },
+      {
+        "before": "Hýbat se lehce i v sedmdesáti.",
+        "after": "Hýbeš se lehce i v sedmdesáti."
+      },
+      {
+        "before": "Chodit po horách, tančit, hrát si s vnoučaty a pořád objevovat, co všechno tvoje tělo dokáže.",
+        "after": "Chodíš po horách, tančíš, hraješ si s vnoučaty a pořád objevuješ, co všechno tvoje tělo dokáže."
+      },
+      {
+        "before": "Cítit se svobodně ve svém těle.",
+        "after": "Cítíš se svobodně ve svém těle."
+      },
+      {
+        "before": "Méně přemýšlet nad tím, jak u pohybu vypadáš, a víc si užívat, jak se při něm cítíš.",
+        "after": "Méně přemýšlíš nad tím, jak u pohybu vypadáš, a víc si užíváš, jak se při něm cítíš."
       }
     ],
-    "sha": "51cf05472c8a6e0ab677106dd827c4bf959b0bd5abc250a7e8681831ee2fa9d9"
+    "sha": "53e56f64257a66970e0519585b400c03f6d55671e182b23858706b2f97687098"
   }
 };
 
