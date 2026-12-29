@@ -80,26 +80,55 @@
   outline-offset: 4px;
 }
 
-/* Paper above and below each full-width band. */
+/* The stray fibres occupy a thin part of the original artwork. Crop around
+   them at full detail, with the texture itself still aligned to the page. */
 #kdo-te-povede::before,
 #kdo-te-povede.preview-work-about::after,
 #kdo-te-povede + .collaboration-proof-v919::after,
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt::before,
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt::after {
+  --edge-depth: 48px;
+  --edge-art: 232px;
+  --edge-width: 100%;
+  --edge-image: var(--strata-top);
+  --edge-line: .23;
+  --edge-y: calc(var(--edge-depth) * .5 - var(--edge-art) * var(--edge-line));
   content: "";
   position: absolute;
   inset: -1px 0 auto;
-  height: var(--paper-edge);
+  height: var(--edge-depth);
   pointer-events: none;
   background: #e5d8c4 var(--tex-sand) var(--m-before-x, 0px) var(--m-before-y, 0px) / 768px 768px repeat;
-  -webkit-mask: url('/media/material/edge-strata.png') center / 100% 100% no-repeat;
-  mask: url('/media/material/edge-strata.png') center / 100% 100% no-repeat;
+  -webkit-mask-image: var(--edge-image), linear-gradient(#fff, #fff);
+  mask-image: var(--edge-image), linear-gradient(#fff, #fff);
+  -webkit-mask-size: var(--edge-width) var(--edge-art), 100% 100%;
+  mask-size: var(--edge-width) var(--edge-art), 100% 100%;
+  -webkit-mask-position: center var(--edge-y), center;
+  mask-position: center var(--edge-y), center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor, source-over;
+  mask-composite: exclude, add;
 }
 #kdo-te-povede.preview-work-about::after,
 #kdo-te-povede + .collaboration-proof-v919::after,
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt::after {
   inset: auto 0 -1px;
   background-position: var(--m-after-x, 0px) var(--m-after-y, 0px);
-  -webkit-mask-image: url('/media/material/edge-strata-top.png');
-  mask-image: url('/media/material/edge-strata-top.png');
+  --edge-image: var(--strata);
+  --edge-line: .77;
+}
+/* Retain the width of the reference above “Jak začneš?” and expose more
+   of the fine torn strands on both sides of the dark and copper sections. */
+.preview-work-story :is(#kdo-te-povede, #kontakt)::before,
+.preview-work-story :is(#kdo-te-povede, #kontakt)::after {
+  --edge-depth: 44px;
+  --edge-art: 200px;
+  --edge-width: 160%;
+}
+/* The copper section now paints the entire exit into the desktop footer. */
+@media (min-width: 900px) {
+  html #root main:has(> [data-collaboration-v99] #kontakt) + footer.footer--linen::before {
+    content: none;
+  }
 }
