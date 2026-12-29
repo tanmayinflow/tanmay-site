@@ -18,7 +18,7 @@ const data = parseCopy(source);
 const pages = parsePage(source, 'approved');
 const lists = parsePage(source, 'approvedLists');
 
-test('only the recorded Czech copy and presentation changes are applied after the English release', () => {
+test('only the recorded Czech and English changes are applied after the 27 December release', () => {
   for (const [path, change] of Object.entries(introChanges)) {
     const bytes = readFileSync(url(path));
     assert.equal(digest(bytes), change.sha, path);
@@ -93,7 +93,7 @@ test('English home and offer carry the new invitation, personal voice, week and 
   assert.match(pages.PageSpoluprace[32][1], /favourite exercise/);
 });
 
-test('English story and practice keep the personal examples, disclosures and choice at the end', () => {
+test('27 December baseline retains its English story, practice examples and original closing', () => {
   const {PagePribeh: story, PagePraxe: practice} = pages;
   assert.match(story[1][1], /my own two feet/);
   assert.equal(story[20][1], '');
@@ -105,4 +105,43 @@ test('English story and practice keep the personal examples, disclosures and cho
   assert.match(practice[35][1], /on your own/);
   assert.match(source('src/mobile/MobilePractice.tsx'), /three clean reps/);
   assert.match(source('src/mobile/PreviewDetails.tsx'), /muscle-up/);
+});
+
+test('current English home and practice reflect the five answers, three anchors and one-session invitation', () => {
+  const live = path => readFileSync(url(path), 'utf8');
+  const home = parseCopy(live);
+  const {PagePraxe: practice, PagePribeh: story} = parsePage(live, 'approved');
+  const {anchors} = parsePage(live, 'approvedLists').PagePraxe;
+  const renderer = live('src/mobile/MobilePracticeAnchors.tsx');
+  const definition = live('src/mobile/MobilePractice.tsx');
+  assert.equal(home.wants[3][1], 'Moving for the sheer joy of it.');
+  assert.equal(home.benefitsTitle[1], 'How can you tell your training is working?');
+  assert.deepEqual(home.benefits.map(([heading]) => heading[1]), [
+    'You lose weight, get stronger and like what you see.',
+    'You’ve got a strong body you can count on.',
+    'You have more energy throughout the day.',
+    'At seventy, you still move with ease.',
+    'You feel free in your own skin.',
+  ]);
+  assert.match(home.benefits[1][1][1], /bus.*shopping.*child.*back/);
+  assert.match(story[10][1], /your mind is where your body is/);
+  assert.doesNotMatch(practice[2][1], /guilt|lying on your back/i);
+  assert.ok(definition.includes("copy('PagePraxe', 6, lang).split('\\n\\n')"));
+  assert.deepEqual([6, 14, 35].map(i => practice[i][1].split('\n\n').length), [2, 2, 2]);
+  assert.equal(practice[15][1].split('\n').length, 2);
+  assert.deepEqual(anchors.map(row => row[6].split('\n\n').length), [4, 5, 7]);
+  for (const row of anchors) {
+    const closing = row[6].split('\n\n').at(-1);
+    assert.ok(closing.endsWith('?') && renderer.includes(closing), row[5]);
+  }
+  assert.ok(renderer.includes('Wherever you are, you have something to come back to.'));
+  assert.equal(practice[34][1], 'Let’s start with one session.');
+  assert.match(practice[35][1], /Then you decide .* on your own\.$/);
+});
+
+test('the published story describes finding myself again in both languages', () => {
+  const page = parsePage(file => readFileSync(url(file), 'utf8').replaceAll('\u00a0', ' '), 'approved');
+  const [cs, en] = page.PagePribeh.find(([text]) => text.includes('Dva roky jsem se vracel'));
+  assert.ok(cs.endsWith('Dva roky jsem se vracel k pohybu. A přitom jsem znovu nalézal sám sebe.'));
+  assert.ok(en.endsWith('It took me two years to find my way back to movement. And along the way, I found myself again.'));
 });

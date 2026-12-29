@@ -26,7 +26,10 @@ export function PracticeAnchorText({text}: {text: string}) {
     'Ať jsi kdekoliv, máš se k čemu vrátit.', 'Na čem jiném chceš stavět než na tom, co je ti nejblíž?',
     'Kdybych se podíval na to, jak prožívám své obyčejné dny, poznal bych v nich život, po kterém v hloubi duše toužím?',
     'Díky komu a čemu všemu tady jsem? A čemu můžu dnes pomoct růst já?',
-    'Wherever you are, you have something to come back to.', 'You can cross this bridge both ways.', 'What do you see when you grow still?',
+    'Wherever you are, you have something to come back to.',
+    'What better place to start than with what’s closest to you?',
+    'If I looked at how I spend my ordinary days, would I recognise the life I long for deep down?',
+    'Who and what do I have to thank for being here? And what can I help grow today?',
   ];
   return <>{text.split('\n\n').map((paragraph, index) => (
     <p key={paragraph} style={index > 0 ? {marginTop:'0.75em'} : undefined}>

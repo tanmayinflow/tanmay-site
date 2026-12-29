@@ -49,7 +49,7 @@ export const previewCopy = {
     ],
     [
       "Mít z pohybu radost.",
-      "Done with starting over every Monday."
+      "Moving for the sheer joy of it."
     ]
   ],
   "audienceCloseTitle": ["Co když ti nechybí vůle?", "What if willpower was never the problem?"],
@@ -101,33 +101,33 @@ export const previewCopy = {
   ],
   "benefitsTitle": [
     "Jak poznáš, že trénink funguje?",
-    "How do you know it’s working?"
+    "How can you tell your training is working?"
   ],
   "benefits": [
     [
       [
         "Zhubneš, zesílíš a budeš se líbit sama sobě.",
-        "Lose weight, get stronger and like what you see."
+        "You lose weight, get stronger and like what you see."
       ],
       [
         "Cítíš se dobře ve svém těle. V oblečení i bez něj.",
-        "Feel good in your body. With or without clothes on."
+        "You feel good in your body. With or without clothes on."
       ]
     ],
     [
       [
         "Máš silné tělo, na které je spoleh.",
-        "A body you can count on."
+        "You’ve got a strong body you can count on."
       ],
       [
         "Doběhneš autobus. Vyneseš nákup do pátého patra bez funění a zvedneš dítě do náruče bez obav, co na to záda.",
-        "You run for the bus, carry the shopping up five flights without getting out of breath and pick up your child without worrying about your back."
+        "You run for the bus and catch it. You carry the shopping up five flights of stairs without getting out of breath and scoop up your child without worrying about your back."
       ]
     ],
     [
       [
         "Máš víc energie na celý den.",
-        "Energy that lasts all day."
+        "You have more energy throughout the day."
       ],
       [
         "Ráno vstaneš svěží a večer ti zbyde síla na sebe i na své lidi.",
@@ -137,21 +137,21 @@ export const previewCopy = {
     [
       [
         "Hýbeš se lehce i v sedmdesáti.",
-        "Still moving easily at seventy."
+        "At seventy, you still move with ease."
       ],
       [
         "Chodíš po horách, tančíš, hraješ si s vnoučaty a pořád objevuješ, co všechno tvoje tělo dokáže.",
-        "Hiking, dancing, playing with the grandkids and still discovering what your body can do."
+        "You hike in the mountains, dance, play with your grandchildren and keep discovering what else your body can do."
       ]
     ],
     [
       [
         "Cítíš se svobodně ve svém těle.",
-        "Feel free in your own skin."
+        "You feel free in your own skin."
       ],
       [
         "Méně přemýšlíš nad tím, jak u pohybu vypadáš, a víc si užíváš, jak se při něm cítíš.",
-        "Spend less time wondering how you look when you move and more time enjoying how it feels."
+        "You spend less time wondering how you look when you move and more time enjoying how it feels."
       ]
     ]
   ],

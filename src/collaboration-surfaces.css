@@ -1,0 +1,105 @@
+/* On small screens the credentials sit inside the coach section.
+   The desktop layout puts them in the following sibling. */
+#kdo-te-povede,
+#kdo-te-povede + .collaboration-proof-v919,
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt {
+  position: relative;
+  --paper-edge: clamp(32px, 6vw, 88px);
+  --section-space: calc(var(--paper-edge) + clamp(24px, 3.5vw, 56px));
+  --m-heading: #fff8ed;
+  --m-body: #f4f0eb;
+  --m-muted: #e5d8c4;
+  --m-rule: rgb(255 248 237 / 35%);
+  --m-accent: #efad89;
+  --responsive-copy: var(--m-body);
+  --responsive-accent: var(--m-accent);
+  --text: var(--m-heading);
+  --text-2: var(--m-body);
+  --accent-text: var(--m-accent);
+  color: var(--m-body);
+  background: #1c1c1a var(--tex-cotton) var(--m-surface-x, 0px) var(--m-surface-y, 0px) / 768px 768px repeat;
+}
+
+#kdo-te-povede { padding-top: var(--section-space); }
+#kdo-te-povede.preview-work-about,
+#kdo-te-povede + .collaboration-proof-v919 { padding-bottom: var(--section-space); }
+#kdo-te-povede + .collaboration-proof-v919 .collaboration-linen-lip { display: none; }
+:is(#kdo-te-povede, #kdo-te-povede + .collaboration-proof-v919) .release-education-equipment {
+  filter: none;
+}
+
+#kdo-te-povede :is(h2, .preview-credential strong),
+#kdo-te-povede + .collaboration-proof-v919 .preview-credential strong {
+  color: var(--m-heading);
+}
+#kdo-te-povede :is(p, .preview-credential span, .m-proof-numbers span),
+#kdo-te-povede + .collaboration-proof-v919 .proof-item span {
+  color: var(--m-body);
+}
+#kdo-te-povede :is(h3, .responsive-home-about__name, .preview-coach-vajra,
+  .responsive-coach-vajra, .m-proof-numbers strong, .m-text-link, .preview-credential a, .preview-credential b),
+#kdo-te-povede + .collaboration-proof-v919 :is(.proof-item > strong, .preview-education-group > h3, a, .preview-credential b) {
+  color: var(--m-accent);
+}
+#kdo-te-povede .responsive-home-about__story {
+  color: var(--m-accent);
+  border-color: currentColor;
+}
+#kdo-te-povede .responsive-home-about__story:hover {
+  background: var(--m-accent);
+  color: #1c1c1a;
+}
+
+/* Keep the other pages' contact panels independent. */
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt {
+  padding-block: var(--section-space);
+  border: 0;
+  background:
+    linear-gradient(rgb(29 12 6 / 24%), rgb(29 12 6 / 24%)),
+    #754437 url('/media/secondary-v9-11/burnt-earth-band-2048.webp') center / cover no-repeat;
+  --m-accent: var(--m-heading);
+}
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(h2, h3, p, a) {
+  color: var(--m-heading);
+}
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-contact-mail, .m-client-entry, .contact-action) {
+  border-color: rgb(255 248 237 / 65%);
+  background: transparent;
+}
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-contact-main, .contact-action--primary,
+  .m-contact-mail:hover, .m-client-entry:hover, .contact-action:hover) {
+  background: #f4ebdc;
+  border-color: #f4ebdc;
+  color: #1c1c1a;
+}
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-contact-main, .contact-action--primary):hover {
+  background: #fff8ed;
+}
+:is(.preview-work-story, [data-collaboration-v99]) :is(#kontakt, #kdo-te-povede, .collaboration-proof-v919) a:focus-visible {
+  outline: 2px solid #fff8ed;
+  outline-offset: 4px;
+}
+
+/* Paper above and below each full-width band. */
+#kdo-te-povede::before,
+#kdo-te-povede.preview-work-about::after,
+#kdo-te-povede + .collaboration-proof-v919::after,
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt::before,
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: var(--paper-edge);
+  pointer-events: none;
+  background: #e5d8c4 var(--tex-sand) var(--m-before-x, 0px) var(--m-before-y, 0px) / 768px 768px repeat;
+  -webkit-mask: url('/media/material/edge-strata.png') center / 100% 100% no-repeat;
+  mask: url('/media/material/edge-strata.png') center / 100% 100% no-repeat;
+}
+#kdo-te-povede.preview-work-about::after,
+#kdo-te-povede + .collaboration-proof-v919::after,
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt::after {
+  inset: auto 0 -1px;
+  background-position: var(--m-after-x, 0px) var(--m-after-y, 0px);
+  -webkit-mask-image: url('/media/material/edge-strata-top.png');
+  mask-image: url('/media/material/edge-strata-top.png');
+}

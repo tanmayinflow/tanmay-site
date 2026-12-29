@@ -61,10 +61,9 @@ export function PracticeSessionText({text}: {text: string}) {
 }
 
 export function PracticeDefinition({lang, mobile = false}: {lang: string; mobile?: boolean}) {
-  const blocks = lang === 'en' ? [6, 7] : [6];
-  const paragraphs = blocks.flatMap(index => copy('PagePraxe', index, lang).split('\n\n'));
+  const paragraphs = copy('PagePraxe', 6, lang).split('\n\n');
   const extraPhrases = lang === 'en'
-    ? ['Luckily, you can practise both.', 'Coming back takes practice too.']
+    ? ['Luckily, you can practise both.']
     : ['Naštěstí se dá trénovat obojí.'];
   return <div className={mobile ? 'm7-definition-copy' : 'page-intro rv d1'}>
     {paragraphs.map((text, index) => (

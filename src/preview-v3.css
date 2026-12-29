@@ -1,3 +1,5 @@
+@import './collaboration-surfaces.css';
+
 /* Minimum adaptations for longer approved copy, scoped exclusively to previews. */
 [data-preview="v3"] .preview-comparison { margin-block:28px; }
 [data-preview="v3"] .preview-comparison-key { display:flex; flex-wrap:wrap; gap:12px 28px; margin-bottom:24px; font-family:var(--ff-body); font-size:1rem; }

@@ -167,7 +167,7 @@ export const approved = {
     ],
     [
       "Naučit se stát na rukou chce praxi. Občas jen tak odpočívat? Někdy ještě větší.",
-      "Learning to stand on your hands takes practice. Lying on your back for a rest without feeling guilty? Sometimes that takes even more."
+      "Learning to stand on your hands takes practice. Just letting yourself rest now and then? Sometimes that takes even more."
     ],
     [
       "Forma se mění. Směr zůstává.",
@@ -215,11 +215,11 @@ export const approved = {
     ],
     [
       "Jak poznám, že v životě jdu svým směrem?\n\nVšímám si, jak se mi žije ve vlastním těle. Jak se se mnou žije druhým. A co po mně zůstává na místech, kterými procházím.",
-      "My body teaches me to notice what’s happening. Practice helps me decide what to do about it. And out in the wild, I’m regularly reminded that I don’t always get the last word."
+      "How do I know I’m following my own path in life?\n\nI notice what it’s like to live in my own body. What it’s like for others to live with me. And what I leave behind in the places I pass through."
     ],
     [
       "Tělo, praxe a divoká příroda mají společný střed.\nPřítomnost. Jedině tam můžeš poznat sám sebe.",
-      "At the centre of all three is presence.\nIt’s where you can find your own centre, too."
+      "Body, practice and wild nature share the same centre.\nPresence. Only here can you come to know yourself."
     ],
     [
       "Společná práce",
@@ -295,11 +295,11 @@ export const approved = {
     ],
     [
       "Začněme jedním tréninkem.",
-      "Maybe we’ve already started."
+      "Let’s start with one session."
     ],
     [
       "Ukážu ti, co cvičit, jak a proč.\n\nPak se sama rozhodneš, jestli chceš pokračovat se mnou, nebo po svém.",
-      "Did you notice your breath as you read? Did you try lifting your leg?\n\nNext time, we can meet in Prague or online. By the end of our first session, you’ll know what to practise, how and why.\n\nThen it’s up to you whether to carry on with me or on your own."
+      "I’ll show you what to practise, how and why.\n\nThen you decide whether to keep training with me or on your own."
     ],
     [
       "Jak probíhá spolupráce",
@@ -360,8 +360,8 @@ export const approved = {
       "How I learnt to be on my body’s side"
     ],
     [
-      "Dlouho jsem sám sebe posuzoval podle toho, co všechno dokážu. Dobře jsem věděl, co od svého těla chci. Po nehodě jsem se učil vnímat, co potřebuje ono ode mě.\n\nDva roky jsem se vracel k pohybu. A přitom jsem se znovu seznamoval sám se sebou.",
-      "For years, I judged myself by what I could do. I knew exactly what I wanted from my body. After the accident, I had to learn to listen to what it needed from me.\n\nIt took me two years to find my way back to movement. Along the way, I got to know myself all over again."
+      "Dlouho jsem sám sebe posuzoval podle toho, co všechno dokážu. Dobře jsem věděl, co od svého těla chci. Po nehodě jsem se učil vnímat, co potřebuje ono ode mě.\n\nDva roky jsem se vracel k pohybu. A přitom jsem znovu nalézal sám sebe.",
+      "For years, I judged myself by what I could do. I knew exactly what I wanted from my body. After the accident, I had to learn to listen to what it needed from me.\n\nIt took me two years to find my way back to movement. And along the way, I found myself again."
     ],
     [
       "Pád",
@@ -641,7 +641,7 @@ export const approvedLists = {
         "Skrze tělo poznávám svět a skrze svět poznávám sám sebe.\n\nUčím se mu důvěřovat a vnímat, co se skutečně děje.\n\nSvůj dech i teplo vlastního těla máš pořád s sebou. Ať jsi kdekoliv, máš se k čemu vrátit.\n\nNa čem jiném chceš stavět než na tom, co je ti nejblíž?",
         "Gateway",
         "Body",
-        "What’s supporting your weight right now? A moment ago, you were reading about your body. Now you can feel it.\n\nYour breath and the warmth of your body are always with you. Wherever you are, you have something to come back to."
+        "Through my body I get to know the world. Through the world I get to know myself.\n\nI’m learning to trust my body and notice what’s actually happening.\n\nYour breath and the warmth of your own body are always with you. Wherever you are, you have something to come back to.\n\nWhat better place to start than with what’s closest to you?"
       ],
       [
         "02",
@@ -650,7 +650,7 @@ export const approvedLists = {
         "Záměr své duše si můžu snadno splést s představou o tom, kým bych měl být.\n\nUčím se naslouchat moudrosti svého těla a vnímat, co je právě potřeba. Všímám si, jak se můj vnitřní svět odráží ve vztazích s druhými lidmi i s přírodou.\n\nPrávě tam se setkávám i s tím, co na sobě nevidím. Nebo vidět nechci.\n\nPraxe je pro mě vědomé rozhodnutí žít v souladu s tím, co postupně poznávám, a stát tak pevněji ve svém středu.\n\nKdybych se podíval na to, jak prožívám své obyčejné dny, poznal bych v nich život, po kterém v hloubi duše toužím?",
         "Bridge",
         "Practice",
-        "It can be quite a walk from “I know what’s good for me” to “I do it.”\n\nYou take what you learn in training into everyday life. And you bring what life teaches you to our next session.\n\nYou can cross this bridge both ways."
+        "I can easily confuse what my soul is asking of me with who I think I ought to be.\n\nI’m learning to listen to the wisdom of my body and sense what’s needed right now. I see my inner world reflected in the way I relate to other people and to nature.\n\nThat’s where I come face to face with the things I can’t see in myself. Or would rather not see.\n\nFor me, practice means choosing, again and again, to live by what I’m learning. Each time I do, I feel a little more centred.\n\nIf I looked at how I spend my ordinary days, would I recognise the life I long for deep down?"
       ],
       [
         "03",
@@ -659,7 +659,7 @@ export const approvedLists = {
         "Říkám, že jdu do přírody. Jako bych z ní někdy odešel.\n\nKdyž se dívám na strom, ani mě nenapadne, že by ve svém věku měl být už o kus dál. U sebe mě to občas napadá.\n\nV divoké přírodě znovu poznávám něco, na co ve vlastním životě snadno zapomínám.\n\nŽe všechno má svůj čas. Růst, dozrávání, odpočinek i umírání.\n\nŽe nic netrvá věčně a nic nevzniká samo o sobě. I v půdě, ze které ten strom vyrůstá, je kus lesa, který tu byl dávno před ním.\n\nA když se takhle podívám sám na sebe, napadá mě…\n\nDíky komu a čemu všemu tady jsem? A čemu můžu dnes pomoct růst já?",
         "Mirror",
         "Wild nature",
-        "For me, nature is the oldest, clearest mirror. It expects nothing of you. That makes it easier to see just how much you expect of yourself.\n\nMaybe that’s why you can get so close to yourself when you’re so far from everything else.\n\nWhen a mountain lake grows still, you can see your face in it.\n\nWhat do you see when you grow still?"
+        "I say I’m going out into nature. As if I’d ever left.\n\nI’ve never looked at a tree and thought, “At your age, you should be further along by now.” I sometimes think that about myself.\n\nOut in the wild, I remember a few things I’m quick to forget in my own life.\n\nThat there’s a time for everything. For growing, ripening, resting and dying.\n\nThat nothing lasts forever and nothing comes into being on its own. Even the soil that tree grows in holds a little of the forest that was there long before it.\n\nAnd when I look at myself that way, I wonder…\n\nWho and what do I have to thank for being here? And what can I help grow today?"
       ]
     ],
     "session": [

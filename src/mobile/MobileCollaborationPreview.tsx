@@ -62,7 +62,7 @@ export default function MobileCollaborationPreview({lang}:{lang:string}) {
     </Chapter>
     <MobileReviews lang={lang} preview/>
 
-   <Chapter title={c(p.aboutTitle)} id="kdo-te-povede" className="m-boundaries preview-work-about">
+   <Chapter title={c(p.aboutTitle)} id="kdo-te-povede" className="m-boundaries preview-work-about m-dark">
     <div className="preview-work-person"><Photo asset="prague" className="m-prague" alt={lang==='en'?'Kryštof Švec overlooking Prague.':'Kryštof Švec s výhledem na Prahu.'}/><div><h3>Kryštof Švec</h3><p>{c(p.cheer)}</p><MobileVajra className="preview-coach-vajra"/></div></div>
     <CoachBio lang={lang} className="preview-work-bio"/>
     <a className="m-text-link preview-education-link" href={routePath('pribeh',lang)}>{c(p.qualification)}</a>
