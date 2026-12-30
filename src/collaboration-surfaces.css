@@ -70,7 +70,20 @@
   text-decoration: none;
 }
 
+/* On phones, keep the first arrow on the right even when the last line is short. */
+@media (max-width: 479px) {
+  #co-dostanes .preview-included-steps > li:first-child > .preview-curve-arrow {
+    margin-left: auto;
+    margin-right: 10vw;
+  }
+}
+
 /* Keep the other pages' contact panels independent. */
+.preview-work-story #kontakt .m-contact-target > .m-lead {
+  text-align: center;
+  text-wrap: balance;
+}
+
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt {
   --step-inset: clamp(8px, 1vw, 16px);
   --step-height: 1.25rem;
