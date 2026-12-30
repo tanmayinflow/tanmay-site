@@ -50,9 +50,32 @@
   color: #1c1c1a;
 }
 
+/* Use the original double line, cropping just the transparent margins. */
+#otazky:has(+ #cenik) {
+  padding-bottom: 0;
+}
+#otazky:has(+ #cenik)::after {
+  content: "";
+  display: block;
+  margin-top: clamp(20px, 3vw, 42px);
+  height: clamp(56px, 10vw, 104px);
+  background-color: #743627;
+  -webkit-mask: url('/media/mobile-round4/double-line-original.png') 50% 55% / 100% 220% no-repeat;
+  mask: url('/media/mobile-round4/double-line-original.png') 50% 55% / 100% 220% no-repeat;
+  pointer-events: none;
+}
+
+#cenik .pricing-invite .pricing-contact {
+  border-bottom: 0;
+  text-decoration: none;
+}
+
 /* Keep the other pages' contact panels independent. */
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt {
-  padding-block: var(--section-space);
+  --step-inset: clamp(8px, 1vw, 16px);
+  --step-height: 1.25rem;
+  --paper-lead: calc(var(--step-inset) + var(--step-height));
+  padding-block: var(--step-inset) var(--section-space);
   border: 0;
   background:
     linear-gradient(rgb(29 12 6 / 24%), rgb(29 12 6 / 24%)),
@@ -62,12 +85,37 @@
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(h2, h3, p, a) {
   color: var(--m-heading);
 }
-:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-contact-mail, .m-client-entry, .contact-action) {
+/* Keep the label inside the scroll target, on paper above the copper edge. */
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-eyebrow, .booking-kicker) {
+  position: relative;
+  top: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto clamp(56px, 6vw, 82px);
+  color: var(--accent-earth, #743627);
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: var(--step-height);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-eyebrow, .booking-kicker)::before,
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-eyebrow, .booking-kicker)::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: .6;
+}
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt h2 { margin-top: 0; }
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-contact-mail, .contact-action) {
   border-color: rgb(255 248 237 / 65%);
   background: transparent;
 }
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt :is(.m-contact-main, .contact-action--primary,
-  .m-contact-mail:hover, .m-client-entry:hover, .contact-action:hover) {
+  .m-contact-mail:hover, .contact-action:hover) {
   background: #f4ebdc;
   border-color: #f4ebdc;
   color: #1c1c1a;
@@ -78,6 +126,65 @@
 :is(.preview-work-story, [data-collaboration-v99]) :is(#kontakt, #kdo-te-povede, .collaboration-proof-v919) a:focus-visible {
   outline: 2px solid #fff8ed;
   outline-offset: 4px;
+}
+
+/* Continue the footer paper beneath the client entry. Mobile already has
+   the page-wide linen texture. Align the desktop tile with the footer. */
+#kontakt + :is(.m-client-band, .strip) {
+  --m-heading: #1c1c1a;
+  --m-body: #39352f;
+  color: var(--m-heading);
+  border: 0;
+  padding-block: clamp(20px, 2.5vw, 36px) clamp(28px, 3vw, 44px);
+}
+#kontakt + .strip {
+  background: var(--secondary-paper-color) var(--secondary-paper-image) left bottom / 768px 768px repeat;
+}
+#kontakt + .m-client-band .m-client-access {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+#kontakt + :is(.m-client-band, .strip) :is(h2, h3) { color: var(--m-heading); }
+#kontakt + :is(.m-client-band, .strip) p { color: var(--m-body); }
+#kontakt + :is(.m-client-band, .strip) :is(.m-client-entry, .centry) {
+  color: var(--accent-earth, #743627);
+  border: 1.5px dashed currentColor;
+  font-weight: 700;
+  font-size: .8125rem;
+  letter-spacing: .09em;
+  background: transparent;
+}
+#kontakt + .m-client-band .m-client-entry {
+  max-width: 7.5rem;
+  text-wrap: balance;
+}
+@media (min-width: 600px) {
+  #kontakt + .m-client-band .m-client-entry {
+    max-width: none;
+    padding-inline: 20px;
+  }
+}
+@container m-chapter (max-width: 20rem) {
+  #kontakt + .m-client-band .m-client-access { grid-template-columns: minmax(0, 1fr); }
+  #kontakt + .m-client-band .m-client-access :is(h3, p, .m-client-entry) { grid-area: auto; }
+  #kontakt + .m-client-band .m-client-entry { max-width: none; margin-top: 8px; }
+}
+#kontakt + :is(.m-client-band, .strip) :is(.m-client-entry, .centry):hover {
+  color: #fff8ed;
+  background: var(--accent-earth, #743627);
+  border-color: var(--accent-earth, #743627);
+}
+#kontakt + :is(.m-client-band, .strip) a:focus-visible {
+  outline: 2px solid #743627;
+  outline-offset: 4px;
+}
+#kontakt + .strip .centry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: 999px;
 }
 
 /* The stray fibres occupy a thin part of the original artwork. Crop around
@@ -110,6 +217,10 @@
   -webkit-mask-composite: xor, source-over;
   mask-composite: exclude, add;
 }
+:is(.preview-work-story, [data-collaboration-v99]) #kontakt::before {
+  height: calc(var(--paper-lead) + var(--edge-depth));
+  --edge-y: calc(var(--paper-lead) + var(--edge-depth) * .5 - var(--edge-art) * var(--edge-line));
+}
 #kdo-te-povede.preview-work-about::after,
 #kdo-te-povede + .collaboration-proof-v919::after,
 :is(.preview-work-story, [data-collaboration-v99]) #kontakt::after {
@@ -126,7 +237,7 @@
   --edge-art: 200px;
   --edge-width: 160%;
 }
-/* The copper section now paints the entire exit into the desktop footer. */
+/* The client entry and footer share one continuous paper surface. */
 @media (min-width: 900px) {
   html #root main:has(> [data-collaboration-v99] #kontakt) + footer.footer--linen::before {
     content: none;

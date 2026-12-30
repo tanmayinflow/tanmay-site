@@ -3367,7 +3367,7 @@ function HomeCollabPreview({ lang }: any) {
 
 function HomeBookingPreview({ lang, collaboration=false }: any) {
   const c=(pair:readonly string[])=>previewText(pair,lang);
-  return <section className={collaboration?"site-linen contact-coda":"home-booking"} id={collaboration?"kontakt":"rezervace"} aria-labelledby="h-booking"><div className="wrap"><div className="booking-inner"><p className="booking-kicker label rv">{L("První krok","First step")}</p><h2 className="h-display h2 rv d1" id="h-booking">{c(p.closingTitle)}</h2><p className="booking-lead rv d2">{c(collaboration ? p.workClosingLead : p.closingLead)}</p><div className="booking-actions rv d3"><div><a className="contact-action contact-action--primary" href={previewWhatsApp(lang,true)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/><span>{c(p.firstCta)}</span></a></div><a className="contact-action" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>{c(p.closingCallCta)}</a><a className="contact-action" href={previewMail(lang)}><IconMail/>{c(p.closingEmailCta)}</a></div>{collaboration&&<a href={IG_URL} target="_blank" rel="noopener noreferrer">Instagram</a>}</div></div></section>;
+  return <section className={collaboration?"site-linen contact-coda":"home-booking"} id={collaboration?"kontakt":"rezervace"} aria-labelledby="h-booking"><div className="wrap"><div className="booking-inner"><p className="booking-kicker label rv">{L("První krok","First step")}</p><h2 className="h-display h2 rv d1" id="h-booking">{c(p.closingTitle)}</h2><p className="booking-lead rv d2">{c(collaboration ? p.workClosingLead : p.closingLead)}</p><div className="booking-actions rv d3"><div><a className="contact-action contact-action--primary" href={previewWhatsApp(lang,true)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/><span>{c(p.firstCta)}</span></a></div><a className="contact-action" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>{c(p.closingCallCta)}</a><a className="contact-action" href={previewMail(lang)}><IconMail/>{c(p.closingEmailCta)}</a></div></div></div></section>;
 }
 
 function PageHomePreview({ lang }: any) {
@@ -3412,7 +3412,9 @@ function PageSpolupracePreview({ lang }: any) {
       </div></div>
     </div>
 
-<CollaborationFaq lang={lang} preview/><CollaborationPricing lang={lang} preview/><HomeBookingPreview lang={lang} collaboration/></div>;
+<CollaborationFaq lang={lang} preview/><CollaborationPricing lang={lang} preview/><HomeBookingPreview lang={lang} collaboration/>
+    <ClientStrip lang={lang} />
+  </div>;
 }
 
 export default function App() {

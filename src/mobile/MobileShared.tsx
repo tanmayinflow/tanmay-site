@@ -4,7 +4,7 @@ import { previewText, previewWhatsApp, previewMail } from "../preview-copy";
 import { mobilePreviewCopy as p } from "./PreviewDetails";
 import { useId, useLayoutEffect, useRef } from 'react';
 import { BrandWordmark } from '../components/FinalArtwork';
-import { WHATSAPP_URL, MAIL, CLIENT_APP_URL, routePath, IG_URL } from '../site.js';
+import { WHATSAPP_URL, MAIL, CLIENT_APP_URL, routePath } from '../site.js';
 import { copy, Photo, Mineral, MessageIcon, MailIcon, MaterialEdge } from './MobileElements';
 import { RichText } from './MobileRichText';
 import { mobileText as t } from './mobile-copy';
@@ -61,7 +61,16 @@ export function MobileContact({lang, home=false, collaboration=false, preview=fa
   const source=collaboration?'PageSpoluprace':'HomeBooking';
   const whatsapp=preview?previewWhatsApp(lang,true):WHATSAPP_URL+'?text='+encodeURIComponent(copy(source,0,lang));
   const mail=preview?previewMail(lang):'mailto:'+MAIL+'?subject='+encodeURIComponent(copy(source,1,lang))+'&body='+encodeURIComponent(copy(source,2,lang));
-  return <section className="m-chapter m-contact" id={home?'rezervace':'kontakt'} aria-labelledby={headingId}><div className="m-inner"><div className="m-contact-target" data-mobile-contact-target="" style={{scrollMarginTop:'max(16px, env(safe-area-inset-top, 0px))'}}><p className="m-eyebrow">{c(3)}</p><h2 id={headingId} tabIndex={-1}>{collaboration&&!preview?copy('PageSpoluprace',38,lang):c(4)}</h2><p className="m-lead"><RichText>{c(5)}</RichText></p><div className="m-contact-actions"><a className="m-contact-main" href={whatsapp} target="_blank" rel="noopener noreferrer">{c(6)}<MessageIcon /></a>{preview&&<><a className="m-contact-mail" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><MessageIcon/>{previewText(p.closingCallCta,lang)}</a></>}<a className="m-contact-mail" href={mail}><MailIcon/>{c(7)}</a></div>{preview&&collaboration&&<a className="m-text-link" href={IG_URL} target="_blank" rel="noopener noreferrer">Instagram</a>}</div><ClientAccess lang={lang}/></div></section>;
+  const separateClients = collaboration && preview;
+  const clients = <ClientAccess lang={lang}/>;
+  return <>
+    <section className="m-chapter m-contact" id={home?'rezervace':'kontakt'} aria-labelledby={headingId}><div className="m-inner"><div className="m-contact-target" data-mobile-contact-target="" style={{scrollMarginTop:'max(16px, env(safe-area-inset-top, 0px))'}}><p className="m-eyebrow">{c(3)}</p><h2 id={headingId} tabIndex={-1}>{collaboration&&!preview?copy('PageSpoluprace',38,lang):c(4)}</h2><p className="m-lead"><RichText>{c(5)}</RichText></p><div className="m-contact-actions"><a className="m-contact-main" href={whatsapp} target="_blank" rel="noopener noreferrer">{c(6)}<MessageIcon /></a>{preview&&<><a className="m-contact-mail" href={previewWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><MessageIcon/>{previewText(p.closingCallCta,lang)}</a></>}<a className="m-contact-mail" href={mail}><MailIcon/>{c(7)}</a></div></div>
+      {!separateClients && clients}
+    </div></section>
+    {separateClients && <div className="m-chapter m-client-band">
+      <div className="m-inner">{clients}</div>
+    </div>}
+  </>;
 }
 export function MobileClosing({lang}:{lang:string}) {
   return <section className="m-closing"><MaterialEdge/><div className="m-inner"><BrandWordmark /><p className="m-closing-meaning">{copy('Closing',0,lang)}</p><p className="m-closing-stance">{copy('Closing',1,lang)}</p></div></section>;

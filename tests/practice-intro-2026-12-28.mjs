@@ -2,6 +2,27 @@ import { createHash } from 'node:crypto';
 
 // Exact Czech and English changes since the 27 December release.
 export const introChanges = {
+  "src/mobile/MobileShared.tsx": {
+    "edits": [
+      {
+        "before": "CLIENT_APP_URL, routePath, IG_URL",
+        "after": "CLIENT_APP_URL, routePath"
+      },
+      {
+        "before": "{c(7)}</a></div>{preview&&collaboration&&<a className=\"m-text-link\" href={IG_URL} target=\"_blank\" rel=\"noopener noreferrer\">Instagram</a>}</div>",
+        "after": "{c(7)}</a></div></div>"
+      },
+      {
+        "before": "  return <section className=\"m-chapter m-contact\"",
+        "after": "  const separateClients = collaboration && preview;\n  const clients = <ClientAccess lang={lang}/>;\n  return <>\n    <section className=\"m-chapter m-contact\""
+      },
+      {
+        "before": "</div><ClientAccess lang={lang}/></div></section>;\r",
+        "after": "</div>\n      {!separateClients && clients}\n    </div></section>\n    {separateClients && <div className=\"m-chapter m-client-band\">\n      <div className=\"m-inner\">{clients}</div>\n    </div>}\n  </>;"
+      }
+    ],
+    "sha": "2f975a4a1bbf20a96936d89e2213dc4fd47bd4f4e5633dfa0bf5923a26aee35c"
+  },
   "src/mobile/approved-content.ts": {
     "edits": [
       {
@@ -86,11 +107,19 @@ export const introChanges = {
   "src/App.tsx": {
     "edits": [
       {
+        "before": "{c(p.closingEmailCta)}</a></div>{collaboration&&<a href={IG_URL} target=\"_blank\" rel=\"noopener noreferrer\">Instagram</a>}</div></div></section>;",
+        "after": "{c(p.closingEmailCta)}</a></div></div></div></section>;"
+      },
+      {
+        "before": "<HomeBookingPreview lang={lang} collaboration/></div>;",
+        "after": "<HomeBookingPreview lang={lang} collaboration/>\n    <ClientStrip lang={lang} />\n  </div>;"
+      },
+      {
         "before": "<p className=\"page-intro rv d1\">{E(...approved.PagePraxe[14])}</p>",
         "after": "<div className=\"page-intro rv d1\"><PracticeAnchorText text={L(...approved.PagePraxe[14])}/></div>"
       }
     ],
-    "sha": "0577787b760df43190f908d2c6b97006d930d203aed1cbb68388fc05c2936143"
+    "sha": "440a42eba01ec05be7f3ebec4428a0b67523e6f2d0ed6cd4932e8b0b295d9ac5"
   },
   "src/mobile/MobilePractice.tsx": {
     "edits": [
