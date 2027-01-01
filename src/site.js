@@ -42,9 +42,9 @@ export const POSTS = [];
 export const ROUTES = [
   {
     id: "home",
-    nav: false,
+    nav: true,
     path: { cs: "/", en: "/en/" },
-    label: { cs: "Domů", en: "Home" },
+    label: { cs: "Úvod", en: "Home" },
     title: {
       cs: "Osobní trenér v Praze | Kryštof Švec · Tanmay Practice",
       en: "Personal trainer in Prague | Kryštof Švec · Tanmay Practice",

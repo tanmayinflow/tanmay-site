@@ -2,8 +2,29 @@ import { createHash } from 'node:crypto';
 
 // Exact Czech and English changes since the 27 December release.
 export const introChanges = {
+  "src/mobile/MobileAbout.tsx": {
+    "edits": [
+      {
+        "before": "    <MobileHero page=\"about\" lang={lang}/>\r\n    <div id=\"mobilni-obsah\" className=\"m-about-intro-copy\"><div className=\"m-inner\"><p><StoryIntroText lang={lang}/></p><a className=\"m-text-link preview-story-cta\" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></div></div>",
+        "after": "    <div className=\"m-about-opening\">\r\n      <MobileHero page=\"about\" lang={lang}/>\r\n      <div id=\"mobilni-obsah\" className=\"m-about-intro-copy\"><div className=\"m-inner\"><p><StoryIntroText lang={lang}/></p><a className=\"m-text-link preview-story-cta\" href={routePath('spoluprace',lang)}>{lang==='en'?'Ways to work together':'Možnosti spolupráce'}</a></div></div>\r\n    </div>"
+      }
+    ],
+    "sha": "4aa83629b2dc1b3284ad3e39224cd27e72837bbcdf55fa1cfca84275e7e8570a"
+  },
   "src/mobile/MobileShared.tsx": {
     "edits": [
+      {
+        "before": "page!=='practice'&&<Mineral",
+        "after": "!about&&!practice&&<Mineral"
+      },
+      {
+        "before": "(lang==='en'?'Kryštof Švec, a portrait in a plain black T-shirt.':'Kryštof Švec, portrét v černém tričku bez potisku.')",
+        "after": "aboutPortraitAlt[lang==='en'?1:0]"
+      },
+      {
+        "before": "import { copy, Photo, Mineral, MessageIcon, MailIcon, MaterialEdge }",
+        "after": "import { copy, Photo, aboutPortraitAlt, Mineral, MessageIcon, MailIcon, MaterialEdge }"
+      },
       {
         "before": "CLIENT_APP_URL, routePath, IG_URL",
         "after": "CLIENT_APP_URL, routePath"
@@ -21,7 +42,7 @@ export const introChanges = {
         "after": "</div>\n      {!separateClients && clients}\n    </div></section>\n    {separateClients && <div className=\"m-chapter m-client-band\">\n      <div className=\"m-inner\">{clients}</div>\n    </div>}\n  </>;"
       }
     ],
-    "sha": "2f975a4a1bbf20a96936d89e2213dc4fd47bd4f4e5633dfa0bf5923a26aee35c"
+    "sha": "e4d2ddc050d91ae97f5738686d2c8acd037fd7c177c9ff75e1009bb517548090"
   },
   "src/mobile/approved-content.ts": {
     "edits": [
@@ -107,6 +128,18 @@ export const introChanges = {
   "src/App.tsx": {
     "edits": [
       {
+        "before": "import MobileAbout from \"./mobile/MobileAbout\";",
+        "after": "import MobileAbout from \"./mobile/MobileAbout\";\nimport { Photo, aboutPortraitAlt } from \"./mobile/MobileElements\";\nimport \"./about-portrait.css\";"
+      },
+      {
+        "before": "function AboutHeroPortrait() {\n  const [stage,setStage] = useState<\"webp\" | \"png\" | \"gone\">(\"webp\");\n  if(stage === \"gone\") return null;\n  const base = \"/media/about-v9-12c/about-portrait\";\n  return <figure className=\"about-portrait-v912b\">\n    <img src={stage === \"webp\" ? base + \"-1025.webp\" : base + \"-native.png\"}\n      srcSet={stage === \"webp\" ? [480,720,960,1025].map(w => base + \"-\" + w + \".webp \" + w + \"w\").join(\", \") : undefined}\n      sizes=\"(min-width:1440px) 720px, (min-width:900px) 52vw, (min-width:600px) 580px, 100vw\"\n      width={1025} height={1417} loading=\"eager\" decoding=\"async\" fetchPriority=\"high\"\n      alt={L(\"Kryštof Švec, portrét v černém tričku.\",\"Kryštof Švec, portrait in a black T-shirt.\")}\n      onError={() => setStage(s => s === \"webp\" ? \"png\" : \"gone\")} />\n  </figure>;\n}",
+        "after": "function AboutHeroPortrait() {\n  return <Photo asset=\"about\" className=\"about-portrait-v912b\" alt={L(...aboutPortraitAlt)} eager />;\n}"
+      },
+      {
+        "before": "/* Veřejná navigace je záměrně kratší než route mapa. Praxe zůstává\n   dostupná z Home a jako přímá route, ale není další rozhodnutí v headeru. */\nconst PRIMARY_NAV_IDS = [\"spoluprace\", \"pribeh\", \"praxe\"];",
+        "after": "const PRIMARY_NAV_IDS = [\"home\", \"spoluprace\", \"pribeh\", \"praxe\"];"
+      },
+      {
         "before": "{c(p.closingEmailCta)}</a></div>{collaboration&&<a href={IG_URL} target=\"_blank\" rel=\"noopener noreferrer\">Instagram</a>}</div></div></section>;",
         "after": "{c(p.closingEmailCta)}</a></div></div></div></section>;"
       },
@@ -119,7 +152,7 @@ export const introChanges = {
         "after": "<div className=\"page-intro rv d1\"><PracticeAnchorText text={L(...approved.PagePraxe[14])}/></div>"
       }
     ],
-    "sha": "440a42eba01ec05be7f3ebec4428a0b67523e6f2d0ed6cd4932e8b0b295d9ac5"
+    "sha": "47f1d7a977c30c8ee252d1d102877bb0379012fc05292ac41f9cdf3558424be6"
   },
   "src/mobile/MobilePractice.tsx": {
     "edits": [
@@ -269,6 +302,50 @@ export const introChanges = {
       }
     ],
     "sha": "33c6d327e99b978f92cb5df06398d4288acebad4f5cf8e335df5560b57d7c8b4"
+  },
+  "src/site.js": {
+    "edits": [
+      {
+        "before": "label: { cs: \"Domů\", en: \"Home\" }",
+        "after": "label: { cs: \"Úvod\", en: \"Home\" }"
+      },
+      {
+        "before": "id: \"home\",\n    nav: false,",
+        "after": "id: \"home\",\n    nav: true,"
+      }
+    ],
+    "sha": "2844830ae12b77997b8dfdcdea996b38fa071b94c911c5decd197ef1d7d2f7cb"
+  },
+  "src/mobile/mobile-copy.ts": {
+    "edits": [
+      {
+        "before": "home: ['Domů', 'Home']",
+        "after": "home: ['Úvod', 'Home']"
+      }
+    ],
+    "sha": "d040642cec7e0d9a8ca84035ef0b109c09fa687db5f5eb8f26f8556dcc080667"
+  },
+  "src/mobile/MobileSite.tsx": {
+    "edits": [
+      {
+        "before": "['praxe','practice'],['pribeh','about']",
+        "after": "['pribeh','about'],['praxe','practice']"
+      }
+    ],
+    "sha": "1e96b40336c70619425812def780e96b6f56baef85576565ad3044322cdb853b"
+  },
+  "src/mobile/MobileElements.tsx": {
+    "edits": [
+      {
+        "before": "  about: {src:'/media/about-v9-12c/about-portrait-1025.webp',fallback:'/media/about-v9-12c/about-portrait-native.png',widths:[480,720,960,1025],prefix:'/media/about-v9-12c/about-portrait-',width:1025,height:1417},",
+        "after": "  about: {src:'/media/site/about-portrait-sunset.jpg',width:2048,height:1655},"
+      },
+      {
+        "before": "export const mobileAssets = {",
+        "after": "export const aboutPortraitAlt = ['Kryštof Švec u moře při západu slunce.', 'Kryštof Švec by the sea at sunset.'] as const;\nexport const mobileAssets = {"
+      }
+    ],
+    "sha": "a16d5be04f016d3315ea8024e2a510eec74bc0cc36a3e8d9ced8cd061d3747e3"
   }
 };
 

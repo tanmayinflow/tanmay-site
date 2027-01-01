@@ -42,6 +42,8 @@ import MobileHome from "./mobile/MobileHome";
 import MobileCollaboration from "./mobile/MobileCollaboration";
 import MobilePractice, { PracticeDefinition, PracticeInvitation, PracticeMeaningDetails, PracticeReflectionBody, PracticeSessionClosing, PracticeSessionIntro, PracticeSessionText } from "./mobile/MobilePractice";
 import MobileAbout from "./mobile/MobileAbout";
+import { Photo, aboutPortraitAlt } from "./mobile/MobileElements";
+import "./about-portrait.css";
 import { approved, approvedLists } from "./mobile/approved-content";
 import { PracticeAnchorText, PracticePresence } from "./mobile/MobilePracticeAnchors";
 import { BrandWordmark, ThreeAnchorsArtwork, TanmayCalligraphy } from "./components/FinalArtwork";
@@ -77,9 +79,7 @@ import {
 // ----------------------------------------------------------------------
 let LANG = "cs";
 
-/* Veřejná navigace je záměrně kratší než route mapa. Praxe zůstává
-   dostupná z Home a jako přímá route, ale není další rozhodnutí v headeru. */
-const PRIMARY_NAV_IDS = ["spoluprace", "pribeh", "praxe"];
+const PRIMARY_NAV_IDS = ["home", "spoluprace", "pribeh", "praxe"];
 const PRIMARY_NAV = PRIMARY_NAV_IDS
   .map((id) => ROUTES.find((r: any) => r.id === id))
   .filter(Boolean) as any[];
@@ -2945,17 +2945,7 @@ function PagePraxe({ lang }: any) {
 // ----------------------------------------------------------------------
 
 function AboutHeroPortrait() {
-  const [stage,setStage] = useState<"webp" | "png" | "gone">("webp");
-  if(stage === "gone") return null;
-  const base = "/media/about-v9-12c/about-portrait";
-  return <figure className="about-portrait-v912b">
-    <img src={stage === "webp" ? base + "-1025.webp" : base + "-native.png"}
-      srcSet={stage === "webp" ? [480,720,960,1025].map(w => base + "-" + w + ".webp " + w + "w").join(", ") : undefined}
-      sizes="(min-width:1440px) 720px, (min-width:900px) 52vw, (min-width:600px) 580px, 100vw"
-      width={1025} height={1417} loading="eager" decoding="async" fetchPriority="high"
-      alt={L("Kryštof Švec, portrét v černém tričku.","Kryštof Švec, portrait in a black T-shirt.")}
-      onError={() => setStage(s => s === "webp" ? "png" : "gone")} />
-  </figure>;
+  return <Photo asset="about" className="about-portrait-v912b" alt={L(...aboutPortraitAlt)} eager />;
 }
 function AboutHeroMineral() {
   // V9.12E: unique supplied outline, separate from the locked Home silhouette.

@@ -34,11 +34,12 @@ export function TextLink({ href, children, down = false, arrow = false }: { href
   return <a className="m-text-link" href={href}>{children}{arrow&&<Arrow down={down} />}</a>;
 }
 type Asset = { src: string; fallback?: string; widths?: readonly number[]; prefix?: string; width: number; height: number };
+export const aboutPortraitAlt = ['Kryštof Švec u moře při západu slunce.', 'Kryštof Švec by the sea at sunset.'] as const;
 export const mobileAssets = {
   home: { src: '/media/home-v9-1/portrait-home-1153.webp', widths: [480,720,960,1153], prefix: '/media/home-v9-1/portrait-home-', width: 1153, height: 1364 },
   collaboration: { src: '/media/collaboration-v9-8/collaboration-hero-1086.webp', widths: [540,720,1086], prefix: '/media/collaboration-v9-8/collaboration-hero-', width:1086,height:1448 },
   practice: {src: '/media/practice-v9-6-3/practice-rock-native.webp', fallback: '/media/practice-v9-6-3/practice-rock-native.png',width:810,height:902},
-  about: {src:'/media/about-v9-12c/about-portrait-1025.webp',fallback:'/media/about-v9-12c/about-portrait-native.png',widths:[480,720,960,1025],prefix:'/media/about-v9-12c/about-portrait-',width:1025,height:1417},
+  about: {src:'/media/site/about-portrait-sunset.jpg',width:2048,height:1655},
   salto: {src:'/media/home-v9-4/salto-bw-1385.webp',width:1385,height:862},
   handstand: {src:'/media/material/handstand-cutout-bw.webp',width:522,height:1400},
   earthField: {src:'/media/material/field-earth.webp',width:684,height:1100},

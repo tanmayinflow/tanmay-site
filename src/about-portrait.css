@@ -1,0 +1,197 @@
+/* The mask and photograph are sized independently. Positions and edge
+   bands come from the two selected crops of the 2048 × 1655 original. */
+/* Ink · zoom 70%, pan -12/13, top 12%, frame 94%, feather 30% */
+.about-hero-v912b,
+.m-hero--about {
+  --portrait-mask: url("/media/site/about-ink-30.svg");
+  --portrait-scale: 0.7;
+  --portrait-size: 0.94;
+  --portrait-gap: 0.12;
+  --portrait-left: 3.328822%;
+  --portrait-top: 18.64%;
+  --portrait-extend: -8%;
+  --portrait-bands: 27.9cqw 21.9468cqw 23.91cqw 15.2268cqw;
+  --portrait-tone: linear-gradient(to bottom, #000 76.068966%, rgb(0 0 0 / 0.919384) 83.564138%, rgb(0 0 0 / 0.81252) 93.103448%);
+  --portrait-horizon: linear-gradient(to bottom, #000 44.689655%, transparent 62.189655%);
+  --portrait-blend: linear-gradient(to bottom, transparent, #000 4.2%, #000 88%, transparent),
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+
+@media (min-width: 560px) {
+  /* Ink · zoom 61%, pan -12/-3, top 5%, frame 96%, feather 32% */
+  .about-hero-v912b,
+  .m-hero--about {
+    --portrait-mask: url("/media/site/about-ink-32.svg");
+    --portrait-scale: 0.61;
+    --portrait-size: 0.96;
+    --portrait-gap: 0.05;
+    --portrait-left: 8.897402%;
+    --portrait-top: 18.66%;
+    --portrait-extend: -8%;
+    --portrait-bands: 27.758cqw 27.0142cqw 32.305cqw 20.2942cqw;
+    --portrait-tone: linear-gradient(to bottom, #000 69.258621%, rgb(0 0 0 / 0.753343) 79.750345%, rgb(0 0 0 / 0.42638) 93.103448%);
+    --portrait-horizon: linear-gradient(to bottom, #000 41.913793%, transparent 57.163793%);
+    --portrait-blend: linear-gradient(to bottom, transparent, #000 4.2%, #000 88%, transparent),
+      linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+
+.site-page[data-secondary-v8] .about-hero-v912b .about-portrait-v912b.m-photo,
+.tm-mobile[data-mobile-version=M10] .m-hero.m-hero--about .m-hero-photo {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  inset: 0 auto auto 0;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  border-radius: 0;
+  mask-image: var(--portrait-mask);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* Extend only the edges behind the photo. The sky needs less blur than
+   the foreground. All lengths follow the frame, including on resize. */
+:is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo)::before,
+:is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo)::after {
+  content: "";
+  position: absolute;
+  inset: var(--portrait-extend);
+  border: solid transparent;
+  border-width: var(--portrait-bands);
+  border-image: url("/media/site/about-portrait-sunset.jpg") 1.8% 4.5% 6.5% 4.5% fill / 1 / 0 stretch;
+  filter: blur(2.5cqw);
+  mask-image: var(--portrait-tone);
+  z-index: 0;
+  pointer-events: none;
+}
+:is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo)::after {
+  filter: blur(1.05cqw);
+  mask-image: var(--portrait-horizon);
+}
+
+.site-page[data-secondary-v8] .about-hero-v912b .about-portrait-v912b.m-photo img,
+.tm-mobile[data-mobile-version=M10] .m-about-opening .m-hero.m-hero--about .m-hero-photo img {
+  position: absolute;
+  inset: var(--portrait-top) auto auto var(--portrait-left);
+  z-index: 1;
+  max-width: none;
+  height: calc(100% * var(--portrait-scale));
+  width: calc(100% * var(--portrait-scale) * 2048 / 1655);
+  object-fit: cover;
+  transform: none;
+  mask-image: var(--portrait-blend);
+  mask-composite: intersect;
+}
+.site-page[data-secondary-v8] .about-hero-v912b .about-hero-mineral-v912b,
+.tm-mobile[data-mobile-version=M10] .m-hero.m-hero--about > .m-hero-scene > .m-material-edge {
+  display: none;
+}
+/* Keep the portrait and the introduction together on tall tablets.
+   Other pages retain their full-height opening. */
+@media (min-width: 900px) and (max-aspect-ratio: 3/2),
+       (min-width: 900px) and (max-width: 1099px) {
+  .site-page[data-secondary-v8] .about-hero-v912b {
+    --hero-scene-v913: clamp(460px, 49vw, 790px);
+    --hero-paper-height: 0px;
+  }
+  .site-page[data-secondary-v8] .about-hero-v912b .about-hero-proof-v912b .proof-row {
+    padding-top: 0;
+  }
+  .site-page[data-secondary-v8] .about-hero-v912b + .page-section {
+    padding-top: clamp(32px, 4vw, 56px);
+  }
+}
+@media (min-width: 900px) {
+  .site-page[data-secondary-v8] .about-hero-v912b .page-hero-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .site-page[data-secondary-v8] .about-hero-v912b .about-hero-copy {
+    grid-column: 2;
+    padding-bottom: var(--hero-paper-height);
+  }
+  .site-page[data-secondary-v8] .about-hero-v912b .about-portrait-v912b.m-photo {
+    --diameter: calc(min(49vw, var(--hero-scene-v913) - 16px, 780px) * var(--portrait-size));
+    width: var(--diameter);
+    height: var(--diameter);
+    top: calc((var(--hero-scene-v913) - var(--diameter)) * var(--portrait-gap));
+    left: calc(50% - min(22vw, var(--hero-scene-v913) * .53, 465px) - var(--diameter) / 2);
+  }
+}
+@media (max-width: 559px) {
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: calc(12vw * var(--portrait-gap)) 0 0;
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-identity {
+    text-align: left;
+    padding: 8px var(--m-gutter) 0;
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-scene {
+    order: -1;
+    flex: none;
+    align-self: center;
+    width: calc(100% * var(--portrait-size));
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-intro-copy {
+    padding-top: 12px;
+  }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  .tm-mobile[data-mobile-version=M10] .m-about-opening {
+    display: grid;
+    grid-template-columns: 50% minmax(0, 1fr);
+    padding-top: clamp(14px, 3vw, 30px);
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about {
+    display: contents;
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-scene {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+    justify-self: center;
+    width: calc(100% * var(--portrait-size));
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-identity {
+    grid-area: 1 / 2;
+    text-align: left;
+    align-self: end;
+    padding: 0 var(--m-gutter);
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about .m-hero-identity h1 {
+    font-size: clamp(2rem, 5.7vw, 3rem);
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-intro-copy {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+  @media (max-height: 500px) {
+    /* Keep quick contact over the portrait column, clear of the text. */
+    .tm-mobile[data-mobile-version=M10][data-page=pribeh] .m-dock {
+      right: 50%;
+    }
+    .tm-mobile[data-mobile-version=M10][data-page=pribeh] .m-dock-primary {
+      flex-shrink: 1;
+    }
+    .tm-mobile[data-mobile-version=M10] .m-about-opening {
+      grid-template-rows: auto 1fr;
+      padding-top: 12px;
+    }
+    .tm-mobile[data-mobile-version=M10] .m-about-intro-copy {
+      padding-top: 10px;
+    }
+    .tm-mobile[data-mobile-version=M10] .m-about-intro-copy .preview-story-cta {
+      margin-top: 0;
+      padding-block: 10px;
+    }
+  }
+}

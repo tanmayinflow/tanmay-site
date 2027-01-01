@@ -80,7 +80,7 @@ export default function MobileSite({ loc, children, preview=false }: { loc: Loca
   const contactId = preview ? (routeId==='home'?'rezervace':'kontakt') : ['home','spoluprace','praxe','pribeh'].includes(routeId) ? 'rezervace' : 'kontakt';
   const contactHref = preview ? '#'+contactId : ['spoluprace','praxe','pribeh'].includes(routeId) ? routePath('home',lang)+'#rezervace' : '#'+contactId;
   const toContact = useMobileContactScroll({root,dock,contactId,routeKey:routeId+lang+(loc.postId||'')});
-  const nav = [['home','home'],['spoluprace','collaboration'],['praxe','practice'],['pribeh','about']] as const;
+  const nav = [['home','home'],['spoluprace','collaboration'],['pribeh','about'],['praxe','practice']] as const;
   const finishClose = useCallback(() => {
     clearTimeout(closeTimer.current);
     menu.current?.close();

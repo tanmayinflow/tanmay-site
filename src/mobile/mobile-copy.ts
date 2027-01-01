@@ -27,7 +27,7 @@ export const mobileCopy = {
   browse: ['Posuň a prohlédni další', 'Swipe to explore'],
   previous: ['Předchozí možnost', 'Previous option'],
   next: ['Další možnost', 'Next option'],
-  home: ['Domů', 'Home'],
+  home: ['Úvod', 'Home'],
   collaboration: ['Spolupráce', 'Work with me'],
   practice: ['Praxe', 'Practice'],
   about: ['O mně', 'About me'],

@@ -5,7 +5,7 @@ import { mobilePreviewCopy as p } from "./PreviewDetails";
 import { useId, useLayoutEffect, useRef } from 'react';
 import { BrandWordmark } from '../components/FinalArtwork';
 import { WHATSAPP_URL, MAIL, CLIENT_APP_URL, routePath } from '../site.js';
-import { copy, Photo, Mineral, MessageIcon, MailIcon, MaterialEdge } from './MobileElements';
+import { copy, Photo, aboutPortraitAlt, Mineral, MessageIcon, MailIcon, MaterialEdge } from './MobileElements';
 import { RichText } from './MobileRichText';
 import { mobileText as t } from './mobile-copy';
 import { MobileVajraBell } from './MobileVajraBell';
@@ -40,10 +40,10 @@ export function MobileHero({ page, lang, preview=false }: {page:'home'|'collabor
   const subtitle=preview ? previewText(page==='home'?p.homeKicker:p.workTitle,lang) : page==='home'?copy('Opening',0,lang):page==='collaboration'?copy('PageSpoluprace',5,lang):page==='practice'?copy('PagePraxe',3,lang):null;
   const intro=page==='practice'?copy('PagePraxe',2,lang):null;
   const benefits=lang==='en'?['Confidence in your body','Joy in your heart','Movement in your life']:['Jistota v těle','Radost v srdci','Pohyb v životě'];
-  const alt=page==='home'?copy('Opening',4,lang):page==='collaboration'?copy('PageSpoluprace',8,lang):page==='practice'?copy('PagePraxe',4,lang):(lang==='en'?'Kryštof Švec, a portrait in a plain black T-shirt.':'Kryštof Švec, portrét v černém tričku bez potisku.');
+  const alt=page==='home'?copy('Opening',4,lang):page==='collaboration'?copy('PageSpoluprace',8,lang):page==='practice'?copy('PagePraxe',4,lang):aboutPortraitAlt[lang==='en'?1:0];
   return <><header className={'m-hero m-hero--'+(preview&&page==='collaboration'?'home preview-collaboration-hero':page)} ref={hero}>
     <div className="m-hero-identity">{page==='practice'&&<MobileVajraBell/>}<h1 style={practice ? {fontSize:'clamp(1.875rem,9.5vw,2.875rem)',maxWidth:'min(62%, 5.8em)',marginLeft:'auto',textWrap:'balance'} : about ? {gridColumn:'1 / -1'} : undefined}>{page==='home'||about?'Kryštof Švec':topic}</h1>{!about&&!practice&&<p className="m-hero-service" style={preview && page === 'collaboration' ? { whiteSpace: 'pre-line' } : undefined}>{subtitle}</p>}{page==='collaboration'&&!preview&&<p className="m-hero-intro m-hero-benefits">{benefits.map(benefit=><span key={benefit}>{benefit}</span>)}</p>}{intro&&<p className="m-hero-intro"><RichText>{intro}</RichText></p>}{practice&&<p className="m-hero-service">{subtitle}</p>}</div>
-    <div className="m-hero-scene">{page!=='practice'&&<Mineral kind={preview&&page==='collaboration'?'home':page}/>} {page==='collaboration'?(preview?<Photo asset="home" alt={copy('Opening',4,lang)} eager className="m-hero-photo"/>:<MobileCollaborationPortrait alt={alt}/>):<>{page==='practice'?<PracticeLsitPhoto lang={lang}/>:<Photo asset={page} alt={alt} eager className="m-hero-photo"/>}</>}<MaterialEdge tone={page==='home'?'dark':'linen'}/></div>
+    <div className="m-hero-scene">{!about&&!practice&&<Mineral kind={preview&&page==='collaboration'?'home':page}/>} {page==='collaboration'?(preview?<Photo asset="home" alt={copy('Opening',4,lang)} eager className="m-hero-photo"/>:<MobileCollaborationPortrait alt={alt}/>):<>{page==='practice'?<PracticeLsitPhoto lang={lang}/>:<Photo asset={page} alt={alt} eager className="m-hero-photo"/>}</>}<MaterialEdge tone={page==='home'?'dark':'linen'}/></div>
   </header>{preview&&page==='collaboration'&&<div className="preview-collab-caption m-inner"><p>{benefits.map(benefit=><span key={benefit}>{benefit}</span>)}</p></div>}{page==='home'&&<div className="m-hero-caption m10-home-caption m-dark"><h2 id="m-home-statement">{preview?previewText(p.homeTitle,lang).split('\n').map(line=><span className="preview-statement-line" key={line}>{line}</span>):copy('Opening',1,lang)}</h2></div>}</>;
 }
 export function MobileProof({lang,preview=false,educationLink=true}:{lang:string;preview?:boolean;educationLink?:boolean}) {
