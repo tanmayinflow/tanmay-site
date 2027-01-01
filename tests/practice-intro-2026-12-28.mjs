@@ -330,9 +330,13 @@ export const introChanges = {
       {
         "before": "['praxe','practice'],['pribeh','about']",
         "after": "['pribeh','about'],['praxe','practice']"
+      },
+      {
+        "before": "    if(dock.current)observer.observe(dock.current);\r\n    if(header.current)observer.observe(header.current);\r\n",
+        "after": "    // Include safe-area padding changes when the phone rotates.\n    if(dock.current)observer.observe(dock.current,{box:'border-box'});\n    if(header.current)observer.observe(header.current,{box:'border-box'});\n"
       }
     ],
-    "sha": "1e96b40336c70619425812def780e96b6f56baef85576565ad3044322cdb853b"
+    "sha": "c282bf48da669aa7019c75dad44afaa8363511ffdbaecc6c39d7e0d269ef9057"
   },
   "src/mobile/MobileElements.tsx": {
     "edits": [

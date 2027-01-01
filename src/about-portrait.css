@@ -1,39 +1,20 @@
-/* The mask and photograph are sized independently. Positions and edge
-   bands come from the two selected crops of the 2048 × 1655 original. */
-/* Ink · zoom 70%, pan -12/13, top 12%, frame 94%, feather 30% */
+/* About uses one crop of the 2048 × 1655 sunset portrait at every width.
+   Zoom 67%, pan +14/+5. Only the frame and the text layout change. */
 .about-hero-v912b,
-.m-hero--about {
-  --portrait-mask: url("/media/site/about-ink-30.svg");
-  --portrait-scale: 0.7;
-  --portrait-size: 0.94;
-  --portrait-gap: 0.12;
-  --portrait-left: 3.328822%;
-  --portrait-top: 18.64%;
-  --portrait-extend: -8%;
-  --portrait-bands: 27.9cqw 21.9468cqw 23.91cqw 15.2268cqw;
-  --portrait-tone: linear-gradient(to bottom, #000 76.068966%, rgb(0 0 0 / 0.919384) 83.564138%, rgb(0 0 0 / 0.81252) 93.103448%);
-  --portrait-horizon: linear-gradient(to bottom, #000 44.689655%, transparent 62.189655%);
+.tm-mobile[data-mobile-version=M10] .m-about-opening {
+  --portrait-mask: url("/media/site/about-ink-31.svg");
+  --portrait-scale: 0.67;
+  --portrait-left: 12.465015%;
+  --portrait-top: 17.9%;
+  --portrait-bands: 27.106cqw 16.356cqw 27.455cqw 24.196cqw;
+  --portrait-tone: linear-gradient(to bottom, #000 73.155172%, rgb(0 0 0 / 0.850231) 81.932414%, rgb(0 0 0 / 0.6517) 93.103448%);
+  --portrait-horizon: linear-gradient(to bottom, #000 43.12069%, transparent 59.87069%);
   --portrait-blend: linear-gradient(to bottom, transparent, #000 4.2%, #000 88%, transparent),
     linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-}
-
-@media (min-width: 560px) {
-  /* Ink · zoom 61%, pan -12/-3, top 5%, frame 96%, feather 32% */
-  .about-hero-v912b,
-  .m-hero--about {
-    --portrait-mask: url("/media/site/about-ink-32.svg");
-    --portrait-scale: 0.61;
-    --portrait-size: 0.96;
-    --portrait-gap: 0.05;
-    --portrait-left: 8.897402%;
-    --portrait-top: 18.66%;
-    --portrait-extend: -8%;
-    --portrait-bands: 27.758cqw 27.0142cqw 32.305cqw 20.2942cqw;
-    --portrait-tone: linear-gradient(to bottom, #000 69.258621%, rgb(0 0 0 / 0.753343) 79.750345%, rgb(0 0 0 / 0.42638) 93.103448%);
-    --portrait-horizon: linear-gradient(to bottom, #000 41.913793%, transparent 57.163793%);
-    --portrait-blend: linear-gradient(to bottom, transparent, #000 4.2%, #000 88%, transparent),
-      linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-  }
+  --portrait-size: 1.3;
+  --portrait-frame-x: -0.32;
+  --portrait-gap: -0.21;
+  --portrait-bottom: calc(var(--portrait-size) + var(--portrait-gap));
 }
 
 .site-page[data-secondary-v8] .about-hero-v912b .about-portrait-v912b.m-photo,
@@ -58,7 +39,7 @@
 :is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo)::after {
   content: "";
   position: absolute;
-  inset: var(--portrait-extend);
+  inset: -8%;
   border: solid transparent;
   border-width: var(--portrait-bands);
   border-image: url("/media/site/about-portrait-sunset.jpg") 1.8% 4.5% 6.5% 4.5% fill / 1 / 0 stretch;
@@ -89,109 +70,272 @@
 .tm-mobile[data-mobile-version=M10] .m-hero.m-hero--about > .m-hero-scene > .m-material-edge {
   display: none;
 }
-/* Keep the portrait and the introduction together on tall tablets.
-   Other pages retain their full-height opening. */
-@media (min-width: 900px) and (max-aspect-ratio: 3/2),
-       (min-width: 900px) and (max-width: 1099px) {
-  .site-page[data-secondary-v8] .about-hero-v912b {
-    --hero-scene-v913: clamp(460px, 49vw, 790px);
-    --hero-paper-height: 0px;
-  }
-  .site-page[data-secondary-v8] .about-hero-v912b .about-hero-proof-v912b .proof-row {
-    padding-top: 0;
-  }
-  .site-page[data-secondary-v8] .about-hero-v912b + .page-section {
-    padding-top: clamp(32px, 4vw, 56px);
-  }
+
+/* Keep the opening within the visible height, including phone safe areas.
+   The header and contact bar are measured in MobileSite. */
+.tm-mobile[data-mobile-version=M10] .m-about-opening {
+  --portrait-space: calc(100svh - var(--m-header-height, 58px) - max(var(--m-dock-height, 76px), 64px + env(safe-area-inset-bottom, 0px)) - 10px);
 }
-@media (min-width: 900px) {
-  .site-page[data-secondary-v8] .about-hero-v912b .page-hero-grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  }
-  .site-page[data-secondary-v8] .about-hero-v912b .about-hero-copy {
-    grid-column: 2;
-    padding-bottom: var(--hero-paper-height);
-  }
-  .site-page[data-secondary-v8] .about-hero-v912b .about-portrait-v912b.m-photo {
-    --diameter: calc(min(49vw, var(--hero-scene-v913) - 16px, 780px) * var(--portrait-size));
-    width: var(--diameter);
-    height: var(--diameter);
-    top: calc((var(--hero-scene-v913) - var(--diameter)) * var(--portrait-gap));
-    left: calc(50% - min(22vw, var(--hero-scene-v913) * .53, 465px) - var(--diameter) / 2);
-  }
-}
+
 @media (max-width: 559px) {
   .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about {
+    /* At full size the name begins 18% above the bottom of the ink frame.
+       On a short screen fit both the frame and two lines of type. */
+    --portrait-mask: url("/media/site/about-ink-30.svg");
+    --portrait-size: 1.2;
+    --portrait-frame-x: -0.29;
+    --portrait-bottom: calc(var(--portrait-size) + var(--portrait-gap));
+    --name-start: calc(var(--portrait-bottom) - 0.18);
+    --name-size: clamp(24px, min(12.4vw, var(--portrait-space) * 0.1165), 69px);
+    --name-limit: calc(var(--portrait-space) - 2.04 * var(--name-size));
+    --portrait-unit: max(50px, min(100vw, var(--portrait-space) / var(--portrait-bottom), var(--name-limit) / var(--name-start)));
     display: flex;
     flex-direction: column;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     height: auto;
     min-height: 0;
-    padding: calc(12vw * var(--portrait-gap)) 0 0;
-  }
-  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-identity {
-    text-align: left;
-    padding: 8px var(--m-gutter) 0;
+    padding: 0;
   }
   .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-scene {
     order: -1;
     flex: none;
-    align-self: center;
-    width: calc(100% * var(--portrait-size));
+    align-self: flex-start;
+    width: calc(var(--portrait-unit) * var(--portrait-size));
+    max-width: none;
     height: auto;
     aspect-ratio: 1;
+    margin-left: calc(var(--portrait-unit) * var(--portrait-frame-x));
+    margin-top: calc(var(--portrait-unit) * var(--portrait-gap));
+    mask-image: radial-gradient(ellipse 52% 47% at 98% 103%, transparent 25%, #000 85%);
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-identity {
+    position: relative;
+    z-index: 2;
+    align-self: stretch;
+    width: 100%;
+    margin-top: calc(min(var(--portrait-unit) * var(--name-start), var(--name-limit)) - var(--portrait-unit) * var(--portrait-bottom));
+    padding: 0 9vw 0 0;
+    text-align: right;
+    justify-items: end;
+  }
+  .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-identity h1 {
+    width: 3.35em;
+    max-width: 100%;
+    margin: 0 0 0 auto;
+    text-align: right;
+    line-height: 1.02;
+    font-size: var(--name-size);
+    white-space: normal;
+    hyphens: none;
+    overflow-wrap: normal;
+    word-break: keep-all;
   }
   .tm-mobile[data-mobile-version=M10] .m-about-intro-copy {
-    padding-top: 12px;
+    padding-top: clamp(17px, 4.7vw, 26px);
+  }
+  @media (min-aspect-ratio: 7/10) {
+    .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about {
+      min-height: calc(100svh - var(--m-header-height, 58px));
+      justify-content: start;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about {
+      --name-size: clamp(24px, min(10vw, var(--portrait-space) * 0.235), 60px);
+      --portrait-unit: max(55px, min(100vw, var(--portrait-space) / var(--portrait-bottom)));
+    }
   }
 }
+
+/* Narrow tablets and landscape phones use the mobile site's markup. */
 @media (min-width: 560px) and (max-width: 899px) {
   .tm-mobile[data-mobile-version=M10] .m-about-opening {
+    --portrait-unit: max(80px, min(54vw, var(--portrait-space) / var(--portrait-bottom)));
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
+    padding: 0;
+    min-height: calc(var(--portrait-unit) * var(--portrait-bottom));
     grid-template-columns: 50% minmax(0, 1fr);
-    padding-top: clamp(14px, 3vw, 30px);
+    grid-template-rows: minmax(0, auto) auto;
+    align-content: center;
   }
   .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about {
     display: contents;
   }
   .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-scene {
-    grid-area: 1 / 1 / 3 / 2;
-    align-self: center;
-    justify-self: center;
-    width: calc(100% * var(--portrait-size));
+    position: absolute;
+    inset: calc(var(--portrait-unit) * var(--portrait-gap)) auto auto calc(var(--portrait-unit) * var(--portrait-frame-x));
+    grid-area: auto;
+    place-self: start;
+    width: calc(var(--portrait-unit) * var(--portrait-size));
+    max-width: none;
     height: auto;
     aspect-ratio: 1;
+    z-index: 0;
   }
   .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about > .m-hero-identity {
+    position: relative;
+    z-index: 2;
     grid-area: 1 / 2;
     text-align: left;
     align-self: end;
-    padding: 0 var(--m-gutter);
+    padding: clamp(14px, 2.4vw, 24px) var(--m-gutter) 0;
   }
   .tm-mobile[data-mobile-version=M10] .m-about-opening > .m-hero.m-hero--about .m-hero-identity h1 {
     font-size: clamp(2rem, 5.7vw, 3rem);
+    hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
   }
-  .tm-mobile[data-mobile-version=M10] .m-about-intro-copy {
+  .tm-mobile[data-mobile-version=M10] .m-about-opening .m-about-intro-copy {
+    position: relative;
+    z-index: 2;
     grid-area: 2 / 2;
     align-self: start;
+    padding-bottom: clamp(10px, 2vw, 20px);
   }
   @media (max-height: 500px) {
-    /* Keep quick contact over the portrait column, clear of the text. */
     .tm-mobile[data-mobile-version=M10][data-page=pribeh] .m-dock {
-      right: 50%;
+      right: clamp(50vw, calc(102vw - (100svh - 144px) / 1.09), min(61vw, 100vw - 272px));
     }
     .tm-mobile[data-mobile-version=M10][data-page=pribeh] .m-dock-primary {
       flex-shrink: 1;
     }
     .tm-mobile[data-mobile-version=M10] .m-about-opening {
-      grid-template-rows: auto 1fr;
-      padding-top: 12px;
+      grid-template-columns: clamp(max(39vw, 272px), calc(var(--portrait-unit) - 2vw), 50vw) minmax(0, 1fr);
+      min-height: calc(100svh - var(--m-header-height, 58px) - 22px);
+      padding-bottom: clamp(0px, 100svh - 360px, 55px);
     }
     .tm-mobile[data-mobile-version=M10] .m-about-intro-copy {
       padding-top: 10px;
+    }
+    .tm-mobile[data-mobile-version=M10] .m-about-opening .m-about-intro-copy .m-inner {
+      max-width: 445px;
+      margin-left: 0;
     }
     .tm-mobile[data-mobile-version=M10] .m-about-intro-copy .preview-story-cta {
       margin-top: 0;
       padding-block: 10px;
     }
   }
+}
+
+/* The wide layout puts the introduction and credentials in the same column. */
+@media (min-width: 900px) {
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b {
+    --portrait-unit: min(1020px, 55vw, (100svh - 67px) / var(--portrait-bottom));
+    --portrait-side: calc(var(--portrait-unit) * var(--portrait-size));
+    --portrait-y: calc(var(--portrait-unit) * var(--portrait-gap));
+    --copy-start: min(55vw, max(min(49vw, var(--portrait-unit) + 6vw), var(--portrait-unit)), 1110px);
+    --hero-paper-height: 0px;
+    --hero-scene-v913: auto;
+    display: grid;
+    grid-template-columns: var(--copy-start) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    position: relative;
+    min-height: calc(var(--portrait-unit) * var(--portrait-bottom));
+    height: auto;
+    padding: clamp(30px, 3.8vw, 64px) 0;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b :is(.about-hero-scene, .about-hero-scene > .wrap, .page-hero-grid) {
+    display: contents;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-portrait-v912b.m-photo {
+    position: absolute;
+    grid-area: auto;
+    inset: auto;
+    top: var(--portrait-y);
+    left: calc(var(--portrait-unit) * var(--portrait-frame-x));
+    height: var(--portrait-side);
+    width: var(--portrait-side);
+    max-width: none;
+    z-index: 0;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b :is(.about-hero-copy, .about-hero-proof-v912b) {
+    grid-column: 2;
+    min-height: 0;
+    margin: 0;
+    width: calc(100% - clamp(34px, 5vw, 110px));
+    max-width: 556px;
+    position: relative;
+    justify-self: start;
+    padding: 0;
+    z-index: 2;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-hero-copy {
+    grid-row: 1;
+    align-self: end;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-hero-copy .label {
+    margin-bottom: clamp(13px, 1.5vw, 24px);
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-hero-copy .act {
+    margin-top: clamp(17px, 2vw, 29px);
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-hero-proof-v912b {
+    grid-row: 2;
+    align-self: start;
+    background: none;
+    padding-top: clamp(25px, 3.2vw, 56px);
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-hero-proof-v912b .wrap {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-hero-proof-v912b .proof-row {
+    margin: 0;
+    padding: 0;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(14px, 1.2vw, 22px) 22px;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .about-hero-proof-v912b .proof-row .proof-item {
+    padding: 0;
+    border: none;
+    min-height: 0;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .proof-row .proof-item--education {
+    grid-column: 1 / -1;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .proof-row .proof-item strong {
+    margin-bottom: 5px;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b .proof-row .proof-item span {
+    margin-top: 2px;
+    line-height: 1.38;
+  }
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b + .page-section {
+    padding-top: clamp(32px, 3.8vw, 62px);
+  }
+}
+@media (min-width: 900px) and (max-aspect-ratio: 4/3) {
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b {
+    padding-block: 30px;
+  }
+}
+@media (min-width: 900px) and (max-height: 590px) {
+  .site-page[data-secondary-v8] .page-hero.about-hero-v912b {
+    --portrait-unit: min(55vw, max(130px, (100svh - 72px) / var(--portrait-bottom)));
+    --copy-start: min(54vw, max(42vw, var(--portrait-unit)));
+    padding-block: 22px;
+    align-content: start;
+  }
+}
+
+/* Avoid tweening dimensions when resizing or rotating the screen. */
+:is(.about-hero-v912b, .about-hero-copy, .about-hero-proof-v912b, .m-about-opening,
+    .m-hero--about, .m-hero--about > .m-hero-scene, .m-hero--about > .m-hero-identity),
+:is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo),
+:is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo) :is(img, picture),
+:is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo)::before,
+:is(.about-portrait-v912b.m-photo, .m-hero--about .m-hero-photo)::after {
+  transition: none;
 }

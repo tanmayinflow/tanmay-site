@@ -123,8 +123,9 @@ export default function MobileSite({ loc, children, preview=false }: { loc: Loca
       if(header.current?.offsetHeight)root.current?.style.setProperty('--m-header-height',`${header.current.offsetHeight}px`);
     };
     const observer=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure);});
-    if(dock.current)observer.observe(dock.current);
-    if(header.current)observer.observe(header.current);
+    // Include safe-area padding changes when the phone rotates.
+    if(dock.current)observer.observe(dock.current,{box:'border-box'});
+    if(header.current)observer.observe(header.current,{box:'border-box'});
     return()=>{cancelAnimationFrame(frame);observer.disconnect();};
   },[]);
   useEffect(()=>{
