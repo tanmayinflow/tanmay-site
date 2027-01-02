@@ -444,7 +444,7 @@ export const approved = {
       "Rehabilitation training is part of my education. It does not, however, replace full physiotherapy care."
     ],
     [
-      "Můj příběh už znáš. Jaký bude ten tvůj?",
+      "Můj příběh už znáš. Jaký je ten tvůj?",
       "You know my story. What will yours be?"
     ],
     [
@@ -698,7 +698,7 @@ export const approvedLists = {
       [
         "01",
         "Parkour a kalistenika",
-        "Parkour proměnil celé město v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě.",
+        "Parkour proměnil celou krajinu v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě.",
         "Parkour and calisthenics",
         "Parkour turned the whole city into my playground. Calisthenics showed me I could spend years discovering new things to do on a single pull-up bar."
       ],
