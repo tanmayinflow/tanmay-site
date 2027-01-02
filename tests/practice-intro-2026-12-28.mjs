@@ -47,6 +47,14 @@ export const introChanges = {
   "src/mobile/approved-content.ts": {
     "edits": [
       {
+        "before": "You know my story. What will yours be?",
+        "after": "You know my story. What’s yours?"
+      },
+      {
+        "before": "Parkour turned the whole city into my playground.",
+        "after": "Parkour turned the whole landscape into my playground."
+      },
+      {
         "before": "Můj příběh už znáš. Jaký bude ten tvůj?",
         "after": "Můj příběh už znáš. Jaký je ten tvůj?"
       },
@@ -131,7 +139,7 @@ export const introChanges = {
         "after": "\"I say I’m going out into nature. As if I’d ever left.\\n\\nI’ve never looked at a tree and thought, “At your age, you should be further along by now.” I sometimes think that about myself.\\n\\nOut in the wild, I remember a few things I’m quick to forget in my own life.\\n\\nThat there’s a time for everything. For growing, ripening, resting and dying.\\n\\nThat nothing lasts forever and nothing comes into being on its own. Even the soil that tree grows in holds a little of the forest that was there long before it.\\n\\nAnd when I look at myself that way, I wonder…\\n\\nWho and what do I have to thank for being here? And what can I help grow today?\""
       }
     ],
-    "sha": "ceeae72eb3cbd2781d50c9ceb9830e55d98219a66f0d42a98faa8498ada9388b"
+    "sha": "4be03bfe922e25886b6f19dea80572a029697f21875d40f7fa6ecad09064ba13"
   },
   "src/App.tsx": {
     "edits": [

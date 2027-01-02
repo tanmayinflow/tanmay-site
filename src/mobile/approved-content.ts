@@ -445,7 +445,7 @@ export const approved = {
     ],
     [
       "Můj příběh už znáš. Jaký je ten tvůj?",
-      "You know my story. What will yours be?"
+      "You know my story. What’s yours?"
     ],
     [
       "Možná začíná prvním shybem. Možná rozhodnutím, že si konečně uděláš čas sama na sebe.",
@@ -700,7 +700,7 @@ export const approvedLists = {
         "Parkour a kalistenika",
         "Parkour proměnil celou krajinu v moje hřiště. Kalistenika mi ukázala, kolik let se dá objevovat něco nového i na jediné hrazdě.",
         "Parkour and calisthenics",
-        "Parkour turned the whole city into my playground. Calisthenics showed me I could spend years discovering new things to do on a single pull-up bar."
+        "Parkour turned the whole landscape into my playground. Calisthenics showed me I could spend years discovering new things to do on a single pull-up bar."
       ],
       [
         "02",
